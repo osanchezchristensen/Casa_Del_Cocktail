@@ -3,11 +3,11 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import HeaderBlob from '../components/HeaderBlob.tsx'
 import Starburst from '../components/Starburst.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { ingredientName } from '../logic/cart.ts'
 import { mainIngredients, ownedIngredientIds, unlockSuggestions, type UnlockSuggestion } from '../logic/matching.ts'
 import { summarizeNames } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './Unlock.module.css'
 
 type CardProps = {
@@ -76,6 +76,7 @@ function UnlockCard({ suggestion, best, open, celebrate, onToggle, onBought }: C
 }
 
 function Unlock() {
+  const recipes = useAllRecipes()
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
   const addBottles = useStore((s) => s.addBottles)
@@ -85,8 +86,8 @@ function Unlock() {
   const [burst, setBurst] = useState(1)
 
   const list = useMemo(
-    () => unlockSuggestions(ownedIngredientIds(bottles), ALL_RECIPES, allowSwaps),
-    [bottles, allowSwaps],
+    () => unlockSuggestions(ownedIngredientIds(bottles), recipes, allowSwaps),
+    [recipes, bottles, allowSwaps],
   )
   // Until you tap a card, the best suggestion is the open one.
   const open = openId ?? list[0]?.ingredientId

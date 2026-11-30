@@ -4,15 +4,15 @@ import { Link } from 'react-router'
 import AllowSwapsCard from '../components/AllowSwapsCard.tsx'
 import CocktailCard from '../components/CocktailCard.tsx'
 import HeaderBlob from '../components/HeaderBlob.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { makeableRecipes, ownedIngredientIds } from '../logic/matching.ts'
 import { isNonAlcoholic, matchesSource, sourceFilters } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './MakeNow.module.css'
 
-const FILTERS = sourceFilters(ALL_RECIPES)
-
 function MakeNow() {
+  const recipes = useAllRecipes()
+  const FILTERS = useMemo(() => sourceFilters(recipes), [recipes])
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
   const [source, setSource] = useState('all')
@@ -20,10 +20,10 @@ function MakeNow() {
 
   const list = useMemo(
     () =>
-      makeableRecipes(ALL_RECIPES, ownedIngredientIds(bottles), allowSwaps).filter((m) =>
+      makeableRecipes(recipes, ownedIngredientIds(bottles), allowSwaps).filter((m) =>
         matchesSource(m.recipe, source) && (!noAlcohol || isNonAlcoholic(m.recipe)),
       ),
-    [bottles, allowSwaps, source, noAlcohol],
+    [recipes, bottles, allowSwaps, source, noAlcohol],
   )
 
   return (

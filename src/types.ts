@@ -30,7 +30,9 @@ export type Ingredient = {
   noSwap?: boolean
 }
 
-export type Unit = 'oz' | 'ml' | 'dash' | 'barspoon' | 'tsp' | 'piece' | 'top'
+/** The allowed values, shared by the recipe data test, the backup check and the recipe form. */
+export const UNITS = ['oz', 'ml', 'dash', 'barspoon', 'tsp', 'piece', 'top'] as const
+export type Unit = (typeof UNITS)[number]
 
 export type RecipeIngredient = {
   ingredientId: string
@@ -43,21 +45,20 @@ export type RecipeIngredient = {
   anyOfFamily?: boolean
 }
 
-export type Glass =
-  | 'coupe'
-  | 'rocks'
-  | 'highball'
-  | 'martini'
-  | 'collins'
-  | 'flute'
-  | 'mug'
-  | 'other'
+export const GLASSES = ['coupe', 'rocks', 'highball', 'martini', 'collins', 'flute', 'mug', 'other'] as const
+export type Glass = (typeof GLASSES)[number]
 
-export type Method = 'shaken' | 'stirred' | 'built' | 'blended'
+export const METHODS = ['shaken', 'stirred', 'built', 'blended'] as const
+export type Method = (typeof METHODS)[number]
 
 export type RecipeSource =
   | { type: 'starter' }
   | { type: 'book'; title: string; author: string; page: number }
+  /** A recipe you wrote in the app (v1.7, PRD section 18). */
+  | { type: 'mine' }
+
+/** A book you added in the recipe form, remembered for its source picker (PRD section 18). */
+export type Book = { id: string; title: string; author: string }
 
 export type Recipe = {
   id: string

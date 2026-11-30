@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest'
 import ingredients from '../data/ingredients.json'
 import { SAMPLE_CART } from '../data/sampleCart.ts'
 import { buildBackup, parseBackup } from '../logic/backup.ts'
+import type { Recipe } from '../types.ts'
 import { migrateSaved, useStore } from './useStore.ts'
 
 const store = () => useStore.getState()
@@ -12,6 +13,17 @@ beforeEach(() => {
 })
 
 const bulleit = () => store().bottles.find((b) => b.name === 'Bulleit')!
+
+// A made-up recipe of our own; never a book recipe in tests.
+const porchSwing: Omit<Recipe, 'id'> = {
+  name: 'Porch Swing',
+  glass: 'highball',
+  method: 'built',
+  ingredients: [{ ingredientId: 'london-dry-gin', amount: 1.5, unit: 'oz' }],
+  steps: ['Build over ice.'],
+  tags: [],
+  source: { type: 'mine' },
+}
 
 test('Allow swaps can be switched on and off', () => {
   store().setAllowSwaps(true)
@@ -52,6 +64,8 @@ test('restoring a backup replaces bottles, past bottles, favorites and settings'
     favorites: [{ recipeId: 'negroni', savedAt: '2026-10-02T00:00:00.000Z' }],
     madeDrinks: [{ recipeId: 'daiquiri', madeAt: '2026-10-03T00:00:00.000Z' }],
     lists: [{ id: 'l1', name: 'Date night', recipeIds: ['negroni', 'daiquiri'], createdAt: '2026-11-30T00:00:00.000Z' }],
+    myRecipes: [],
+    books: [],
     settings: { allowSwaps: true, onboardingDone: true, ageConfirmed: true },
   })
   expect(store().lists.map((l) => l.name)).toEqual(['Date night'])
@@ -70,15 +84,18 @@ test('export, wipe, import: everything comes back (PRD v1 check)', () => {
   store().logMade('negroni')
   useStore.setState({ lists: [] })
   store().createList('Date night', 'negroni')
-  const { bottles, pastBottles, favorites, madeDrinks, lists, settings } = store()
-  const before = { bottles, pastBottles, favorites, madeDrinks, lists, settings }
+  useStore.setState({ myRecipes: [], books: [] })
+  store().addBook('[Your Book]', '[Author]')
+  store().addRecipe(porchSwing)
+  const { bottles, pastBottles, favorites, madeDrinks, lists, myRecipes, books, settings } = store()
+  const before = { bottles, pastBottles, favorites, madeDrinks, lists, myRecipes, books, settings }
   const file = JSON.stringify(buildBackup(before))
 
-  useStore.setState({ bottles: [], pastBottles: [], favorites: [], madeDrinks: [], lists: [], settings: { allowSwaps: false, onboardingDone: false, ageConfirmed: false } })
+  useStore.setState({ bottles: [], pastBottles: [], favorites: [], madeDrinks: [], lists: [], myRecipes: [], books: [], settings: { allowSwaps: false, onboardingDone: false, ageConfirmed: false } })
   store().restoreBackup(parseBackup(file)!)
 
-  const { bottles: b, pastBottles: p, favorites: f, madeDrinks: m, lists: l, settings: s } = store()
-  expect({ bottles: b, pastBottles: p, favorites: f, madeDrinks: m, lists: l, settings: s }).toEqual(before)
+  const { bottles: b, pastBottles: p, favorites: f, madeDrinks: m, lists: l, myRecipes: r, books: k, settings: s } = store()
+  expect({ bottles: b, pastBottles: p, favorites: f, madeDrinks: m, lists: l, myRecipes: r, books: k, settings: s }).toEqual(before)
 })
 
 test('the sample cart replaces the bottles, uses known ingredients and shows every level', () => {
@@ -304,5 +321,43 @@ describe('list colors (PRD section 17)', () => {
     expect(list().color).toBe('rust')
     store().updateList(id, { color: undefined })
     expect(list()).not.toHaveProperty('color')
+  })
+})
+
+describe('your recipes and books (PRD section 18)', () => {
+  beforeEach(() => useStore.setState({ myRecipes: [], books: [], favorites: [], lists: [] }))
+
+  test('a new recipe gets a mine- id; editing keeps the id', () => {
+    const id = store().addRecipe(porchSwing)
+    expect(id.startsWith('mine-')).toBe(true)
+    store().updateRecipe(id, { ...porchSwing, name: 'Porch Swing No. 2' })
+    expect(store().myRecipes).toEqual([{ ...porchSwing, name: 'Porch Swing No. 2', id }])
+  })
+
+  test('deleting takes the recipe off favorites and lists, and leaves the log alone', () => {
+    const id = store().addRecipe(porchSwing)
+    store().toggleFavorite(id)
+    store().toggleFavorite('negroni')
+    store().createList('Patio', id)
+    useStore.setState({ madeDrinks: [{ recipeId: id, madeAt: '2026-11-30T20:00:00.000Z' }] })
+    store().deleteRecipe(id)
+    expect(store().myRecipes).toEqual([])
+    expect(store().favorites.map((f) => f.recipeId)).toEqual(['negroni'])
+    expect(store().lists[0].recipeIds).toEqual([])
+    expect(store().madeDrinks).toHaveLength(1)
+  })
+
+  test('adding the same book twice returns the one you have', () => {
+    const a = store().addBook(' [Your Book] ', '[Author]')
+    const b = store().addBook('[your book]', '[author] ')
+    expect(b).toBe(a)
+    expect(store().books).toEqual([{ id: a, title: '[Your Book]', author: '[Author]' }])
+  })
+
+  test('a v5 save gets no recipes or books of its own', () => {
+    const v5 = { bottles: [], pastBottles: [], favorites: [], madeDrinks: [], lists: [], settings: { allowSwaps: false, onboardingDone: true, ageConfirmed: true } }
+    const migrated = migrateSaved(v5, 5)
+    expect(migrated.myRecipes).toEqual([])
+    expect(migrated.books).toEqual([])
   })
 })

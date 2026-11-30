@@ -25,6 +25,8 @@ test('cards show a short source; the recipe page shows the full one', () => {
   expect(cardSourceLabel(starter.source)).toBe('Casa starter set')
   expect(cardSourceLabel(book.source)).toBe('Book, p. 1')
   expect(sourceLabel(book.source)).toBe('From Test Book, p. 1')
+  expect(sourceLabel({ type: 'mine' })).toBe('My recipe')
+  expect(cardSourceLabel({ type: 'mine' })).toBe('My recipe')
 })
 
 test('source buttons appear only when there is a book, one per book title', () => {

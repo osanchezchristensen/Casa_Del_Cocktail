@@ -2,18 +2,18 @@ import { Check, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import RecipeRow from '../components/RecipeRow.tsx'
 import RecipesHeader from '../components/RecipesHeader.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { ownedIngredientIds } from '../logic/matching.ts'
 import { matchesRecipeSearch, matchesSpirit, recipeBook, spiritFilters } from '../logic/recipeBook.ts'
 import { matchesSource, sourceFilters } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './RecipeBook.module.css'
-
-const SOURCES = sourceFilters(ALL_RECIPES)
-const SPIRITS = spiritFilters(ALL_RECIPES)
 
 /** Recipes tab, All side: every recipe in the app, makeable or not (PRD section 16). */
 function RecipeBook() {
+  const recipes = useAllRecipes()
+  const SOURCES = useMemo(() => sourceFilters(recipes), [recipes])
+  const SPIRITS = useMemo(() => spiritFilters(recipes), [recipes])
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
   const [query, setQuery] = useState('')
@@ -21,7 +21,7 @@ function RecipeBook() {
   const [source, setSource] = useState('all')
   const [spirit, setSpirit] = useState('all')
 
-  const book = useMemo(() => recipeBook(ALL_RECIPES, ownedIngredientIds(bottles), allowSwaps), [bottles, allowSwaps])
+  const book = useMemo(() => recipeBook(recipes, ownedIngredientIds(bottles), allowSwaps), [recipes, bottles, allowSwaps])
   const makeCount = book.filter((m) => m.match.status !== 'missing').length
   const shown = book.filter(
     (m) =>

@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { SAMPLE_CART } from '../data/sampleCart.ts'
 import type { BackupData } from '../logic/backup.ts'
-import type { Bottle, Favorite, Level, ListColor, MadeDrink, PastBottle, RecipeList, Settings } from '../types.ts'
+import type { Book, Bottle, Favorite, Level, ListColor, MadeDrink, PastBottle, Recipe, RecipeList, Settings } from '../types.ts'
 
 type State = {
   bottles: Bottle[]
@@ -11,6 +11,10 @@ type State = {
   favorites: Favorite[]
   madeDrinks: MadeDrink[]
   lists: RecipeList[]
+  /** Recipes you wrote in the app (PRD section 18). */
+  myRecipes: Recipe[]
+  /** Books you added in the recipe form. */
+  books: Book[]
   settings: Settings
   /** Each pick becomes a new bottle at Full. A blank name is left off. */
   addBottles: (picks: { ingredientId: string; name?: string }[]) => void
@@ -44,6 +48,14 @@ type State = {
   removeFromList: (listId: string, recipeId: string) => void
   /** One spot up (-1) or down (+1). Does nothing at the ends. */
   moveInList: (listId: string, recipeId: string, step: -1 | 1) => void
+  /** Saves a new recipe of yours with a fresh `mine-` id, and returns the id. */
+  addRecipe: (recipe: Omit<Recipe, 'id'>) => string
+  /** Replaces one of your recipes, keeping its id so favorites, lists and the log still find it. */
+  updateRecipe: (id: string, recipe: Omit<Recipe, 'id'>) => void
+  /** Deletes one of your recipes and takes it off favorites and lists. The made-drinks log keeps its entries. */
+  deleteRecipe: (id: string) => void
+  /** Remembers a book (trimmed) and returns its id; the same title and author returns the book you already have. */
+  addBook: (title: string, author: string) => string
   /** Replaces everything with a checked backup (see src/logic/backup.ts). */
   restoreBackup: (data: BackupData) => void
   /** Fills the cart with the demo bottles in src/data/sampleCart.ts. */
@@ -70,9 +82,10 @@ export const cleanListDescription = (text: string) => text.trim().slice(0, 120).
  * v2 had no ageConfirmed: everyone is asked once.
  * v3 had no madeDrinks: the log starts empty.
  * v4 had no lists: you start with none.
+ * v5 had no recipes or books of your own: you start with none.
  */
 export function migrateSaved(saved: unknown, version: number) {
-  const s = saved as Pick<State, 'bottles' | 'favorites' | 'madeDrinks' | 'lists' | 'settings'>
+  const s = saved as Pick<State, 'bottles' | 'favorites' | 'madeDrinks' | 'lists' | 'myRecipes' | 'books' | 'settings'>
   if (version < 2) {
     s.settings = { ...s.settings, onboardingDone: (s.bottles?.length ?? 0) > 0 || (s.favorites?.length ?? 0) > 0 }
   }
@@ -85,6 +98,10 @@ export function migrateSaved(saved: unknown, version: number) {
   if (version < 5) {
     s.lists = []
   }
+  if (version < 6) {
+    s.myRecipes = []
+    s.books = []
+  }
   return s as State
 }
 
@@ -96,9 +113,32 @@ export const useStore = create<State>()(
       favorites: [],
       madeDrinks: [],
       lists: [],
+      myRecipes: [],
+      books: [],
       settings: { allowSwaps: false, onboardingDone: false, ageConfirmed: false },
-      restoreBackup: ({ bottles, pastBottles, favorites, madeDrinks, lists, settings }) =>
-        set({ bottles, pastBottles, favorites, madeDrinks, lists, settings }),
+      restoreBackup: ({ bottles, pastBottles, favorites, madeDrinks, lists, myRecipes, books, settings }) =>
+        set({ bottles, pastBottles, favorites, madeDrinks, lists, myRecipes, books, settings }),
+      addRecipe: (recipe) => {
+        const id = `mine-${crypto.randomUUID()}`
+        set((s) => ({ myRecipes: [...s.myRecipes, { ...recipe, id }] }))
+        return id
+      },
+      updateRecipe: (id, recipe) =>
+        set((s) => ({ myRecipes: s.myRecipes.map((r) => (r.id === id ? { ...recipe, id } : r)) })),
+      deleteRecipe: (id) =>
+        set((s) => ({
+          myRecipes: s.myRecipes.filter((r) => r.id !== id),
+          favorites: s.favorites.filter((f) => f.recipeId !== id),
+          lists: s.lists.map((l) => (l.recipeIds.includes(id) ? { ...l, recipeIds: l.recipeIds.filter((r) => r !== id) } : l)),
+        })),
+      addBook: (title, author) => {
+        const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase()
+        const existing = get().books.find((b) => same(b.title, title) && same(b.author, author))
+        if (existing) return existing.id
+        const book = { id: crypto.randomUUID(), title: title.trim(), author: author.trim() }
+        set((s) => ({ books: [...s.books, book] }))
+        return book.id
+      },
       loadSampleCart: () => set({ bottles: SAMPLE_CART.map((b) => newBottle(b.ingredientId, b.level, b.name)) }),
       toggleFavorite: (recipeId) =>
         set((s) => ({
@@ -205,6 +245,6 @@ export const useStore = create<State>()(
         }),
     }),
     // Bump version (and add a migrate function) whenever the saved shape changes.
-    { name: 'casa-del-cocktail', version: 5, migrate: migrateSaved },
+    { name: 'casa-del-cocktail', version: 6, migrate: migrateSaved },
   ),
 )

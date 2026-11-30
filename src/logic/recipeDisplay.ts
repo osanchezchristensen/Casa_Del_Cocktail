@@ -14,7 +14,7 @@ export function summarizeNames(names: string[], keep = 2): string {
   return `${names.slice(0, keep).join(', ')} +${names.length - keep}\u00a0more`
 }
 
-const sourceKey =(s: RecipeSource) => (s.type === 'starter' ? 'starter' : `book:${s.title}`)
+const sourceKey = (s: RecipeSource) => (s.type === 'book' ? `book:${s.title}` : s.type)
 
 /**
  * The Make Now source buttons: All, Starter set, then one per book. Empty when there are
@@ -36,10 +36,11 @@ export const isNonAlcoholic = (recipe: Recipe) => recipe.tags.includes('non-alco
 export const matchesSource = (recipe: Recipe, key: string) => key === 'all' || sourceKey(recipe.source) === key
 
 export const sourceLabel = (s: RecipeSource) =>
-  s.type === 'starter' ? 'Casa starter set' : `From ${s.title}, p. ${s.page}`
+  s.type === 'starter' ? 'Casa starter set' : s.type === 'mine' ? 'My recipe' : `From ${s.title}, p. ${s.page}`
 
 /** The short form on recipe cards, so a long book title doesn't wrap: "Book, p. 13". The recipe page shows the full one. */
-export const cardSourceLabel = (s: RecipeSource) => (s.type === 'starter' ? 'Casa starter set' : `Book, p. ${s.page}`)
+export const cardSourceLabel = (s: RecipeSource) =>
+  s.type === 'starter' ? 'Casa starter set' : s.type === 'mine' ? 'My recipe' : `Book, p. ${s.page}`
 
 // "Dark rum" reads better mid-sentence as "dark rum".
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)

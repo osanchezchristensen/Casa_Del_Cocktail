@@ -3,21 +3,22 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 import HeaderBlob from '../components/HeaderBlob.tsx'
 import RecipeRow from '../components/RecipeRow.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { splitFavorites } from '../logic/favorites.ts'
 import { ownedIngredientIds } from '../logic/matching.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './Favorites.module.css'
 import page from './ListPage.module.css'
 
 /** Your hearted drinks, opened from the pinned Favorites row on Saved (PRD section 16). Newest saved first. */
 function Favorites() {
+  const recipes = useAllRecipes()
   const favorites = useStore((s) => s.favorites)
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
   const { ready, missing } = useMemo(
-    () => splitFavorites(favorites, ALL_RECIPES, ownedIngredientIds(bottles), allowSwaps),
-    [favorites, bottles, allowSwaps],
+    () => splitFavorites(favorites, recipes, ownedIngredientIds(bottles), allowSwaps),
+    [recipes, favorites, bottles, allowSwaps],
   )
   const total = ready.length + missing.length
 

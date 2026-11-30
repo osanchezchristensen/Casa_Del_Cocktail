@@ -4,9 +4,9 @@ import { Link } from 'react-router'
 import GlassIcon from '../components/GlassIcon.tsx'
 import HeaderBlob from '../components/HeaderBlob.tsx'
 import UndoBar, { type UndoItem } from '../components/UndoBar.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { groupMadeByDay, type MadeEntry } from '../logic/made.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import page from './ListPage.module.css'
 import styles from './MadeLog.module.css'
 
@@ -14,11 +14,12 @@ const time = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { hour: 
 
 /** Drinks I've made (PRD section 17): the "I made this" log by day, newest first, with remove and undo. */
 function MadeLog() {
+  const recipes = useAllRecipes()
   const madeDrinks = useStore((s) => s.madeDrinks)
   const { removeMade, restoreMade } = useStore.getState()
   const [undo, setUndo] = useState<UndoItem | null>(null)
   const clearUndo = useCallback(() => setUndo(null), [])
-  const days = useMemo(() => groupMadeByDay(madeDrinks, ALL_RECIPES), [madeDrinks])
+  const days = useMemo(() => groupMadeByDay(madeDrinks, recipes), [recipes, madeDrinks])
   const total = days.reduce((n, d) => n + d.entries.length, 0)
 
   const remove = (entry: MadeEntry) => {

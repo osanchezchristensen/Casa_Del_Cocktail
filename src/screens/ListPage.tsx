@@ -7,10 +7,10 @@ import RecipeRow from '../components/RecipeRow.tsx'
 import sheet from '../components/Sheet.module.css'
 import UndoBar, { type UndoItem } from '../components/UndoBar.tsx'
 import { useSheet } from '../components/useSheet.ts'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { splitRecipeIds } from '../logic/favorites.ts'
 import { ownedIngredientIds } from '../logic/matching.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import type { ListColor, RecipeList } from '../types.ts'
 import favStyles from './Favorites.module.css'
 import styles from './ListPage.module.css'
@@ -49,6 +49,7 @@ function DeleteSheet({ list, onDelete, onClose }: { list: RecipeList; onDelete: 
 
 /** One drink list (PRD section 16): Ready / Missing in your order, and Edit to reorder, rename or delete. */
 function ListPage() {
+  const recipes = useAllRecipes()
   const { id } = useParams()
   const list = useStore((s) => s.lists.find((l) => l.id === id))
   const bottles = useStore((s) => s.bottles)
@@ -64,8 +65,8 @@ function ListPage() {
   const clearUndo = useCallback(() => setUndo(null), [])
 
   const { ready, missing } = useMemo(
-    () => splitRecipeIds(list?.recipeIds ?? [], ALL_RECIPES, ownedIngredientIds(bottles), allowSwaps),
-    [list, bottles, allowSwaps],
+    () => splitRecipeIds(list?.recipeIds ?? [], recipes, ownedIngredientIds(bottles), allowSwaps),
+    [recipes, list, bottles, allowSwaps],
   )
 
   if (!list) {
@@ -83,7 +84,7 @@ function ListPage() {
   const total = ready.length + missing.length
   // Edit shows the drinks in list order, skipping recipes no longer in the app (they stay saved).
   // shortcut: moving next to a skipped id swaps with the hidden one, so that tap looks like it did nothing; rare (a removed book file), fix if it matters.
-  const drinks = list.recipeIds.flatMap((rid) => ALL_RECIPES.filter((r) => r.id === rid))
+  const drinks = list.recipeIds.flatMap((rid) => recipes.filter((r) => r.id === rid))
 
   const startEditing = () => {
     setName(list.name)

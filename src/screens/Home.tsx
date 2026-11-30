@@ -2,7 +2,6 @@ import { ArrowRight, ChevronRight, Settings } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import GlassIcon from '../components/GlassIcon.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { ingredientName } from '../logic/cart.ts'
 import { splitFavorites } from '../logic/favorites.ts'
 import { pickTonight } from '../logic/home.ts'
@@ -10,9 +9,11 @@ import { dayLabel, groupMadeByDay } from '../logic/made.ts'
 import { makeableRecipes, ownedIngredientIds } from '../logic/matching.ts'
 import { summarizeNames } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './Home.module.css'
 
 function Home() {
+  const recipes = useAllRecipes()
   const bottles = useStore((s) => s.bottles)
   const favorites = useStore((s) => s.favorites)
   const madeDrinks = useStore((s) => s.madeDrinks)
@@ -21,15 +22,15 @@ function Home() {
   const [seed] = useState(Math.random)
 
   const owned = useMemo(() => ownedIngredientIds(bottles), [bottles])
-  const makeable = useMemo(() => makeableRecipes(ALL_RECIPES, owned, allowSwaps), [owned, allowSwaps])
+  const makeable = useMemo(() => makeableRecipes(recipes, owned, allowSwaps), [recipes, owned, allowSwaps])
   const readyFavorites = useMemo(
-    () => splitFavorites(favorites, ALL_RECIPES, owned, allowSwaps).ready.length,
-    [favorites, owned, allowSwaps],
+    () => splitFavorites(favorites, recipes, owned, allowSwaps).ready.length,
+    [recipes, favorites, owned, allowSwaps],
   )
   const low = bottles.filter((b) => b.level === 'low')
   const pick = pickTonight(makeable, seed)?.recipe
   // Same grouping as the Drinks I've made screen, so the count always matches it.
-  const madeDays = useMemo(() => groupMadeByDay(madeDrinks, ALL_RECIPES), [madeDrinks])
+  const madeDays = useMemo(() => groupMadeByDay(madeDrinks, recipes), [recipes, madeDrinks])
   const madeCount = madeDays.reduce((n, d) => n + d.entries.length, 0)
   const last = madeDays[0]?.entries[0]
   const lastDay = last && dayLabel(last.madeAt)

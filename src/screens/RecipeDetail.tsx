@@ -5,11 +5,11 @@ import FavoriteButton from '../components/FavoriteButton.tsx'
 import GlassIcon from '../components/GlassIcon.tsx'
 import MadeThis from '../components/MadeThis.tsx'
 import SaveToListButton from '../components/SaveToListButton.tsx'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { ingredientName } from '../logic/cart.ts'
 import { ingredientStatuses, matchRecipe, ownedIngredientIds, type RowStatus } from '../logic/matching.ts'
 import { formatAmount, lowerFirst, sourceLabel } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './RecipeDetail.module.css'
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
@@ -34,10 +34,11 @@ function Status({ status, optional }: { status: RowStatus; optional: boolean }) 
 }
 
 function RecipeDetail() {
+  const recipes = useAllRecipes()
   const { id } = useParams()
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
-  const recipe = ALL_RECIPES.find((r) => r.id === id)
+  const recipe = recipes.find((r) => r.id === id)
   const owned = useMemo(() => ownedIngredientIds(bottles), [bottles])
 
   const back = (

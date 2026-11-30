@@ -1,10 +1,10 @@
 import { ChevronRight, Heart, Plus } from 'lucide-react'
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ALL_RECIPES } from '../data/recipes.ts'
 import { splitFavorites, splitRecipeIds } from '../logic/favorites.ts'
 import { ownedIngredientIds } from '../logic/matching.ts'
 import { useStore } from '../store/useStore.ts'
+import { useAllRecipes } from '../store/useAllRecipes.ts'
 import styles from './MyLists.module.css'
 
 function Row({ to, name, split, favorite = false }: { to: string; name: string; split: { ready: unknown[]; missing: unknown[] }; favorite?: boolean }) {
@@ -29,6 +29,7 @@ function Row({ to, name, split, favorite = false }: { to: string; name: string; 
 
 /** The lists on Saved (PRD section 16): Favorites pinned first, then each drink list, then New list. */
 function MyLists() {
+  const recipes = useAllRecipes()
   const favorites = useStore((s) => s.favorites)
   const lists = useStore((s) => s.lists)
   const bottles = useStore((s) => s.bottles)
@@ -49,9 +50,9 @@ function MyLists() {
     <>
       <div className={styles.card}>
         <ul className={styles.rows}>
-          <Row to="/recipes/saved/favorites" name="Favorites" favorite split={splitFavorites(favorites, ALL_RECIPES, owned, allowSwaps)} />
+          <Row to="/recipes/saved/favorites" name="Favorites" favorite split={splitFavorites(favorites, recipes, owned, allowSwaps)} />
           {lists.map((l) => (
-            <Row key={l.id} to={`/recipes/lists/${l.id}`} name={l.name} split={splitRecipeIds(l.recipeIds, ALL_RECIPES, owned, allowSwaps)} />
+            <Row key={l.id} to={`/recipes/lists/${l.id}`} name={l.name} split={splitRecipeIds(l.recipeIds, recipes, owned, allowSwaps)} />
           ))}
         </ul>
         {creating ? (

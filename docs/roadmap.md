@@ -690,10 +690,10 @@ The rules are in PRD section 18. Your recipes are saved in the browser in the sa
 > Plan the data change first and wait for my OK. Add the `mine` source, `myRecipes` and `books` to the types and store (add, update, delete a recipe; add a book), store and backup version 6 with migrations, and import checks as strict as the recipe data test. Join your recipes into the list the app uses. No screens yet.
 
 **Done when:**
-- [ ] Your recipes show up in Make Now, the Recipe Book and Unlock (with a test on the joined list)
-- [ ] Deleting takes the recipe off favorites and lists, with a test
-- [ ] Old saves and version 5 files load with none, and bad recipes reject the file, with tests
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] Your recipes show up in Make Now, the Recipe Book and Unlock (with a test on the joined list)
+- [x] Deleting takes the recipe off favorites and lists, with a test
+- [x] Old saves and version 5 files load with none, and bad recipes reject the file, with tests
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 15.3 The recipe form: add
 **Prompt:**

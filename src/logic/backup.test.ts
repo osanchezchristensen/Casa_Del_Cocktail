@@ -18,6 +18,19 @@ const data: BackupData = {
   favorites: [{ recipeId: 'negroni', savedAt: '2026-10-22T00:00:00.000Z' }],
   madeDrinks: [{ recipeId: 'daiquiri', madeAt: '2026-10-23T00:00:00.000Z' }],
   lists: [{ id: 'l1', name: 'Date night', recipeIds: ['negroni', 'daiquiri'], createdAt: '2026-11-30T00:00:00.000Z' }],
+  myRecipes: [
+  {
+    id: 'mine-1',
+    name: 'Porch Swing',
+    glass: 'highball',
+    method: 'built',
+    ingredients: [{ ingredientId: 'london-dry-gin', amount: 1.5, unit: 'oz' }],
+    steps: ['Build over ice.'],
+    tags: [],
+    source: { type: 'mine' },
+  },
+  ],
+  books: [{ id: 'b1', title: '[Your Book]', author: '[Author]' }],
   settings: { allowSwaps: true, onboardingDone: true, ageConfirmed: true },
 }
 
@@ -30,7 +43,7 @@ test('export then import gives back exactly what went in', () => {
 
 test('the export has the app name, version and date', () => {
   const backup = buildBackup(data, new Date('2026-10-25T12:00:00Z'))
-  expect(backup).toMatchObject({ app: 'casa-del-cocktail', version: 5, exportedAt: '2026-10-25T12:00:00.000Z' })
+  expect(backup).toMatchObject({ app: 'casa-del-cocktail', version: 6, exportedAt: '2026-10-25T12:00:00.000Z' })
 })
 
 test('extra fields in the file are dropped', () => {
@@ -42,7 +55,7 @@ describe('invalid files are rejected', () => {
   test.each([
     ['broken JSON', '{ not json'],
     ['another app', fileFor({ app: 'other-app' })],
-    ['a newer version', fileFor({ version: 6 })],
+    ['a newer version', fileFor({ version: 7 })],
     ['no version', fileFor({ version: undefined })],
     ['bottles missing', fileFor({ bottles: undefined })],
     ['a bad level', fileFor({ bottles: [{ ...data.bottles[0], level: 'half-ish' }] })],
@@ -59,6 +72,10 @@ describe('invalid files are rejected', () => {
     ['a list description that is not text', fileFor({ lists: [{ ...data.lists[0], description: 5 }] })],
     ['a list with an unknown color', fileFor({ lists: [{ ...data.lists[0], color: 'purple' }] })],
     ['a list without createdAt', fileFor({ lists: [{ ...data.lists[0], createdAt: undefined }] })],
+    ['my recipes missing', fileFor({ myRecipes: undefined })],
+    ['a bad recipe of mine', fileFor({ myRecipes: [{ ...data.myRecipes[0], glass: 'tiki-mug' }] })],
+    ['two recipes with the same id', fileFor({ myRecipes: [data.myRecipes[0], data.myRecipes[0]] })],
+    ['a book without an author', fileFor({ books: [{ id: 'b2', title: 'X', author: ' ' }] })],
     ['settings missing', fileFor({ settings: undefined })],
     ['a plain list', '[]'],
   ])('%s', (_, text) => {
@@ -118,4 +135,10 @@ test('a list description comes back trimmed; a blank one is left off', () => {
 test('a list color comes back; lists without one load as before', () => {
   expect(parseBackup(fileFor({ lists: [{ ...data.lists[0], color: 'teal' }] }))!.lists[0].color).toBe('teal')
   expect(parseBackup(fileFor({}))!.lists[0]).not.toHaveProperty('color')
+})
+
+test('a version 5 backup has no recipes or books of your own and imports with none', () => {
+  const parsed = parseBackup(fileFor({ version: 5, myRecipes: undefined, books: undefined }))!
+  expect(parsed.myRecipes).toEqual([])
+  expect(parsed.books).toEqual([])
 })

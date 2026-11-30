@@ -46,8 +46,8 @@ function Settings() {
   const [message, setMessage] = useState<{ ok: boolean; text: string }>()
 
   const exportCart = () => {
-    const { bottles, pastBottles, favorites, madeDrinks, lists, settings } = useStore.getState()
-    const backup = buildBackup({ bottles, pastBottles, favorites, madeDrinks, lists, settings })
+    const { bottles, pastBottles, favorites, madeDrinks, lists, myRecipes, books, settings } = useStore.getState()
+    const backup = buildBackup({ bottles, pastBottles, favorites, madeDrinks, lists, myRecipes, books, settings })
     const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
