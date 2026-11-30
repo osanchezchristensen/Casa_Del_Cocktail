@@ -1,0 +1,43 @@
+.title {
+  font-size: 30px;
+}
+
+.subtitle {
+  margin: 2px 0 14px;
+  color: var(--cork);
+  font-size: 14px;
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  color: var(--cork);
+  font: 500 15px var(--font-body);
+  text-decoration: none;
+}
+
+/* The chosen side is a raised paper pill with bold text, so it doesn't rely on color alone. */
+.option[aria-current='page'] {
+  background: var(--paper);
+  color: var(--walnut);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(59, 42, 30, 0.12);
+}
+
+.option:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}

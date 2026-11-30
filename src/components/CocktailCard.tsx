@@ -2,16 +2,12 @@ import { ArrowLeftRight, Check } from 'lucide-react'
 import { Link } from 'react-router'
 import { ingredientName } from '../logic/cart.ts'
 import { mainIngredients, type MakeableRecipe } from '../logic/matching.ts'
-import { lowerFirst, sourceLabel } from '../logic/recipeDisplay.ts'
+import { sourceLabel, swapText } from '../logic/recipeDisplay.ts'
 import FavoriteButton from './FavoriteButton.tsx'
 import GlassIcon from './GlassIcon.tsx'
 import styles from './CocktailCard.module.css'
 
 function CocktailCard({ recipe, match }: MakeableRecipe) {
-  const swapText = match.swaps
-    .map((s) => `${lowerFirst(ingredientName(s.used))} for ${lowerFirst(ingredientName(s.needed))}`)
-    .join(', ')
-
   return (
     <li className={styles.card}>
       <Link to={`/make/${recipe.id}`} className={styles.link}>
@@ -24,7 +20,7 @@ function CocktailCard({ recipe, match }: MakeableRecipe) {
         {match.status === 'swap' ? (
           <span className={`${styles.status} ${styles.swap}`}>
             <ArrowLeftRight size={16} aria-hidden />
-            Swap: {swapText}
+            Swap: {swapText(match.swaps)}
           </span>
         ) : (
           <span className={`${styles.status} ${styles.ready}`}>

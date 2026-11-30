@@ -1,4 +1,4 @@
-import { Heart, House, Martini, Sparkles, Wine } from 'lucide-react'
+import { BookOpen, House, Martini, Sparkles, Wine } from 'lucide-react'
 import { NavLink } from 'react-router'
 import styles from './BottomNav.module.css'
 
@@ -22,9 +22,9 @@ function BottomNav() {
         <Sparkles size={22} aria-hidden />
         Unlock
       </NavLink>
-      <NavLink to="/favorites" className={styles.tab}>
-        <Heart size={22} aria-hidden />
-        Favorites
+      <NavLink to="/recipes" className={styles.tab}>
+        <BookOpen size={22} aria-hidden />
+        Recipes
       </NavLink>
     </nav>
   )

@@ -43,7 +43,7 @@ export type CartSection = { category: IngredientCategory; bottles: Bottle[]; fam
 export const ingredientName = (id: string) => ingredientsById.get(id)?.name ?? id
 
 /** The top of an ingredient's family: blanco-tequila → tequila. */
-function familyTop(id: string): string {
+export function familyTop(id: string): string {
   let current = id
   while (ingredientsById.get(current)?.parentId) current = ingredientsById.get(current)!.parentId!
   return current

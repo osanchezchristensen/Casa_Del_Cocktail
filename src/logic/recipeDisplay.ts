@@ -1,5 +1,7 @@
 // How a recipe's amounts are written on screen. No React here.
 import type { Recipe, RecipeSource, Unit } from '../types.ts'
+import { ingredientName } from './cart.ts'
+import type { Swap } from './matching.ts'
 
 /** Up to three names in full; longer lists show two and "and N more". */
 export function summarizeNames(names: string[]): string {
@@ -33,6 +35,10 @@ export const sourceLabel = (s: RecipeSource) =>
 
 // "Dark rum" reads better mid-sentence as "dark rum".
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+
+/** "aged rum for white rum", for each swap a recipe uses. */
+export const swapText = (swaps: Swap[]) =>
+  swaps.map((s) => `${lowerFirst(ingredientName(s.used))} for ${lowerFirst(ingredientName(s.needed))}`).join(', ')
 
 const FRACTIONS: Record<number, string> = { 0.25: '¼', 0.5: '½', 0.75: '¾' }
 

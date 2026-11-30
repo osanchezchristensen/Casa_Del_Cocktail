@@ -1,42 +1,15 @@
-import { Check, X } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router'
-import FavoriteButton from '../components/FavoriteButton.tsx'
-import GlassIcon from '../components/GlassIcon.tsx'
-import HeaderBlob from '../components/HeaderBlob.tsx'
+import RecipeRow from '../components/RecipeRow.tsx'
+import RecipesHeader from '../components/RecipesHeader.tsx'
 import { ALL_RECIPES } from '../data/recipes.ts'
-import { ingredientName } from '../logic/cart.ts'
 import { splitFavorites } from '../logic/favorites.ts'
-import { ownedIngredientIds, type MakeableRecipe } from '../logic/matching.ts'
-import { sourceLabel } from '../logic/recipeDisplay.ts'
+import { ownedIngredientIds } from '../logic/matching.ts'
 import { useStore } from '../store/useStore.ts'
 import styles from './Favorites.module.css'
 
-function Row({ recipe, match }: MakeableRecipe) {
-  const ready = match.status !== 'missing'
-  return (
-    <li className={ready ? styles.row : `${styles.row} ${styles.muted}`}>
-      <Link to={`/make/${recipe.id}`} className={styles.link}>
-        <span className={styles.glass}>
-          <GlassIcon glass={recipe.glass} size={24} />
-        </span>
-        <span className={styles.text}>
-          <span className={styles.name}>{recipe.name}</span>
-          {ready ? (
-            <span className={styles.sub}>{sourceLabel(recipe.source)}</span>
-          ) : (
-            <span className={`${styles.sub} ${styles.needs}`}>
-              <X size={13} strokeWidth={2.8} aria-hidden />
-              Needs {match.missing.map((id) => ingredientName(id).toLowerCase()).join(', ')}
-            </span>
-          )}
-        </span>
-      </Link>
-      <FavoriteButton recipeId={recipe.id} className={styles.heart} />
-    </li>
-  )
-}
-
+/** Recipes tab, Favorites side (PRD section 16): saved recipes split into ready and missing. */
 function Favorites() {
   const favorites = useStore((s) => s.favorites)
   const bottles = useStore((s) => s.bottles)
@@ -49,15 +22,10 @@ function Favorites() {
 
   return (
     <>
-      <HeaderBlob variant="favorites" />
-      <h1 className={styles.title}>Favorites</h1>
-      {total === 0 ? (
+      <RecipesHeader subtitle={`${total} ${total === 1 ? 'favorite' : 'favorites'}`} />
+      {total === 0 && (
         <p className={styles.empty}>
-          Tap the heart on any recipe to save it here. Start on <Link to="/make">Make Now</Link>.
-        </p>
-      ) : (
-        <p className={styles.count}>
-          {total} saved {total === 1 ? 'cocktail' : 'cocktails'}
+          Tap the heart on any recipe to save it here. Find one in <Link to="/recipes">All recipes</Link>.
         </p>
       )}
 
@@ -69,7 +37,7 @@ function Favorites() {
           </h2>
           <ul className={styles.list}>
             {ready.map((m) => (
-              <Row key={m.recipe.id} {...m} />
+              <RecipeRow key={m.recipe.id} {...m} />
             ))}
           </ul>
         </>
@@ -80,7 +48,7 @@ function Favorites() {
           <h2 className={styles.section}>Missing something · {missing.length}</h2>
           <ul className={styles.list}>
             {missing.map((m) => (
-              <Row key={m.recipe.id} {...m} />
+              <RecipeRow key={m.recipe.id} {...m} />
             ))}
           </ul>
         </>

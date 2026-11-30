@@ -1,0 +1,115 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-input);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--cork);
+}
+
+.search input {
+  flex-grow: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--walnut);
+  font: 400 16px var(--font-body);
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Base spirits: one row that scrolls sideways; the page never does. */
+.scroll {
+  flex-wrap: nowrap;
+  margin: 8px -16px 14px;
+  padding: 2px 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--teal);
+  font: 500 14px var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter[aria-pressed='true'] {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+/* An on/off switch on top of the source buttons; the check shows it's on without relying on the fill. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 20px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0;
+  font: 400 20px var(--font-heading);
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--cork);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.clear {
+  composes: squish from global;
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--walnut);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--walnut);
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+}
+
+.search:focus-within,
+.filter:focus-visible,
+.clear:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}

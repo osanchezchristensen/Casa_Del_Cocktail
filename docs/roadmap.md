@@ -551,12 +551,12 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 > Turn the Favorites tab into Recipes with All / Favorites switch buttons, matching the 13.1 mockups. Build the All view: search by name or ingredient, Can make now, source and base spirit filters, cards marked Ready / Swap / Missing. Put the search, base spirit and filter logic in `src/logic/` with tests. No data change.
 
 **Done when:**
-- [ ] The Recipes tab opens on All; Favorites works as before; links to Favorites still land there
-- [ ] Every loaded recipe shows, A to Z, with Ready / Swap / Missing as icon and word
-- [ ] Search finds recipes by name or ingredient, accent-insensitive
-- [ ] Filters combine and follow PRD section 16; base spirit has tests
-- [ ] Works with no book recipes
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] The Recipes tab opens on All; Favorites works as before; links to Favorites still land there
+- [x] Every loaded recipe shows, A to Z, with Ready / Swap / Missing as icon and word
+- [x] Search finds recipes by name or ingredient, accent-insensitive
+- [x] Filters combine and follow PRD section 16; base spirit has tests
+- [x] Works with no book recipes
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 13.3 Drink lists in the store
 **Prompt:**
