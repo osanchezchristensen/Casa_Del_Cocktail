@@ -220,3 +220,13 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **Days from another year show the year** ("Nov 28, 2025") on Drinks I've made, so the same date in two years never merges into one day. Found in the check; fixed with a test.
 - **Kept differences from the preview:** the list page blob previews the color you're picking in Edit, before Done; the color swatches are 32px (the preview has 28px) so they're easier to tap; Tonight's pick sits above the small Home cards (logged in 14.2); the made-drinks card is hidden while the cart is empty, like the other Home counts (step 7.1).
 - **No phone check before the release** this time; the keyboard and screen reader check on a real phone (open since 13.4) still stands.
+
+## November 30, 2026: v1.7 Add my own recipe (step 15.0)
+- **Your recipes use the same format as the starter set,** saved in the browser (`myRecipes`), so matching, Unlock, swaps, favorites, lists and I made this need no changes.
+- **Two kinds of source: "My recipe" (`{ type: "mine" }`) and your books,** which reuse the existing book source with a page. A book is added once, in the form, and remembered in a small `books` list. Editing or deleting a book is on the Later list.
+- **Book recipes typed into the app stay in the browser and backup files only,** never in git, like `src/data/private/`.
+- **Ingredients come only from the existing list,** with the same search as Add items. Your own ingredients would need a category and family to match properly, so they're on the Later list. So is "any of this family" in the form.
+- **Non-alcoholic is tagged automatically** when every ingredient is non-alcoholic, so the filter works without a tag field.
+- **Edit and delete:** editing keeps the id, so favorites, lists and the log still find the recipe. Deleting asks first and takes it off favorites and lists; the made-drinks log keeps its entries and hides them.
+- **Store and backup version 6,** with migrations: older saves and files start with no recipes or books of your own.
+- **Full mockups first (step 15.1):** the form is the biggest new screen since v1.

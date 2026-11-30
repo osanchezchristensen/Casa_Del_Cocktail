@@ -6,7 +6,7 @@ tags: [casa, prd]
 
 [[Home]] · [[project-brief|Brief]] · [[brand-kit|Brand Kit]] · [[roadmap|Roadmap]] · [[screens/README|Screens]] · [[decisions|Decisions]]
 
-**Version:** 0.2 (draft) | **Date:** October 13, 2026 (bottles, Bar Cart layout and navigation updated after the screen mockups; v1.1 onboarding added November 1, 2026; v1.5 Recipe Book and drink lists added November 30, 2026; v1.6 small wins added November 30, 2026)
+**Version:** 0.2 (draft) | **Date:** October 13, 2026 (bottles, Bar Cart layout and navigation updated after the screen mockups; v1.1 onboarding added November 1, 2026; v1.5 Recipe Book and drink lists added November 30, 2026; v1.6 small wins added November 30, 2026; v1.7 Add my own recipe added November 30, 2026)
 
 ---
 
@@ -116,7 +116,7 @@ Format: *As a [user], I want [action] so that [benefit].* **Must** = needed for 
 ### Later (rough order)
 ~~**Smarter Unlock counting**~~ → v1.3 (section 7, "Unlock calculation")
 
-1. In-app "Add my own recipe" form, including adding a new recipe source (a book) from Make Now
+1. ~~In-app "Add my own recipe" form, including adding a new recipe source (a book)~~ → v1.7 (section 18). The book is added in the recipe form, not from Make Now.
 2. Refill reminders and a shopping list
 3. ~~Bottle history: every bottle I've ever owned, with dates (built on the v1 "past bottles" list)~~ → v1.2 (section 14)
 4. Home features: photos of your drinks, highlighted favorites
@@ -132,7 +132,10 @@ Format: *As a [user], I want [action] so that [benefit].* **Must** = needed for 
 14. ~~**Drinks I've made:** a screen that shows the made-drinks log from **I made this** (v1.4), newest first.~~ → v1.6 (section 17)
 15. ~~**Fill rise in the recipe's own glass:** after **I made this**, the glass that fills matches the recipe.~~ → v1.6 (section 17)
 16. ~~**A color for each drink list:** pick one of the brand colors per list.~~ → v1.6 (section 17)
-17. **Your own recipes in drink lists and the Recipe Book:** needs the "Add my own recipe" form (#1) first.
+17. ~~**Your own recipes in drink lists and the Recipe Book**~~ → v1.7 (section 18): they work everywhere recipes do.
+18. **Your own ingredients** in the recipe form, with a category and family so matching still works (left out of v1.7, section 18).
+19. **"Any of this family"** (matching rule 4) as an option in the recipe form.
+20. **Edit or delete a book** you added in the recipe form (and update its recipes).
 
 ### Maybe (ideas to weigh, not planned)
 - ~~Smarter Unlock counting~~ → Later list, next after v1.2 (November 16, 2026)
@@ -242,7 +245,7 @@ All data is stored as JSON. These are plain-English descriptions; Claude Code wi
 | glass | coupe | coupe, rocks, highball, martini, collins, flute, mug, other (picks the glass icon) |
 | method | shaken | shaken, stirred, built, blended |
 | tags | classic, sour | Free tags; includes `non-alcoholic` |
-| source | `{ type: "book", title: "…", author: "…", page: 42 }` or `{ type: "starter" }` | Required on every recipe |
+| source | `{ type: "book", title: "…", author: "…", page: 42 }`, `{ type: "starter" }`, or `{ type: "mine" }` (v1.7, your own recipe) | Required on every recipe |
 
 Each **recipe ingredient**:
 | Field | Example | Notes |
@@ -260,13 +263,15 @@ Each **recipe ingredient**:
 | Past bottle | everything a bottle has, plus finishedAt. A bottle moves here when removed, instead of being deleted |
 | Favorite | recipeId, savedAt |
 | Made drink | recipeId, madeAt. One entry per **I made this** tap (v1.4); never changes bottle levels. Saves before v1.4 start with an empty list |
+| My recipe | a full recipe (as above), id starting with `mine-`, source `mine` or a book. v1.7 (section 18); saves before v1.7 start with none |
+| Book (yours) | id, title, author. Remembered for the recipe form's source picker. v1.7 (section 18) |
 | Drink list | id (unique), name, description (optional, up to 120 characters), color (optional: amber, mustard, avocado, teal or rust; v1.6, section 17), recipeIds (in the order you set), createdAt. v1.5 (section 16); saves before v1.5 start with no lists |
 | Settings | allowSwaps (on/off), onboardingDone (true/false, default false; v1.1, see section 13), ageConfirmed (true/false, default false; age gate, see section 13) |
 
 Several bottles can share one ingredientId. Matching never looks at bottles directly: the app first works out the **set of owned ingredient ids** (every ingredient with at least one bottle that isn't Empty) and passes that to the matching logic.
 
 ### Export file
-One JSON file containing a version number, export date, bottles, past bottles, favorites, made drinks, drink lists and settings. Files from before v1.4 (version 3 and older) import with an empty made-drinks list. Files from before v1.5 (version 4 and older) import with no drink lists. Import replaces current data after a confirmation ("This will replace your current cart. Continue?").
+One JSON file containing a version number, export date, bottles, past bottles, favorites, made drinks, drink lists and settings. Files from before v1.4 (version 3 and older) import with an empty made-drinks list. Files from before v1.5 (version 4 and older) import with no drink lists. Files from before v1.7 (version 5 and older) import with no recipes or books of your own. Import replaces current data after a confirmation ("This will replace your current cart. Continue?").
 
 ### Recipe files
 | File | Contents | In git? |
@@ -275,7 +280,7 @@ One JSON file containing a version number, export date, bottles, past bottles, f
 | `src/data/recipes-starter.json` | The starter set | Yes |
 | `src/data/private/recipes-book-*.json` | Your book's recipes | **No** (git-ignored) |
 
-The app loads the private file if it exists and works normally if it doesn't. Book recipes are made by typing or pasting a recipe into Claude and asking it to convert to this format using existing ingredient ids, adding new ingredients to `ingredients.json` when needed.
+The app loads the private file if it exists and works normally if it doesn't. From v1.7, recipes you type into the app (section 18) are saved in the browser instead, never in these files or in git. Book recipes are made by typing or pasting a recipe into Claude and asking it to convert to this format using existing ingredient ids, adding new ingredients to `ingredients.json` when needed.
 
 ## 9. Technical considerations
 
@@ -491,3 +496,40 @@ Three small additions on top of data the app already keeps or nearly keeps: a sc
 - **Data:** a drink list gets an optional `color` (`amber`, `mustard`, `avocado`, `teal` or `rust`). Lists without one look as before. Import accepts a list without a color, or with one of the five; anything else rejects the file, like other bad list data. No version change: older saves and files simply have no colors.
 - **Fill rise keeps its timing and reduce-motion rules** ([[motion|Motion guide]]); only the glass shape changes.
 - Not in v1.6: a dot on the Saved rows, counts per drink ("made 5 times"), and editing an entry's time.
+
+## 18. v1.7: Add my own recipe
+
+Write your own recipes in the app: your own drinks ("My recipe"), or recipes from a book you own, typed in once with the page number. They're saved in the browser and in backup files, in the same recipe format as the starter set, so **matching, Unlock, swaps, favorites, lists and I made this all work with them unchanged**. Everything stays offline. This is a **new data shape**, so the store and backup versions go up to 6. Screens follow new mockups (roadmap step 15.1).
+
+### User stories
+| # | Story | Priority |
+|---|---|---|
+| A1 | As the owner, I want to add my own recipe with a name, glass, method, ingredients and steps. | Must |
+| A2 | As the owner, I want to pick ingredients by searching the app's ingredient list, with an amount and unit, and mark them optional or garnish. | Must |
+| A3 | As the owner, I want to say a recipe comes from one of my books, with the page, and add a new book while I'm at it. | Must |
+| A4 | As the owner, I want my recipes to show everywhere recipes do (Make Now, Recipe Book, Unlock, Favorites, lists). | Must |
+| A5 | As the owner, I want to edit my recipe later. | Must |
+| A6 | As the owner, I want to delete my recipe, after a confirmation. | Must |
+| A7 | As the owner, I want to filter the Recipe Book to My recipes or one of my books. | Should |
+
+### Screens
+| Screen | What's on it |
+|---|---|
+| **Recipes: All** (changed) | An **Add recipe** button. The source filter row gains **My recipes** and one button per book you've added (source buttons now show whenever there's more than one source). |
+| **Recipe form** (new; add and edit) | Name. Glass and method (pick from the app's lists). **Source:** My recipe, one of your books (with a page number), or **New book** (title and author). **Ingredients:** one row each with the ingredient (search picker), amount, unit, and Optional / Garnish ticks; add and remove rows. **Steps:** one box per step; add and remove. **Save recipe** and **Cancel**. Clear messages next to anything missing. |
+| **Ingredient picker** (new sheet) | The Add items search: accent-insensitive, the same list. Tapping a result fills the row. |
+| **Your recipe's page** (changed) | Everything a recipe page has, plus **Edit** (opens the form) and **Delete recipe**. Source tag: "My recipe" or "From *[book]*, p. 42". |
+| **Delete recipe** (confirm sheet) | "Delete *[name]*? It comes off your favorites and lists." **Delete recipe** and **Keep it**. |
+
+### Rules
+- **Ingredients come only from the app's ingredient list** (`ingredients.json`), so every matching rule keeps working. Your own ingredients are on the Later list.
+- **Required:** a name (up to 60 characters, trimmed), at least one ingredient with an amount above 0 and a unit, and at least one step. A book recipe needs a page number (1 or more). Glass and method default to the most common (rocks, built).
+- **Non-alcoholic is automatic:** a recipe whose ingredients are all non-alcoholic gets the `non-alcoholic` tag, so the Make Now filter and the existing data rule just work. No other tags in the form.
+- **"Any of this family"** (matching rule 4) isn't in the form; it's on the Later list.
+- **Sources:** `{ type: "mine" }` for My recipe; a book recipe uses the existing `{ type: "book", title, author, page }`, so the source tag, filters and the data check work as they do for private book files. Your books are remembered in a small list for the form's picker.
+- **Copyright:** book recipes you type in live only in your browser and your backup files, never in git (like `src/data/private/`). Never use them as examples in docs or tests.
+- **Ids:** your recipes get ids starting with `mine-`, so they can never clash with starter or book recipes.
+- **Editing** keeps the id, so favorites, lists and the made-drinks log keep pointing to it.
+- **Deleting** asks first, then takes the recipe off your favorites and lists. The made-drinks log keeps its entries (it's history) and hides them, like a removed book recipe.
+- **Data change:** new saved fields `myRecipes` (recipes) and `books` (id, title, author). Store version 6 and backup version 6, with migrations: older saves and files start with none. Import checks every recipe as strictly as the existing recipe data test (unique ids, known ingredient ids, valid glass, method and units, a full source) and every book.
+- Not in v1.7 (Later list): your own ingredients, "any of this family" in the form, editing or deleting a book, photos, and seasonal recipes.

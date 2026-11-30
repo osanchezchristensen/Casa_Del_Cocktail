@@ -665,9 +665,72 @@ The rules are in PRD section 17: a Drinks I've made screen opened from a Home ca
 
 ---
 
+## Phase 15: v1.7 Add my own recipe (8 sessions)
+
+The rules are in PRD section 18. Your recipes are saved in the browser in the same recipe format as the starter set, so matching and everything built on it work unchanged. New data shape: store and backup version 6. No new packages.
+
+### 15.0 Docs
+**Prompt:**
+> Move Later #1 and #17 into a new PRD section 18, add this phase, and log the decisions. Docs only.
+
+**Done when:**
+- [x] PRD section 18 and section 8 (sources, My recipe, Book, export file) are written; Later #1 and #17 are marked as moved; the new Later items are added
+- [x] The decisions are in `decisions.md`
+
+### 15.1 Mockups
+**Prompt:**
+> Read PRD section 18 and the brand kit. Draw mockups in `docs/screens/` in the same style: Recipes All with Add recipe and the new source buttons, the recipe form (empty with messages, filled, a book source with New book), the ingredient picker sheet, your recipe's page with Edit and Delete, and the delete confirm. Add them to the screens README. Tell me about anything the PRD doesn't cover.
+
+**Done when:**
+- [ ] The mockups exist and the screens README lists them
+- [ ] I've looked at them and said OK
+
+### 15.2 Data: your recipes and books
+**Prompt:**
+> Plan the data change first and wait for my OK. Add the `mine` source, `myRecipes` and `books` to the types and store (add, update, delete a recipe; add a book), store and backup version 6 with migrations, and import checks as strict as the recipe data test. Join your recipes into the list the app uses. No screens yet.
+
+**Done when:**
+- [ ] Your recipes show up in Make Now, the Recipe Book and Unlock (with a test on the joined list)
+- [ ] Deleting takes the recipe off favorites and lists, with a test
+- [ ] Old saves and version 5 files load with none, and bad recipes reject the file, with tests
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 15.3 The recipe form: add
+**Prompt:**
+> Build the recipe form and the ingredient picker from the mockups, opened from Add recipe. Put the checks (required fields, amounts, page, automatic non-alcoholic tag) in `src/logic/` with tests.
+
+**Done when:**
+- [ ] A new recipe saves and opens on its recipe page, and shows in Make Now when you can make it
+- [ ] Missing fields show clear messages, with tests for the checks
+- [ ] New book works, and the book is offered next time
+- [ ] Works with the keyboard; every field has a label
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 15.4 Edit, delete and the source filters
+**Prompt:**
+> Add Edit and Delete recipe to your recipe's page (the same form for edit; delete asks first), and the My recipes and book buttons to the Recipe Book's source filters.
+
+**Done when:**
+- [ ] Edit keeps the recipe's id, so favorites, lists and the log still find it
+- [ ] Delete asks first, then the recipe is gone from the app, favorites and lists
+- [ ] The source filters include My recipes and each book
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 15.5 Check and release v1.7
+**Prompt:**
+> Check the new screens against their mockups and the brand rules, on a phone too. List any differences before fixing them. Update the README and `decisions.md`, set the version to 1.7.0 and tag `v1.7`.
+
+**Done when:**
+- [ ] Screens match their mockups, or the difference is in `decisions.md`
+- [ ] Export, wipe and import keeps your recipes and books, with a test
+- [ ] README mentions your own recipes
+- [ ] Version 1.7.0, tagged `v1.7`
+
+---
+
 ## What's next
 
-After v1.6, check the keyboard and screen reader on a phone (open box in 13.4), then pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
+After v1.7, check the keyboard and screen reader on a phone (open box in 13.4), then pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
 
 ## Progress tracker
 
@@ -689,3 +752,4 @@ After v1.6, check the keyboard and screen reader on a phone (open box in 13.4), 
 | 12 Party Mode | P.0-P.9 | ☐ |
 | 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☑ |
 | 14 Small wins (v1.6) | 14.0-14.5 | ☑ |
+| 15 Add my own recipe (v1.7) | 15.0-15.5 | ☐ |
