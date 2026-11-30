@@ -81,7 +81,7 @@ When it is on:
 |---|---|
 | All screens | Squish on pill buttons and the Home button |
 | Bar Cart | Bottle drawing with Settle on each bottle row |
-| Recipe detail | **I made this** button, then Fill rise |
+| Recipe detail | **I made this** button, then Fill rise (from v1.6 in the recipe's own glass, PRD section 17) |
 | Unlock | Count and burst on the top suggestion |
 | Add items (after adding) | ~~Count and burst if new recipes become possible~~ Dropped Nov 18: the starburst stays on Unlock suggestions only (brand kit) |
 | Make Now, Recipes, Past bottles, Settings | No new motion |

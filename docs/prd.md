@@ -6,7 +6,7 @@ tags: [casa, prd]
 
 [[Home]] · [[project-brief|Brief]] · [[brand-kit|Brand Kit]] · [[roadmap|Roadmap]] · [[screens/README|Screens]] · [[decisions|Decisions]]
 
-**Version:** 0.2 (draft) | **Date:** October 13, 2026 (bottles, Bar Cart layout and navigation updated after the screen mockups; v1.1 onboarding added November 1, 2026; v1.5 Recipe Book and drink lists added November 30, 2026)
+**Version:** 0.2 (draft) | **Date:** October 13, 2026 (bottles, Bar Cart layout and navigation updated after the screen mockups; v1.1 onboarding added November 1, 2026; v1.5 Recipe Book and drink lists added November 30, 2026; v1.6 small wins added November 30, 2026)
 
 ---
 
@@ -129,9 +129,9 @@ Format: *As a [user], I want [action] so that [benefit].* **Must** = needed for 
 11. ~~Age gate (required before any public launch)~~ → done November 1, 2026: an age question after the welcome screen (section 13)
 12. ~~**"I made this"** button on the recipe page: logs that you made the drink, without changing bottle levels (the app can't know how much was poured). Plays the Fill rise animation ([[motion|Motion guide]]). Planned for v1.4, roadmap step M.4. **Needs a small data change:** a new saved list of made drinks, so the store version and the backup version go up, with a migration for old saves and old backup files.~~ → done November 18, 2026 (step M.4): saved as made drinks (section 8)
 13. **Party Mode:** plan a drinks party, share a link so guests say what they'll bring, and print the menu. The first feature that needs a server. Planned, not scheduled (section 15, [[party-mode|Party Mode]]).
-14. **Drinks I've made:** a screen that shows the made-drinks log from **I made this** (v1.4), newest first. The data is already saved (section 8); only the screen is missing.
-15. **Fill rise in the recipe's own glass:** after **I made this**, the glass that fills matches the recipe (coupe, highball, rocks, ...) instead of always a simple tumbler.
-16. **A color for each drink list:** pick one of the brand colors per list (left out of v1.5, section 16).
+14. ~~**Drinks I've made:** a screen that shows the made-drinks log from **I made this** (v1.4), newest first.~~ → v1.6 (section 17)
+15. ~~**Fill rise in the recipe's own glass:** after **I made this**, the glass that fills matches the recipe.~~ → v1.6 (section 17)
+16. ~~**A color for each drink list:** pick one of the brand colors per list.~~ → v1.6 (section 17)
 17. **Your own recipes in drink lists and the Recipe Book:** needs the "Add my own recipe" form (#1) first.
 
 ### Maybe (ideas to weigh, not planned)
@@ -260,7 +260,7 @@ Each **recipe ingredient**:
 | Past bottle | everything a bottle has, plus finishedAt. A bottle moves here when removed, instead of being deleted |
 | Favorite | recipeId, savedAt |
 | Made drink | recipeId, madeAt. One entry per **I made this** tap (v1.4); never changes bottle levels. Saves before v1.4 start with an empty list |
-| Drink list | id (unique), name, description (optional, up to 120 characters), recipeIds (in the order you set), createdAt. v1.5 (section 16); saves before v1.5 start with no lists |
+| Drink list | id (unique), name, description (optional, up to 120 characters), color (optional: amber, mustard, avocado, teal or rust; v1.6, section 17), recipeIds (in the order you set), createdAt. v1.5 (section 16); saves before v1.5 start with no lists |
 | Settings | allowSwaps (on/off), onboardingDone (true/false, default false; v1.1, see section 13), ageConfirmed (true/false, default false; age gate, see section 13) |
 
 Several bottles can share one ingredientId. Matching never looks at bottles directly: the app first works out the **set of owned ingredient ids** (every ingredient with at least one bottle that isn't Empty) and passes that to the matching logic.
@@ -460,3 +460,34 @@ Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with
 - A list that points to a recipe no longer in the app (for example a book file removed from `src/data/private/`) skips it quietly. The id stays saved, so the drink comes back if the recipe does.
 - **Data change:** a new saved `lists` field (see section 8). Store version 5 and backup version 5, with migrations: old saves and backup files start with no lists. Import checks every list field like the rest of the backup.
 - Lists only hold recipes from the app. Your own recipes and list colors are on the Later list; turning a list into a party menu is on the Maybe list.
+
+## 17. v1.6: Small wins
+
+Three small additions on top of data the app already keeps or nearly keeps: a screen for the **I made this** log (saved since v1.4), a **color for each drink list**, and **Fill rise in the recipe's own glass**. Everything stays offline. One optional field is added (a list's color), so there's **no store or backup version change**. Screens follow one preview page in [[screens/README|Screens]] (roadmap step 14.1).
+
+### User stories
+| # | Story | Priority |
+|---|---|---|
+| D1 | As the owner, I want to see the drinks I've made, newest first, grouped by day. | Must |
+| D2 | As the owner, I want to remove an entry I logged by mistake, with Undo. | Must |
+| D3 | As the owner, I want a Home card that tells me how many drinks I've made and opens the log. | Must |
+| C1 | As the owner, I want to give a drink list one of the brand colors, so my lists feel like mine. | Should |
+| G1 | As the owner, I want the I made this glass to be the recipe's own glass (coupe, highball, ...). | Should |
+
+### Screens
+| Screen | What's on it |
+|---|---|
+| **Home** (changed) | A new card: "You've made **12** drinks", tapping through to Drinks I've made. With nothing logged: "Tap I made this on any recipe." |
+| **Drinks I've made** (new) | Back to Home, the title, "12 drinks made". Day headings, newest first: "Today", "Yesterday", then dates ("Nov 28"). Each entry: the drink's glass, name (taps through to the recipe) and the time, plus a remove button. Removing shows the undo bar. An entry whose recipe is no longer in the app is skipped quietly, like lists. With nothing logged: a friendly line that points to Make Now. |
+| **List page, Edit** (changed) | A **Color** row: "None" plus five labeled swatches (Amber, Mustard, Avocado, Teal, Rust), as a radio group. Saved with Done, like the name and description. |
+| **List page** (changed) | The header blob takes the list's color. No color: today's look. |
+| **Save to list sheet** (changed) | A small dot in the list's color next to each list name (no dot when it has none). |
+| **Recipe page, I made this** (changed) | Fill rise draws the recipe's glass: rocks, coupe, highball (also collins), flute, martini or mug. "Other" uses the rocks glass. |
+
+### Rules
+- **The made-drinks log never changes bottle levels** (as in v1.4). Removing an entry only removes that tap.
+- **Days follow the device's own clock and time zone.** "Today" and "Yesterday" are worked out in `src/logic/`, with tests.
+- **List color is decoration only:** the name always says which list it is, so color never carries meaning on its own (brand kit). Amber and Mustard are only ever fills, never text.
+- **Data:** a drink list gets an optional `color` (`amber`, `mustard`, `avocado`, `teal` or `rust`). Lists without one look as before. Import accepts a list without a color, or with one of the five; anything else rejects the file, like other bad list data. No version change: older saves and files simply have no colors.
+- **Fill rise keeps its timing and reduce-motion rules** ([[motion|Motion guide]]); only the glass shape changes.
+- Not in v1.6: a dot on the Saved rows, counts per drink ("made 5 times"), and editing an entry's time.

@@ -203,3 +203,12 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **The Add items search box no longer focuses itself.** On iPhone that opened the keyboard straight away and squashed the sheet. You tap the box to type.
 - **Sheets fit the iPhone screen:** every sheet uses `85dvh` (with an `85vh` fallback) and its body scrolls inside it. Only the two sheets with long lists (Add items, Save to list) get a height floor (`.tall`), so short confirm sheets don't show a big empty gap.
 - **The active tab's amber fill stays:** the brand kit says Amber is for "active tab backgrounds (with Walnut text)". The mockups show Deep Amber bold text instead; the code follows the brand kit, as it has since step 1.1.
+
+## November 30, 2026: v1.6 small wins (step 14.0)
+- **v1.6 takes three items from the PRD Later list:** Drinks I've made (#14), a color for each drink list (#16) and Fill rise in the recipe's own glass (#15). Small, offline, and built on data the app already keeps.
+- **Drinks I've made opens from a Home card,** not from Saved or Settings: it's a little "look what you've done" moment, and Home is where those live.
+- **The log groups by day and lets you remove an entry, with Undo,** to fix an accidental tap. No per-drink counts in v1.6.
+- **List colors show on the list page's header blob and as dots in the Save to list sheet,** not on the Saved rows. The palette is the five Atomic Garden accents (Amber, Mustard, Avocado, Teal, Rust); color is never the only way to tell lists apart.
+- **No version change:** the list color is optional, like the description, so older saves and backup files load as before.
+- **"Other" glasses fill as a rocks glass;** highball and collins share one drawing.
+- **One preview page instead of a full mockup set (step 14.1):** the changes are small and mostly reuse v1.5 layouts.

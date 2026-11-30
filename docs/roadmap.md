@@ -604,6 +604,67 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 
 ---
 
+## Phase 14: v1.6 Small wins (6 sessions)
+
+The rules are in PRD section 17: a Drinks I've made screen opened from a Home card, a color for each drink list, and Fill rise in the recipe's own glass. One optional data field (list color), no version change, no new packages.
+
+### 14.0 Docs
+**Prompt:**
+> Move Later #14, #15 and #16 into a new PRD section 17, add this phase, and log the decisions. Docs only.
+
+**Done when:**
+- [x] PRD section 17 and section 8 (list color) are written; Later #14 to #16 are marked as moved
+- [x] The decisions are in `decisions.md`
+
+### 14.1 Preview page
+**Prompt:**
+> Read PRD section 17. Draw one HTML preview in `docs/screens/` in the same style as the others: the Home card, Drinks I've made (with an undo bar), a list's Edit with the color picker, a list page with a colored blob, the Save to list sheet with dots, and the six glass drawings empty and full. Add it to the screens README.
+
+**Done when:**
+- [ ] The preview exists and the screens README lists it
+- [ ] I've looked at it and said OK
+
+### 14.2 Drinks I've made
+**Prompt:**
+> Build the Home card and the Drinks I've made screen from the preview: day groups newest first, remove with undo. Put the day grouping in `src/logic/` with tests, and add a store action to remove a log entry (and put it back for Undo), with tests. No data shape change.
+
+**Done when:**
+- [ ] The Home card shows the count and opens the screen; it has an empty state
+- [ ] Entries are grouped under Today, Yesterday and dates, newest first, with tests
+- [ ] Remove shows the undo bar, and Undo puts the entry back in place, with tests
+- [ ] Recipes no longer in the app are skipped without an error
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 14.3 List colors
+**Prompt:**
+> Add the optional list `color` (amber, mustard, avocado, teal, rust) to the type, `updateList` and backup checks, with tests. Then the Color picker in Edit, the colored header blob on the list page, and the dots in the Save to list sheet.
+
+**Done when:**
+- [ ] Color is optional; old saves and files load as before, and a wrong color rejects the file, with tests
+- [ ] The picker is a labeled radio group with None plus five colors, saved with Done
+- [ ] The list page blob and the Save to list dots use the color
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 14.4 Fill rise in the recipe's glass
+**Prompt:**
+> Draw the I made this glass as the recipe's own glass (rocks, coupe, highball/collins, flute, martini, mug; other uses rocks), matching the preview. Keep the Fill rise timing and the reduce-motion behavior.
+
+**Done when:**
+- [ ] Each glass fills to a sensible level and the check still shows
+- [ ] Reduce motion shows the full glass with the check, no animation
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 14.5 Check and release v1.6
+**Prompt:**
+> Check the new screens against the preview and the brand rules, on a phone too. List any differences before fixing them. Update the README and `decisions.md`, set the version to 1.6.0 and tag `v1.6`.
+
+**Done when:**
+- [ ] Screens match the preview, or the difference is in `decisions.md`
+- [ ] README mentions Drinks I've made, list colors and the glasses
+- [ ] Version 1.6.0, tagged `v1.6`
+
+---
+
 ## What's next
 
 After v1.5, check the keyboard and screen reader on a phone (open box in 13.4), then pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
@@ -627,3 +688,4 @@ After v1.5, check the keyboard and screen reader on a phone (open box in 13.4), 
 | 11 Motion (v1.4) | M.1-M.6 | ☑ |
 | 12 Party Mode | P.0-P.9 | ☐ |
 | 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☑ |
+| 14 Small wins (v1.6) | 14.0-14.5 | ☐ |
