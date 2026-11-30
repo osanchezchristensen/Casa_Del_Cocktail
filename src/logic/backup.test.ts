@@ -17,6 +17,7 @@ const data: BackupData = {
   ],
   favorites: [{ recipeId: 'negroni', savedAt: '2026-10-22T00:00:00.000Z' }],
   madeDrinks: [{ recipeId: 'daiquiri', madeAt: '2026-10-23T00:00:00.000Z' }],
+  lists: [{ id: 'l1', name: 'Date night', recipeIds: ['negroni', 'daiquiri'], createdAt: '2026-11-30T00:00:00.000Z' }],
   settings: { allowSwaps: true, onboardingDone: true, ageConfirmed: true },
 }
 
@@ -29,7 +30,7 @@ test('export then import gives back exactly what went in', () => {
 
 test('the export has the app name, version and date', () => {
   const backup = buildBackup(data, new Date('2026-10-25T12:00:00Z'))
-  expect(backup).toMatchObject({ app: 'casa-del-cocktail', version: 4, exportedAt: '2026-10-25T12:00:00.000Z' })
+  expect(backup).toMatchObject({ app: 'casa-del-cocktail', version: 5, exportedAt: '2026-10-25T12:00:00.000Z' })
 })
 
 test('extra fields in the file are dropped', () => {
@@ -41,7 +42,7 @@ describe('invalid files are rejected', () => {
   test.each([
     ['broken JSON', '{ not json'],
     ['another app', fileFor({ app: 'other-app' })],
-    ['a newer version', fileFor({ version: 5 })],
+    ['a newer version', fileFor({ version: 6 })],
     ['no version', fileFor({ version: undefined })],
     ['bottles missing', fileFor({ bottles: undefined })],
     ['a bad level', fileFor({ bottles: [{ ...data.bottles[0], level: 'half-ish' }] })],
@@ -50,6 +51,11 @@ describe('invalid files are rejected', () => {
     ['a bad favorite', fileFor({ favorites: [{ recipeId: 3 }] })],
     ['made drinks missing', fileFor({ madeDrinks: undefined })],
     ['a made drink without madeAt', fileFor({ madeDrinks: [{ recipeId: 'daiquiri' }] })],
+    ['lists missing', fileFor({ lists: undefined })],
+    ['a list with a blank name', fileFor({ lists: [{ ...data.lists[0], name: '   ' }] })],
+    ['a list name over 40 characters', fileFor({ lists: [{ ...data.lists[0], name: 'x'.repeat(41) }] })],
+    ['a list with a bad recipe id', fileFor({ lists: [{ ...data.lists[0], recipeIds: ['negroni', 7] }] })],
+    ['a list without createdAt', fileFor({ lists: [{ ...data.lists[0], createdAt: undefined }] })],
     ['settings missing', fileFor({ settings: undefined })],
     ['a plain list', '[]'],
   ])('%s', (_, text) => {
@@ -83,5 +89,18 @@ describe('madeDrinks (I made this)', () => {
   test('extra fields on a made drink are dropped', () => {
     const madeDrinks = [{ ...data.madeDrinks[0], sneaky: 'x' }]
     expect(parseBackup(fileFor({ madeDrinks }))?.madeDrinks[0]).not.toHaveProperty('sneaky')
+  })
+})
+
+describe('lists (drink lists, PRD section 16)', () => {
+  test('a version 4 backup has no lists and imports with none', () => {
+    expect(parseBackup(fileFor({ version: 4, lists: undefined }))?.lists).toEqual([])
+  })
+
+  test('a drink repeated in a list is kept once, and extra fields are dropped', () => {
+    const lists = [{ ...data.lists[0], recipeIds: ['negroni', 'daiquiri', 'negroni'], sneaky: 'x' }]
+    const [list] = parseBackup(fileFor({ lists }))!.lists
+    expect(list.recipeIds).toEqual(['negroni', 'daiquiri'])
+    expect(list).not.toHaveProperty('sneaky')
   })
 })

@@ -102,6 +102,17 @@ export type MadeDrink = {
   madeAt: string
 }
 
+/** A drink list: your own named list of recipes, like a playlist (PRD section 16). */
+export type RecipeList = {
+  id: string
+  /** 1 to 40 characters, trimmed. Two lists can share a name. */
+  name: string
+  /** In the order you set; each recipe at most once. */
+  recipeIds: string[]
+  /** ISO date string. */
+  createdAt: string
+}
+
 export type Settings = {
   allowSwaps: boolean
   /** True once the first-run tour is finished or skipped (PRD section 13). */

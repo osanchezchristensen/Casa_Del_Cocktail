@@ -3,13 +3,14 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { SAMPLE_CART } from '../data/sampleCart.ts'
 import type { BackupData } from '../logic/backup.ts'
-import type { Bottle, Favorite, Level, MadeDrink, PastBottle, Settings } from '../types.ts'
+import type { Bottle, Favorite, Level, MadeDrink, PastBottle, RecipeList, Settings } from '../types.ts'
 
 type State = {
   bottles: Bottle[]
   pastBottles: PastBottle[]
   favorites: Favorite[]
   madeDrinks: MadeDrink[]
+  lists: RecipeList[]
   settings: Settings
   /** Each pick becomes a new bottle at Full. A blank name is left off. */
   addBottles: (picks: { ingredientId: string; name?: string }[]) => void
@@ -28,6 +29,17 @@ type State = {
   toggleFavorite: (recipeId: string) => void
   /** Logs one "I made this" tap. Bottle levels stay as they are. */
   logMade: (recipeId: string) => void
+  /** Makes a drink list, with the recipe already in it if one is given. Returns its id, or null for a blank name. */
+  createList: (name: string, recipeId?: string) => string | null
+  /** A blank name is ignored. */
+  renameList: (id: string, name: string) => void
+  /** Only the list goes; the recipes and favorites don't change. */
+  deleteList: (id: string) => void
+  /** Adds the recipe at the bottom, or at position `at` (used by Undo). Never adds it twice. */
+  addToList: (listId: string, recipeId: string, at?: number) => void
+  removeFromList: (listId: string, recipeId: string) => void
+  /** One spot up (-1) or down (+1). Does nothing at the ends. */
+  moveInList: (listId: string, recipeId: string, step: -1 | 1) => void
   /** Replaces everything with a checked backup (see src/logic/backup.ts). */
   restoreBackup: (data: BackupData) => void
   /** Fills the cart with the demo bottles in src/data/sampleCart.ts. */
@@ -42,14 +54,18 @@ const newBottle = (ingredientId: string, level: Level, name?: string): Bottle =>
   addedAt: new Date().toISOString(),
 })
 
+/** List names are trimmed and at most 40 characters (PRD section 16). Empty means "no name". */
+export const cleanListName = (name: string) => name.trim().slice(0, 40).trim()
+
 /**
  * Upgrades data saved by an older version.
  * v1 had no onboardingDone: anyone with bottles or favorites skips the tour.
  * v2 had no ageConfirmed: everyone is asked once.
  * v3 had no madeDrinks: the log starts empty.
+ * v4 had no lists: you start with none.
  */
 export function migrateSaved(saved: unknown, version: number) {
-  const s = saved as Pick<State, 'bottles' | 'favorites' | 'madeDrinks' | 'settings'>
+  const s = saved as Pick<State, 'bottles' | 'favorites' | 'madeDrinks' | 'lists' | 'settings'>
   if (version < 2) {
     s.settings = { ...s.settings, onboardingDone: (s.bottles?.length ?? 0) > 0 || (s.favorites?.length ?? 0) > 0 }
   }
@@ -59,19 +75,23 @@ export function migrateSaved(saved: unknown, version: number) {
   if (version < 4) {
     s.madeDrinks = []
   }
+  if (version < 5) {
+    s.lists = []
+  }
   return s as State
 }
 
 export const useStore = create<State>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       bottles: [],
       pastBottles: [],
       favorites: [],
       madeDrinks: [],
+      lists: [],
       settings: { allowSwaps: false, onboardingDone: false, ageConfirmed: false },
-      restoreBackup: ({ bottles, pastBottles, favorites, madeDrinks, settings }) =>
-        set({ bottles, pastBottles, favorites, madeDrinks, settings }),
+      restoreBackup: ({ bottles, pastBottles, favorites, madeDrinks, lists, settings }) =>
+        set({ bottles, pastBottles, favorites, madeDrinks, lists, settings }),
       loadSampleCart: () => set({ bottles: SAMPLE_CART.map((b) => newBottle(b.ingredientId, b.level, b.name)) }),
       toggleFavorite: (recipeId) =>
         set((s) => ({
@@ -81,6 +101,42 @@ export const useStore = create<State>()(
         })),
       logMade: (recipeId) =>
         set((s) => ({ madeDrinks: [...s.madeDrinks, { recipeId, madeAt: new Date().toISOString() }] })),
+      createList: (name, recipeId) => {
+        const clean = cleanListName(name)
+        if (!clean) return null
+        const list = { id: crypto.randomUUID(), name: clean, recipeIds: recipeId ? [recipeId] : [], createdAt: new Date().toISOString() }
+        set({ lists: [...get().lists, list] })
+        return list.id
+      },
+      renameList: (id, name) => {
+        const clean = cleanListName(name)
+        if (clean) set((s) => ({ lists: s.lists.map((l) => (l.id === id ? { ...l, name: clean } : l)) }))
+      },
+      deleteList: (id) => set((s) => ({ lists: s.lists.filter((l) => l.id !== id) })),
+      addToList: (listId, recipeId, at) =>
+        set((s) => ({
+          lists: s.lists.map((l) => {
+            if (l.id !== listId || l.recipeIds.includes(recipeId)) return l
+            const recipeIds = [...l.recipeIds]
+            recipeIds.splice(at ?? recipeIds.length, 0, recipeId)
+            return { ...l, recipeIds }
+          }),
+        })),
+      removeFromList: (listId, recipeId) =>
+        set((s) => ({
+          lists: s.lists.map((l) => (l.id === listId ? { ...l, recipeIds: l.recipeIds.filter((r) => r !== recipeId) } : l)),
+        })),
+      moveInList: (listId, recipeId, step) =>
+        set((s) => ({
+          lists: s.lists.map((l) => {
+            const from = l.recipeIds.indexOf(recipeId)
+            const to = from + step
+            if (l.id !== listId || from === -1 || to < 0 || to >= l.recipeIds.length) return l
+            const recipeIds = [...l.recipeIds]
+            ;[recipeIds[from], recipeIds[to]] = [recipeIds[to], recipeIds[from]]
+            return { ...l, recipeIds }
+          }),
+        })),
       setAllowSwaps: (on) => set((s) => ({ settings: { ...s.settings, allowSwaps: on } })),
       finishOnboarding: () => set((s) => ({ settings: { ...s.settings, onboardingDone: true } })),
       confirmAge: () => set((s) => ({ settings: { ...s.settings, ageConfirmed: true } })),
@@ -121,6 +177,6 @@ export const useStore = create<State>()(
         }),
     }),
     // Bump version (and add a migrate function) whenever the saved shape changes.
-    { name: 'casa-del-cocktail', version: 4, migrate: migrateSaved },
+    { name: 'casa-del-cocktail', version: 5, migrate: migrateSaved },
   ),
 )

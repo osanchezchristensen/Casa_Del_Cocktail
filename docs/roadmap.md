@@ -563,11 +563,11 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 > Plan the data change first and wait for my OK. Add `lists` to the store with actions to create, rename and delete a list, add and remove a drink, and move a drink up or down. Store and backup version 5 with migrations. No screens yet.
 
 **Done when:**
-- [ ] The `RecipeList` type is in `src/types.ts`
-- [ ] Each store action has a test
-- [ ] Old saves and version 4 backups load with no lists, with tests
-- [ ] Import rejects bad list data, with a test
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] The `RecipeList` type is in `src/types.ts`
+- [x] Each store action has a test
+- [x] Old saves and version 4 backups load with no lists, with tests
+- [x] Import rejects bad list data, with a test
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 13.4 Save to list sheet
 **Prompt:**

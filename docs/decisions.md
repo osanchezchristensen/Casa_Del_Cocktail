@@ -170,3 +170,9 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **The Recipe Book header shows "70 recipes · you can make 14",** and the base spirit buttons sit on one row that scrolls sideways, so the recipes start higher up.
 - **Two screens added that the rules called for:** "nothing found" with a Clear search and filters button, and a Delete list confirm sheet.
 - **My lists stays under Favorites,** as planned. If a long Favorites list makes the lists hard to reach, revisit in step 13.6.
+
+## November 30, 2026: drink lists in the store (step 13.3)
+- **Store version 5 and backup version 5** add `lists`. Older saves and backup files start with no lists, so nothing anyone has saved changes.
+- **A bad list rejects the whole backup file,** the same as a bad bottle: import never half-works.
+- **A drink repeated in a list inside a backup file is kept once,** instead of rejecting the file: it's harmless to fix.
+- **Undo puts a removed drink back in its old spot** by passing its position to `addToList`, so no extra "removed drinks" data is saved.

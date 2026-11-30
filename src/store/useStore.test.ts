@@ -51,8 +51,10 @@ test('restoring a backup replaces bottles, past bottles, favorites and settings'
     pastBottles: [],
     favorites: [{ recipeId: 'negroni', savedAt: '2026-10-02T00:00:00.000Z' }],
     madeDrinks: [{ recipeId: 'daiquiri', madeAt: '2026-10-03T00:00:00.000Z' }],
+    lists: [{ id: 'l1', name: 'Date night', recipeIds: ['negroni', 'daiquiri'], createdAt: '2026-11-30T00:00:00.000Z' }],
     settings: { allowSwaps: true, onboardingDone: true, ageConfirmed: true },
   })
+  expect(store().lists.map((l) => l.name)).toEqual(['Date night'])
   expect(store().bottles).toEqual([bottle])
   expect(store().pastBottles).toEqual([])
   expect(store().favorites.map((f) => f.recipeId)).toEqual(['negroni'])
@@ -66,15 +68,17 @@ test('export, wipe, import: everything comes back (PRD v1 check)', () => {
   store().setAllowSwaps(true)
   store().confirmAge()
   store().logMade('negroni')
-  const { bottles, pastBottles, favorites, madeDrinks, settings } = store()
-  const before = { bottles, pastBottles, favorites, madeDrinks, settings }
+  useStore.setState({ lists: [] })
+  store().createList('Date night', 'negroni')
+  const { bottles, pastBottles, favorites, madeDrinks, lists, settings } = store()
+  const before = { bottles, pastBottles, favorites, madeDrinks, lists, settings }
   const file = JSON.stringify(buildBackup(before))
 
-  useStore.setState({ bottles: [], pastBottles: [], favorites: [], madeDrinks: [], settings: { allowSwaps: false, onboardingDone: false, ageConfirmed: false } })
+  useStore.setState({ bottles: [], pastBottles: [], favorites: [], madeDrinks: [], lists: [], settings: { allowSwaps: false, onboardingDone: false, ageConfirmed: false } })
   store().restoreBackup(parseBackup(file)!)
 
-  const { bottles: b, pastBottles: p, favorites: f, madeDrinks: m, settings: s } = store()
-  expect({ bottles: b, pastBottles: p, favorites: f, madeDrinks: m, settings: s }).toEqual(before)
+  const { bottles: b, pastBottles: p, favorites: f, madeDrinks: m, lists: l, settings: s } = store()
+  expect({ bottles: b, pastBottles: p, favorites: f, madeDrinks: m, lists: l, settings: s }).toEqual(before)
 })
 
 test('the sample cart replaces the bottles, uses known ingredients and shows every level', () => {
@@ -177,5 +181,79 @@ describe('I made this (PRD section 8)', () => {
   test('a v3 save starts with an empty made-drinks log', () => {
     const v3Save = { bottles: [], pastBottles: [], favorites: [], settings: { allowSwaps: false, onboardingDone: true, ageConfirmed: true } }
     expect(migrateSaved(v3Save, 3).madeDrinks).toEqual([])
+  })
+})
+
+describe('drink lists (PRD section 16)', () => {
+  beforeEach(() => useStore.setState({ lists: [], favorites: [] }))
+  const list = () => store().lists[0]
+  const makeList = (...recipeIds: string[]) => {
+    const id = store().createList('Date night')!
+    recipeIds.forEach((r) => store().addToList(id, r))
+    return id
+  }
+
+  test('a new list is trimmed, starts with the recipe if given, and returns its id', () => {
+    const id = store().createList('  Summer patio  ', 'mojito')
+    expect(list()).toMatchObject({ id, name: 'Summer patio', recipeIds: ['mojito'] })
+    expect(list().createdAt).toBeTruthy()
+  })
+
+  test('a blank name makes no list; a long one is cut to 40 characters', () => {
+    expect(store().createList('   ')).toBeNull()
+    expect(store().lists).toEqual([])
+    store().createList('x'.repeat(50))
+    expect(list().name).toHaveLength(40)
+  })
+
+  test('rename changes the name; a blank name is ignored', () => {
+    const id = makeList()
+    store().renameList(id, ' Patio ')
+    expect(list().name).toBe('Patio')
+    store().renameList(id, '  ')
+    expect(list().name).toBe('Patio')
+  })
+
+  test('drinks go to the bottom, only once per list', () => {
+    makeList('negroni', 'daiquiri', 'negroni')
+    expect(list().recipeIds).toEqual(['negroni', 'daiquiri'])
+  })
+
+  test('removing a drink, then undo, puts it back in its spot', () => {
+    const id = makeList('negroni', 'daiquiri', 'mojito')
+    store().removeFromList(id, 'daiquiri')
+    expect(list().recipeIds).toEqual(['negroni', 'mojito'])
+    store().addToList(id, 'daiquiri', 1)
+    expect(list().recipeIds).toEqual(['negroni', 'daiquiri', 'mojito'])
+  })
+
+  test('moving up and down swaps neighbours and stops at the ends', () => {
+    const id = makeList('negroni', 'daiquiri', 'mojito')
+    store().moveInList(id, 'mojito', -1)
+    expect(list().recipeIds).toEqual(['negroni', 'mojito', 'daiquiri'])
+    store().moveInList(id, 'negroni', -1)
+    store().moveInList(id, 'daiquiri', 1)
+    expect(list().recipeIds).toEqual(['negroni', 'mojito', 'daiquiri'])
+  })
+
+  test('changes only touch the chosen list', () => {
+    const a = makeList('negroni')
+    const b = store().createList('Patio', 'negroni')!
+    store().removeFromList(a, 'negroni')
+    expect(store().lists.find((l) => l.id === b)!.recipeIds).toEqual(['negroni'])
+  })
+
+  test('deleting a list keeps favorites and the other lists', () => {
+    store().toggleFavorite('negroni')
+    const a = makeList('negroni')
+    store().createList('Patio')
+    store().deleteList(a)
+    expect(store().lists.map((l) => l.name)).toEqual(['Patio'])
+    expect(store().favorites.map((f) => f.recipeId)).toEqual(['negroni'])
+  })
+
+  test('a v4 save gets an empty lists field', () => {
+    const v4 = { bottles: [], pastBottles: [], favorites: [], madeDrinks: [], settings: { allowSwaps: false, onboardingDone: true, ageConfirmed: true } }
+    expect(migrateSaved(v4, 4).lists).toEqual([])
   })
 })
