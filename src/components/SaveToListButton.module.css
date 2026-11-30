@@ -1,0 +1,4 @@
+/* Same shape as the heart, but cork instead of the heart's rust. The [type] beats the heart's color rule. */
+.button[type='button'] {
+  color: var(--cork);
+}

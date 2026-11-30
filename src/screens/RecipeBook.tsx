@@ -85,7 +85,7 @@ function RecipeBook() {
       ) : (
         <ul className={styles.list}>
           {shown.map((m) => (
-            <RecipeRow key={m.recipe.id} {...m} showStatus />
+            <RecipeRow key={m.recipe.id} {...m} showStatus saveToList />
           ))}
         </ul>
       )}

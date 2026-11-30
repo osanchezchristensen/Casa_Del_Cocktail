@@ -5,6 +5,7 @@ import { mainIngredients, type MakeableRecipe } from '../logic/matching.ts'
 import { sourceLabel, swapText } from '../logic/recipeDisplay.ts'
 import FavoriteButton from './FavoriteButton.tsx'
 import GlassIcon from './GlassIcon.tsx'
+import SaveToListButton from './SaveToListButton.tsx'
 import styles from './CocktailCard.module.css'
 
 function CocktailCard({ recipe, match }: MakeableRecipe) {
@@ -31,6 +32,7 @@ function CocktailCard({ recipe, match }: MakeableRecipe) {
         <span className={styles.tag}>{sourceLabel(recipe.source)}</span>
       </div>
       </Link>
+      <SaveToListButton recipeId={recipe.id} recipeName={recipe.name} className={styles.save} />
       <FavoriteButton recipeId={recipe.id} className={styles.heart} />
     </li>
   )

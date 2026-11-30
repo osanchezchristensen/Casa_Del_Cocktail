@@ -65,6 +65,11 @@
   font-weight: 700;
 }
 
+/* Keeps the icon full size when a long "Needs ..." line wraps. */
+.status svg {
+  flex-shrink: 0;
+}
+
 .ready {
   color: var(--avocado);
 }
@@ -75,6 +80,17 @@
 
 .missing {
   color: var(--rust);
+}
+
+.twoButtons .link {
+  padding-right: 100px;
+}
+
+.save {
+  position: absolute;
+  top: 50%;
+  right: 52px;
+  transform: translateY(-50%);
 }
 
 .heart {

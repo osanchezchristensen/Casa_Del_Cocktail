@@ -1,0 +1,99 @@
+.drink {
+  margin: 2px 0 0;
+  color: var(--cork);
+  font-size: 14px;
+}
+
+.lists {
+  margin: 0 0 18px;
+  padding: 2px 16px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.lists li + li {
+  border-top: 1px solid var(--divider);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  cursor: pointer;
+}
+
+.row input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--avocado);
+}
+
+.row input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  color: var(--cork);
+  font-size: 13px;
+}
+
+.newRow {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.newRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add {
+  composes: squish from global;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid var(--walnut);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--walnut);
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+}
+
+.add:disabled {
+  border-color: var(--line);
+  color: var(--cork);
+  cursor: default;
+}
+
+.add:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--cork);
+  font-size: 13px;
+}

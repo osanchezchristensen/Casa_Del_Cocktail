@@ -574,11 +574,11 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 > Build the Save to list sheet from the mockup, opened from a Save to list button on the recipe page and on cards. Tick a list to add the drink, untick to remove it. New list adds a list and puts the drink in it.
 
 **Done when:**
-- [ ] The sheet shows every list, ticked if the drink is in it
-- [ ] New list makes the list with the drink already in it
-- [ ] Names are required and trimmed, up to 40 characters
-- [ ] Works with the keyboard and a screen reader
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] The sheet shows every list, ticked if the drink is in it
+- [x] New list makes the list with the drink already in it
+- [x] Names are required and trimmed, up to 40 characters
+- [ ] Works with the keyboard and a screen reader (checked in 13.6)
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 13.5 My lists and the list page
 **Prompt:**

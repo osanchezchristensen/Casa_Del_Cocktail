@@ -5,15 +5,18 @@ import type { MakeableRecipe } from '../logic/matching.ts'
 import { sourceLabel, swapText } from '../logic/recipeDisplay.ts'
 import FavoriteButton from './FavoriteButton.tsx'
 import GlassIcon from './GlassIcon.tsx'
+import SaveToListButton from './SaveToListButton.tsx'
 import styles from './RecipeRow.module.css'
 
 type Props = MakeableRecipe & {
   /** Show Ready / Swap as a word too. Favorites leaves it off: its section heading already says Ready. */
   showStatus?: boolean
+  /** Adds the Save to list button left of the heart (Recipe Book cards). */
+  saveToList?: boolean
 }
 
 /** A compact recipe card: glass, name, status and source, with the heart. Used on Recipes. */
-function RecipeRow({ recipe, match, showStatus = false }: Props) {
+function RecipeRow({ recipe, match, showStatus = false, saveToList = false }: Props) {
   const ready = match.status !== 'missing'
   const source = <span className={styles.sub}>{sourceLabel(recipe.source)}</span>
 
@@ -42,7 +45,7 @@ function RecipeRow({ recipe, match, showStatus = false }: Props) {
   }
 
   return (
-    <li className={ready ? styles.row : `${styles.row} ${styles.muted}`}>
+    <li className={`${styles.row} ${ready ? '' : styles.muted} ${saveToList ? styles.twoButtons : ''}`}>
       <Link to={`/make/${recipe.id}`} className={styles.link}>
         <span className={styles.glass}>
           <GlassIcon glass={recipe.glass} size={24} />
@@ -54,6 +57,7 @@ function RecipeRow({ recipe, match, showStatus = false }: Props) {
           {(showStatus || ready) && source}
         </span>
       </Link>
+      {saveToList && <SaveToListButton recipeId={recipe.id} recipeName={recipe.name} className={styles.save} />}
       <FavoriteButton recipeId={recipe.id} className={styles.heart} />
     </li>
   )

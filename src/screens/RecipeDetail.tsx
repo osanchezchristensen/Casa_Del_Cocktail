@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import FavoriteButton from '../components/FavoriteButton.tsx'
 import GlassIcon from '../components/GlassIcon.tsx'
 import MadeThis from '../components/MadeThis.tsx'
+import SaveToListButton from '../components/SaveToListButton.tsx'
 import { ALL_RECIPES } from '../data/recipes.ts'
 import { ingredientName } from '../logic/cart.ts'
 import { ingredientStatuses, matchRecipe, ownedIngredientIds, type RowStatus } from '../logic/matching.ts'
@@ -62,7 +63,10 @@ function RecipeDetail() {
     <>
       <div className={styles.topRow}>
         {back}
-        <FavoriteButton recipeId={recipe.id} large />
+        <span className={styles.topActions}>
+          <SaveToListButton recipeId={recipe.id} recipeName={recipe.name} large />
+          <FavoriteButton recipeId={recipe.id} large />
+        </span>
       </div>
 
       <div className={styles.title}>
