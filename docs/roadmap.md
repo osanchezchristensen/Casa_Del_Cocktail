@@ -650,9 +650,9 @@ The rules are in PRD section 17: a Drinks I've made screen opened from a Home ca
 > Draw the I made this glass as the recipe's own glass (rocks, coupe, highball/collins, flute, martini, mug; other uses rocks), matching the preview. Keep the Fill rise timing and the reduce-motion behavior.
 
 **Done when:**
-- [ ] Each glass fills to a sensible level and the check still shows
-- [ ] Reduce motion shows the full glass with the check, no animation
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] Each glass fills to a sensible level and the check still shows
+- [x] Reduce motion shows the full glass with the check, no animation
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 14.5 Check and release v1.6
 **Prompt:**

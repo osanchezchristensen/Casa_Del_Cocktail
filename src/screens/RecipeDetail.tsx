@@ -120,7 +120,7 @@ function RecipeDetail() {
         ))}
       </ol>
 
-      <MadeThis key={recipe.id} recipeId={recipe.id} />
+      <MadeThis key={recipe.id} recipeId={recipe.id} glass={recipe.glass} />
     </>
   )
 }
