@@ -208,10 +208,22 @@ describe('drink lists (PRD section 16)', () => {
 
   test('rename changes the name; a blank name is ignored', () => {
     const id = makeList()
-    store().renameList(id, ' Patio ')
+    store().updateList(id, { name: ' Patio ' })
     expect(list().name).toBe('Patio')
-    store().renameList(id, '  ')
+    store().updateList(id, { name: '  ' })
     expect(list().name).toBe('Patio')
+  })
+
+  test('a description is trimmed and cut to 120 characters; blank removes it; leaving it out keeps it', () => {
+    const id = makeList()
+    store().updateList(id, { name: 'Date night', description: '  Low and slow.  ' })
+    expect(list().description).toBe('Low and slow.')
+    store().updateList(id, { name: 'Date nite' })
+    expect(list().description).toBe('Low and slow.')
+    store().updateList(id, { description: 'x'.repeat(150) })
+    expect(list().description).toHaveLength(120)
+    store().updateList(id, { description: '   ' })
+    expect(list()).not.toHaveProperty('description')
   })
 
   test('drinks go to the bottom, only once per list', () => {

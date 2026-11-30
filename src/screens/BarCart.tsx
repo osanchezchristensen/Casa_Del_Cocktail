@@ -18,6 +18,7 @@ import {
   levelSummary,
   type CartFilter,
 } from '../logic/cart.ts'
+import { summarizeNames } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
 import type { Bottle, Level } from '../types.ts'
 import styles from './BarCart.module.css'
@@ -196,7 +197,7 @@ function BarCart() {
                       <summary className={styles.familyTitle}>
                         <span className={styles.familyText}>
                           <span className={styles.familyName}>{family.name}</span>
-                          <span className={styles.preview}>{family.bottles.map(label).join(', ')}</span>
+                          <span className={styles.preview}>{summarizeNames(family.bottles.map(label))}</span>
                         </span>
                         <span className={styles.familyCount}>
                           {family.bottles.length} {family.bottles.length === 1 ? 'bottle' : 'bottles'}

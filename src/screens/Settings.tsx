@@ -1,9 +1,10 @@
 import { ChevronLeft, Download, RotateCcw, Upload } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import AllowSwapsCard from '../components/AllowSwapsCard.tsx'
 import HeaderBlob from '../components/HeaderBlob.tsx'
 import sheet from '../components/Sheet.module.css'
+import { useSheet } from '../components/useSheet.ts'
 import { buildBackup, parseBackup, type BackupData } from '../logic/backup.ts'
 import { useStore } from '../store/useStore.ts'
 import styles from './Settings.module.css'
@@ -12,11 +13,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 // "Replace your cart?" Same <dialog> pattern as the Bar Cart sheets.
 function ConfirmImport({ backup, onCancel, onConfirm }: { backup: BackupData; onCancel: () => void; onConfirm: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
+  const dialogRef = useSheet()
 
   return (
     <dialog ref={dialogRef} className={sheet.sheet} onClose={onCancel} aria-labelledby="import-title">
@@ -26,7 +23,8 @@ function ConfirmImport({ backup, onCancel, onConfirm }: { backup: BackupData; on
       <div className={sheet.body}>
         <p>This will replace your current cart. Continue?</p>
         <p className={styles.backupSummary}>
-          The backup has {plural(backup.bottles.length, 'bottle')} and {plural(backup.favorites.length, 'favorite')}.
+          The backup has {plural(backup.bottles.length, 'bottle')}, {plural(backup.favorites.length, 'favorite')} and{' '}
+          {plural(backup.lists.length, 'list')}.
         </p>
       </div>
       <footer className={sheet.footer}>
@@ -117,7 +115,7 @@ function Settings() {
           About
         </h2>
         <p className={styles.text}>
-          Casa Del Cocktail is a home bar helper. Your cart, favorites and settings stay in this browser and are never
+          Casa Del Cocktail is a home bar helper. Your cart, favorites, lists and settings stay in this browser and are never
           sent anywhere.
         </p>
         <p className={`${styles.text} ${styles.tourText}`}>New here, or want a refresher?</p>

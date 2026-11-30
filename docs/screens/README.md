@@ -48,6 +48,8 @@ Drawn November 30, 2026 for PRD section 16 (roadmap step 13.1). In these mockups
 | [list-delete.html](list-delete.html) | Delete list (confirm sheet) | "The drinks stay in the app", rust **Delete list**, outlined **Keep it** |
 | [save-to-list.html](save-to-list.html) | Save to list sheet | A checkbox per list, **New list** name field with **Add**, **Done** |
 
+**Changed after these were drawn (November 30, 2026):** the switch says **All / Saved**, not All / Favorites. Saved is one card of lists with **Favorites pinned first** (heart icon), then your lists and New list; the hearted drinks moved to their own Favorites page, laid out like `list.html` without Edit. Lists also got an optional description: a box under List name in Edit, shown under the title. See PRD section 16.
+
 **Not drawn:** the **Save to list** button on the recipe page goes next to the heart, in the same style. With no lists yet, My lists shows one line ("No lists yet. Make one for date night, the patio, whatever you like.") above the New list row.
 
 **Shared across the main screens (not onboarding):** bottom navigation with Bar Cart and Make Now on the left, a round Amber Home button in the center (level with the other tabs), Unlock and Favorites (Recipes from v1.5) on the right. The active tab is Deep Amber and bold.

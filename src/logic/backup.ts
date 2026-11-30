@@ -49,6 +49,7 @@ const isList = (v: unknown): v is Obj =>
   isStr(v.name) &&
   v.name.trim().length > 0 &&
   v.name.length <= 40 &&
+  (v.description === undefined || (isStr(v.description) && v.description.length <= 120)) &&
   Array.isArray(v.recipeIds) &&
   v.recipeIds.every(isStr) &&
   isStr(v.createdAt)
@@ -89,6 +90,7 @@ export function parseBackup(text: string): BackupData | null {
     lists: lists.map((l) => ({
       id: l.id as string,
       name: (l.name as string).trim(),
+      ...((l.description as string | undefined)?.trim() ? { description: (l.description as string).trim() } : {}),
       recipeIds: [...new Set(l.recipeIds as string[])],
       createdAt: l.createdAt as string,
     })),

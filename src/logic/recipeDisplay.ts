@@ -3,10 +3,15 @@ import type { Recipe, RecipeSource, Unit } from '../types.ts'
 import { ingredientName } from './cart.ts'
 import type { Swap } from './matching.ts'
 
-/** Up to three names in full; longer lists show two and "and N more". */
-export function summarizeNames(names: string[]): string {
-  if (names.length <= 3) return names.join(', ')
-  return `${names.slice(0, 2).join(', ')}, and ${names.length - 2} more`
+/**
+ * Keeps a list of names from running on: up to `keep` in full, then "+N more"
+ * ("bourbon, cinnamon schnapps +2 more"). The count matters, so no plain CSS ellipsis.
+ * Recipe cards keep one name, so cards in a list stay a similar height; elsewhere two.
+ */
+export function summarizeNames(names: string[], keep = 2): string {
+  if (names.length <= keep) return names.join(', ')
+  // A non-breaking space keeps "+2 more" on one line in narrow cards.
+  return `${names.slice(0, keep).join(', ')} +${names.length - keep}\u00a0more`
 }
 
 const sourceKey =(s: RecipeSource) => (s.type === 'starter' ? 'starter' : `book:${s.title}`)
@@ -33,12 +38,15 @@ export const matchesSource = (recipe: Recipe, key: string) => key === 'all' || s
 export const sourceLabel = (s: RecipeSource) =>
   s.type === 'starter' ? 'Casa starter set' : `From ${s.title}, p. ${s.page}`
 
+/** The short form on recipe cards, so a long book title doesn't wrap: "Book, p. 13". The recipe page shows the full one. */
+export const cardSourceLabel = (s: RecipeSource) => (s.type === 'starter' ? 'Casa starter set' : `Book, p. ${s.page}`)
+
 // "Dark rum" reads better mid-sentence as "dark rum".
 export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
-/** "aged rum for white rum", for each swap a recipe uses. */
+/** "aged rum for white rum +1 more" on recipe cards: one swap in full, then the count. */
 export const swapText = (swaps: Swap[]) =>
-  swaps.map((s) => `${lowerFirst(ingredientName(s.used))} for ${lowerFirst(ingredientName(s.needed))}`).join(', ')
+  summarizeNames(swaps.map((s) => `${lowerFirst(ingredientName(s.used))} for ${lowerFirst(ingredientName(s.needed))}`), 1)
 
 const FRACTIONS: Record<number, string> = { 0.25: '¼', 0.5: '½', 0.75: '¾' }
 

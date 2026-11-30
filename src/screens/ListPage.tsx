@@ -1,10 +1,11 @@
 import { Check, ChevronDown, ChevronLeft, ChevronUp, Pencil, Trash2, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import HeaderBlob from '../components/HeaderBlob.tsx'
 import RecipeRow from '../components/RecipeRow.tsx'
 import sheet from '../components/Sheet.module.css'
 import UndoBar, { type UndoItem } from '../components/UndoBar.tsx'
+import { useSheet } from '../components/useSheet.ts'
 import { ALL_RECIPES } from '../data/recipes.ts'
 import { splitRecipeIds } from '../logic/favorites.ts'
 import { ownedIngredientIds } from '../logic/matching.ts'
@@ -14,19 +15,17 @@ import favStyles from './Favorites.module.css'
 import styles from './ListPage.module.css'
 
 const back = (
-  <Link to="/recipes/favorites" className={styles.back}>
+  <Link to="/recipes/saved" className={styles.back}>
     <ChevronLeft size={20} aria-hidden />
-    Favorites
+    Saved
   </Link>
 )
 
 /** "Delete Date night?" bottom sheet. Same <dialog> pattern as the other sheets. */
 function DeleteSheet({ list, onDelete, onClose }: { list: RecipeList; onDelete: () => void; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
+  // Keep it gets focus first, so pressing Enter right away doesn't delete the list.
+  const keepRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useSheet(keepRef)
   return (
     <dialog ref={dialogRef} className={sheet.sheet} onClose={onClose} aria-labelledby="delete-title">
       <header className={sheet.header}>
@@ -39,7 +38,7 @@ function DeleteSheet({ list, onDelete, onClose }: { list: RecipeList; onDelete: 
         <button type="button" className={styles.deleteConfirm} onClick={onDelete}>
           Delete list
         </button>
-        <button type="button" className={sheet.secondary} onClick={onClose}>
+        <button ref={keepRef} type="button" className={sheet.secondary} onClick={onClose}>
           Keep it
         </button>
       </footer>
@@ -53,10 +52,11 @@ function ListPage() {
   const list = useStore((s) => s.lists.find((l) => l.id === id))
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
-  const { renameList, deleteList, addToList, removeFromList, moveInList } = useStore.getState()
+  const { updateList, deleteList, addToList, removeFromList, moveInList } = useStore.getState()
   const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState('')
+  const [description, setDescription] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [undo, setUndo] = useState<UndoItem | null>(null)
   const clearUndo = useCallback(() => setUndo(null), [])
@@ -72,7 +72,7 @@ function ListPage() {
         {back}
         <h1 className={styles.notFound}>This list isn't here anymore.</h1>
         <p className={styles.sub}>
-          It may have been deleted. Your other lists are on <Link to="/recipes/favorites">Favorites</Link>.
+          It may have been deleted. Your other lists are on <Link to="/recipes/saved">Saved</Link>.
         </p>
       </>
     )
@@ -85,10 +85,11 @@ function ListPage() {
 
   const startEditing = () => {
     setName(list.name)
+    setDescription(list.description ?? '')
     setEditing(true)
   }
   const finishEditing = () => {
-    renameList(list.id, name)
+    updateList(list.id, { name, description })
     setEditing(false)
   }
   const remove = (recipeId: string, recipeName: string) => {
@@ -114,6 +115,7 @@ function ListPage() {
         )}
       </div>
       <h1 className={styles.title}>{list.name}</h1>
+      {!editing && list.description && <p className={styles.description}>{list.description}</p>}
       <p className={styles.sub}>
         {editing
           ? `Editing · ${total} ${total === 1 ? 'drink' : 'drinks'}`
@@ -131,6 +133,18 @@ function ListPage() {
             maxLength={40}
             value={name}
             onChange={(e) => setName(e.target.value)}
+          />
+          <label htmlFor="list-description" className={`${styles.label} ${styles.secondLabel}`}>
+            Description <span className={styles.optional}>(optional)</span>
+          </label>
+          <textarea
+            id="list-description"
+            className={`${styles.input} ${styles.textarea}`}
+            maxLength={120}
+            rows={2}
+            placeholder="What's it for? Like Slow sippers for after dinner."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
           />
 
           {drinks.length > 0 && (

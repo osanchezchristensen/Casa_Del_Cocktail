@@ -3,12 +3,19 @@
   width: 100%;
   max-width: var(--column-width);
   max-height: 85vh;
+  max-height: 85dvh; /* follows the iPhone keyboard and toolbar; older browsers keep the line above */
   margin: auto auto 0;
   padding: 0;
   border: none;
   border-radius: var(--radius-card) var(--radius-card) 0 0;
   background: var(--cream);
   color: var(--walnut);
+}
+
+/* Sheets with a long, scrolling list (Add items, Save to list) keep a real height on small screens. */
+.tall {
+  min-height: min(60vh, 520px);
+  min-height: min(60dvh, 520px);
 }
 
 .sheet[open] {
@@ -42,6 +49,7 @@
 
 .body {
   flex: 1;
+  min-height: 0; /* lets the body shrink and scroll inside the sheet instead of pushing the footer out */
   overflow-y: auto;
   padding: 0 16px 16px;
 }

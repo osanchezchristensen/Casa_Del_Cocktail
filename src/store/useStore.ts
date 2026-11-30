@@ -31,8 +31,8 @@ type State = {
   logMade: (recipeId: string) => void
   /** Makes a drink list, with the recipe already in it if one is given. Returns its id, or null for a blank name. */
   createList: (name: string, recipeId?: string) => string | null
-  /** A blank name is ignored. */
-  renameList: (id: string, name: string) => void
+  /** Changes the name and/or description. A blank name is ignored; a blank description removes it. */
+  updateList: (id: string, changes: { name?: string; description?: string }) => void
   /** Only the list goes; the recipes and favorites don't change. */
   deleteList: (id: string) => void
   /** Adds the recipe at the bottom, or at position `at` (used by Undo). Never adds it twice. */
@@ -56,6 +56,9 @@ const newBottle = (ingredientId: string, level: Level, name?: string): Bottle =>
 
 /** List names are trimmed and at most 40 characters (PRD section 16). Empty means "no name". */
 export const cleanListName = (name: string) => name.trim().slice(0, 40).trim()
+
+/** List descriptions are optional, trimmed and at most 120 characters. Blank means none. */
+export const cleanListDescription = (text: string) => text.trim().slice(0, 120).trim() || undefined
 
 /**
  * Upgrades data saved by an older version.
@@ -108,10 +111,19 @@ export const useStore = create<State>()(
         set({ lists: [...get().lists, list] })
         return list.id
       },
-      renameList: (id, name) => {
-        const clean = cleanListName(name)
-        if (clean) set((s) => ({ lists: s.lists.map((l) => (l.id === id ? { ...l, name: clean } : l)) }))
-      },
+      updateList: (id, changes) =>
+        set((s) => ({
+          lists: s.lists.map((l) => {
+            if (l.id !== id) return l
+            const next = { ...l, name: cleanListName(changes.name ?? '') || l.name }
+            if ('description' in changes) {
+              const description = cleanListDescription(changes.description ?? '')
+              if (description) next.description = description
+              else delete next.description
+            }
+            return next
+          }),
+        })),
       deleteList: (id) => set((s) => ({ lists: s.lists.filter((l) => l.id !== id) })),
       addToList: (listId, recipeId, at) =>
         set((s) => ({

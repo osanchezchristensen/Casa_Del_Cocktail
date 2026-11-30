@@ -1,19 +1,43 @@
-import { ChevronRight, Plus } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { ChevronRight, Heart, Plus } from 'lucide-react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { ALL_RECIPES } from '../data/recipes.ts'
-import { splitRecipeIds } from '../logic/favorites.ts'
+import { splitFavorites, splitRecipeIds } from '../logic/favorites.ts'
+import { ownedIngredientIds } from '../logic/matching.ts'
 import { useStore } from '../store/useStore.ts'
 import styles from './MyLists.module.css'
 
-/** The My lists section under Favorites (PRD section 16): one row per drink list, and New list. */
-function MyLists({ owned }: { owned: Set<string> }) {
+function Row({ to, name, split, favorite = false }: { to: string; name: string; split: { ready: unknown[]; missing: unknown[] }; favorite?: boolean }) {
+  const drinks = split.ready.length + split.missing.length
+  return (
+    <li>
+      <Link to={to} className={styles.row}>
+        <span className={styles.text}>
+          <span className={styles.name}>
+            {favorite && <Heart size={16} fill="currentColor" className={styles.heart} aria-hidden />}
+            {name}
+          </span>
+          <span className={styles.count}>
+            {drinks} {drinks === 1 ? 'drink' : 'drinks'} · <span className={styles.ready}>{split.ready.length} ready</span>
+          </span>
+        </span>
+        <ChevronRight size={20} className={styles.chevron} aria-hidden />
+      </Link>
+    </li>
+  )
+}
+
+/** The lists on Saved (PRD section 16): Favorites pinned first, then each drink list, then New list. */
+function MyLists() {
+  const favorites = useStore((s) => s.favorites)
   const lists = useStore((s) => s.lists)
+  const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
   const createList = useStore((s) => s.createList)
   const navigate = useNavigate()
   const [creating, setCreating] = useState(false)
   const [name, setName] = useState('')
+  const owned = useMemo(() => ownedIngredientIds(bottles), [bottles])
 
   const create = (e: FormEvent) => {
     e.preventDefault()
@@ -22,33 +46,14 @@ function MyLists({ owned }: { owned: Set<string> }) {
   }
 
   return (
-    <section aria-labelledby="my-lists">
-      <h2 id="my-lists" className={styles.heading}>
-        My lists · {lists.length}
-      </h2>
-      {lists.length === 0 && <p className={styles.empty}>No lists yet. Make one for date night, the patio, whatever you like.</p>}
+    <>
       <div className={styles.card}>
-        {lists.length > 0 && (
-          <ul className={styles.rows}>
-            {lists.map((l) => {
-              const { ready, missing } = splitRecipeIds(l.recipeIds, ALL_RECIPES, owned, allowSwaps)
-              const drinks = ready.length + missing.length
-              return (
-                <li key={l.id}>
-                  <Link to={`/recipes/lists/${l.id}`} className={styles.row}>
-                    <span className={styles.text}>
-                      <span className={styles.name}>{l.name}</span>
-                      <span className={styles.count}>
-                        {drinks} {drinks === 1 ? 'drink' : 'drinks'} · <span className={styles.ready}>{ready.length} ready</span>
-                      </span>
-                    </span>
-                    <ChevronRight size={20} aria-hidden />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        )}
+        <ul className={styles.rows}>
+          <Row to="/recipes/saved/favorites" name="Favorites" favorite split={splitFavorites(favorites, ALL_RECIPES, owned, allowSwaps)} />
+          {lists.map((l) => (
+            <Row key={l.id} to={`/recipes/lists/${l.id}`} name={l.name} split={splitRecipeIds(l.recipeIds, ALL_RECIPES, owned, allowSwaps)} />
+          ))}
+        </ul>
         {creating ? (
           <form className={styles.form} onSubmit={create}>
             <label htmlFor="new-list-name" className={styles.label}>
@@ -81,7 +86,8 @@ function MyLists({ owned }: { owned: Set<string> }) {
           </button>
         )}
       </div>
-    </section>
+      {lists.length === 0 && <p className={styles.empty}>No lists of your own yet. Make one for date night, the patio, whatever you like.</p>}
+    </>
   )
 }
 

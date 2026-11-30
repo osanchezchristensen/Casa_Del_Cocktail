@@ -2,7 +2,7 @@ import { NavLink } from 'react-router'
 import HeaderBlob from './HeaderBlob.tsx'
 import styles from './RecipesHeader.module.css'
 
-/** The top of the Recipes tab: title, a count line and the All / Favorites switch (PRD section 16). */
+/** The top of the Recipes tab: title, a count line and the All / Saved switch (PRD section 16). */
 function RecipesHeader({ subtitle }: { subtitle: string }) {
   return (
     <>
@@ -14,8 +14,8 @@ function RecipesHeader({ subtitle }: { subtitle: string }) {
         <NavLink to="/recipes" end className={styles.option}>
           All
         </NavLink>
-        <NavLink to="/recipes/favorites" className={styles.option}>
-          Favorites
+        <NavLink to="/recipes/saved" className={styles.option}>
+          Saved
         </NavLink>
       </nav>
     </>

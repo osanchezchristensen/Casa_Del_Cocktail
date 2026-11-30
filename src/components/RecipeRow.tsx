@@ -2,7 +2,7 @@ import { ArrowLeftRight, Check, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { ingredientName } from '../logic/cart.ts'
 import type { MakeableRecipe } from '../logic/matching.ts'
-import { sourceLabel, swapText } from '../logic/recipeDisplay.ts'
+import { cardSourceLabel, summarizeNames, swapText } from '../logic/recipeDisplay.ts'
 import FavoriteButton from './FavoriteButton.tsx'
 import GlassIcon from './GlassIcon.tsx'
 import SaveToListButton from './SaveToListButton.tsx'
@@ -18,14 +18,14 @@ type Props = MakeableRecipe & {
 /** A compact recipe card: glass, name, status and source, with the heart. Used on Recipes. */
 function RecipeRow({ recipe, match, showStatus = false, saveToList = false }: Props) {
   const ready = match.status !== 'missing'
-  const source = <span className={styles.sub}>{sourceLabel(recipe.source)}</span>
+  const source = <span className={styles.sub}>{cardSourceLabel(recipe.source)}</span>
 
   let status = null
   if (!ready) {
     status = (
       <span className={`${styles.status} ${styles.missing}`}>
         <X size={14} strokeWidth={2.8} aria-hidden />
-        Needs {match.missing.map((id) => ingredientName(id).toLowerCase()).join(', ')}
+        Needs {summarizeNames(match.missing.map((id) => ingredientName(id).toLowerCase()), 1)}
       </span>
     )
   } else if (showStatus && match.status === 'swap') {

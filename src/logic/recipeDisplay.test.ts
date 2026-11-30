@@ -1,14 +1,30 @@
 import { expect, test } from 'vitest'
 import type { Recipe } from '../types.ts'
-import { formatAmount, isNonAlcoholic, matchesSource, sourceFilters, summarizeNames } from './recipeDisplay.ts'
+import { cardSourceLabel, formatAmount, isNonAlcoholic, matchesSource, sourceFilters, sourceLabel, summarizeNames } from './recipeDisplay.ts'
 
 const withSource = (source: Recipe['source']) => ({ id: 'x', name: 'X', ingredients: [], steps: [], glass: 'rocks', method: 'built', tags: [], source }) as Recipe
 const starter = withSource({ type: 'starter' })
 const book = withSource({ type: 'book', title: 'Test Book', author: 'A', page: 1 })
 
-test('name lists are shortened after three', () => {
-  expect(summarizeNames(['A', 'B', 'C'])).toBe('A, B, C')
-  expect(summarizeNames(['A', 'B', 'C', 'D', 'E'])).toBe('A, B, and 3 more')
+test('name lists show two names in full, then "+N more"', () => {
+  expect(summarizeNames([])).toBe('')
+  expect(summarizeNames(['bourbon'])).toBe('bourbon')
+  expect(summarizeNames(['bourbon', 'lime juice'])).toBe('bourbon, lime juice')
+  expect(summarizeNames(['bourbon', 'cinnamon schnapps', 'stout', 'vanilla ice cream'])).toBe(
+    'bourbon, cinnamon schnapps +2\u00a0more',
+  )
+})
+
+test('recipe cards keep one name, then "+N more"', () => {
+  expect(summarizeNames(['bourbon'], 1)).toBe('bourbon')
+  expect(summarizeNames(['bourbon', 'lime juice'], 1)).toBe('bourbon +1\u00a0more')
+  expect(summarizeNames(['cinnamon schnapps', 'vanilla ice cream', 'stout'], 1)).toBe('cinnamon schnapps +2\u00a0more')
+})
+
+test('cards show a short source; the recipe page shows the full one', () => {
+  expect(cardSourceLabel(starter.source)).toBe('Casa starter set')
+  expect(cardSourceLabel(book.source)).toBe('Book, p. 1')
+  expect(sourceLabel(book.source)).toBe('From Test Book, p. 1')
 })
 
 test('source buttons appear only when there is a book, one per book title', () => {

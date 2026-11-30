@@ -1,5 +1,6 @@
 import { Plus, X } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
+import { useSheet } from './useSheet.ts'
 import { useStore } from '../store/useStore.ts'
 import sheet from './Sheet.module.css'
 import styles from './SaveToListSheet.module.css'
@@ -7,7 +8,7 @@ import styles from './SaveToListSheet.module.css'
 // Tick a list to add the drink, untick to take it off; changes save right away (PRD section 16).
 // Same <dialog> pattern as AddItemsSheet: dimmed backdrop, Esc closes, focus stays inside.
 function SaveToListSheet({ recipeId, recipeName, onClose }: { recipeId: string; recipeName: string; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useSheet()
   const lists = useStore((s) => s.lists)
   const addToList = useStore((s) => s.addToList)
   const removeFromList = useStore((s) => s.removeFromList)
@@ -15,18 +16,13 @@ function SaveToListSheet({ recipeId, recipeName, onClose }: { recipeId: string; 
   const [name, setName] = useState('')
   const id = useId()
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
-
   const addList = (e: FormEvent) => {
     e.preventDefault()
     if (createList(name, recipeId)) setName('')
   }
 
   return (
-    <dialog ref={dialogRef} className={sheet.sheet} onClose={onClose} aria-labelledby={`${id}-title`}>
+    <dialog ref={dialogRef} className={`${sheet.sheet} ${sheet.tall}`} onClose={onClose} aria-labelledby={`${id}-title`}>
       <header className={sheet.header}>
         <div>
           <h2 id={`${id}-title`}>Save to list</h2>

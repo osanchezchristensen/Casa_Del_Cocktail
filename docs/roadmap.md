@@ -597,16 +597,16 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 > Check the new screens against their mockups and the brand rules, on a phone too. List any differences before fixing them. Update the README and `decisions.md`, set the version to 1.5.0 and tag `v1.5`.
 
 **Done when:**
-- [ ] Screens match their mockups, or the difference is in `decisions.md`
-- [ ] Export, wipe and import keeps lists, with a test
-- [ ] README mentions the Recipe Book and drink lists
-- [ ] Version 1.5.0, tagged `v1.5`
+- [x] Screens match their mockups, or the difference is in `decisions.md`
+- [x] Export, wipe and import keeps lists, with a test
+- [x] README mentions the Recipe Book and drink lists
+- [x] Version 1.5.0, tagged `v1.5`
 
 ---
 
 ## What's next
 
-After v1.5, pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
+After v1.5, check the keyboard and screen reader on a phone (open box in 13.4), then pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
 
 ## Progress tracker
 
@@ -626,4 +626,4 @@ After v1.5, pick from the PRD's "Later" list (section 5), or start Party Mode (P
 | 10 Smarter Unlock (v1.3) | 10.1-10.2 | ☑ |
 | 11 Motion (v1.4) | M.1-M.6 | ☑ |
 | 12 Party Mode | P.0-P.9 | ☐ |
-| 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☐ |
+| 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☑ |

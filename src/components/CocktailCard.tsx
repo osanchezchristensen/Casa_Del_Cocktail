@@ -2,7 +2,7 @@ import { ArrowLeftRight, Check } from 'lucide-react'
 import { Link } from 'react-router'
 import { ingredientName } from '../logic/cart.ts'
 import { mainIngredients, type MakeableRecipe } from '../logic/matching.ts'
-import { sourceLabel, swapText } from '../logic/recipeDisplay.ts'
+import { cardSourceLabel, swapText } from '../logic/recipeDisplay.ts'
 import FavoriteButton from './FavoriteButton.tsx'
 import GlassIcon from './GlassIcon.tsx'
 import SaveToListButton from './SaveToListButton.tsx'
@@ -29,7 +29,7 @@ function CocktailCard({ recipe, match }: MakeableRecipe) {
             Ready to make
           </span>
         )}
-        <span className={styles.tag}>{sourceLabel(recipe.source)}</span>
+        <span className={styles.tag}>{cardSourceLabel(recipe.source)}</span>
       </div>
       </Link>
       <SaveToListButton recipeId={recipe.id} recipeName={recipe.name} className={styles.save} />

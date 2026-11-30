@@ -1,5 +1,6 @@
 import { Trash2, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useSheet } from './useSheet.ts'
 import { LEVEL_LABELS, ingredientName } from '../logic/cart.ts'
 import { useStore } from '../store/useStore.ts'
 import type { Bottle, Level } from '../types.ts'
@@ -17,16 +18,11 @@ function BottleSheet({
   onClose: () => void
   onRemoved: (bottle: Bottle) => void
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useSheet()
   const updateBottle = useStore((s) => s.updateBottle)
   const removeBottle = useStore((s) => s.removeBottle)
   const [name, setName] = useState(bottle.name ?? '')
   const [level, setLevel] = useState(bottle.level)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
 
   const type = ingredientName(bottle.ingredientId)
 

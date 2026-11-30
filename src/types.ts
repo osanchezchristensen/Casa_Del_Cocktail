@@ -107,6 +107,8 @@ export type RecipeList = {
   id: string
   /** 1 to 40 characters, trimmed. Two lists can share a name. */
   name: string
+  /** Optional, up to 120 characters, trimmed. Left off when blank. */
+  description?: string
   /** In the order you set; each recipe at most once. */
   recipeIds: string[]
   /** ISO date string. */

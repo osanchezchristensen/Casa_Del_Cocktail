@@ -181,3 +181,25 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **New list on Favorites asks for the name right in the My lists card,** then opens the new, empty list. The mockups didn't draw this step; it's the smallest way to do it.
 - **The Bar Cart's undo bar is now a shared `UndoBar` component,** used by the Bar Cart and the list page. It looks and works the same.
 - **Renaming saves when you tap Done;** a blank name keeps the old one.
+
+## November 30, 2026: v1.5 check (step 13.6)
+- **Kept differences from the mockups:** the list page back link says "‹ Favorites" like the recipe page's "‹ Make Now" (the mockup has an arrow only); the Save to list sheet's Done is the app's usual amber button with walnut text (the mockup has deep amber); the undo bar keeps the Bar Cart's pill shape; the Recipe Book has an All source button, as on Make Now.
+- **Focus goes back to the button that opened a sheet** when the sheet closes, on every sheet (Add items, bottle, Save to list, Delete list, import). Before, it jumped to the top of the page, so keyboard and screen reader users lost their place. One shared `useSheet` hook does it.
+- **The Delete list sheet focuses Keep it first,** so pressing Enter right away doesn't delete a list.
+- **Settings mentions lists:** the import confirmation counts them, and the About text lists them with what stays in the browser.
+- **My lists stays under Favorites** for v1.5, as planned.
+
+## November 30, 2026: Saved, pinned Favorites and list descriptions (during step 13.6)
+- **The Recipes switch says All / Saved,** not All / Favorites: with lists tucked under Favorites they were hard to find.
+- **Saved shows Favorites as a pinned list,** first in one card with your drink lists. The hearted drinks open on their own Favorites page. Favorites stays separate data (no migration): it only looks like a list, and can't be renamed, reordered or deleted. This replaces "My lists stays under Favorites" above.
+- **Lists get an optional description** (up to 120 characters), set in Edit and shown under the title. The store action `renameList` became `updateList`.
+- **No new store or backup version for the description:** it's optional and v1.5 isn't released, so lists without one load as before.
+- **Old addresses still work:** `/favorites` and `/recipes/favorites` go to the Favorites page.
+
+## November 30, 2026: iPhone fixes (during step 13.6)
+- **Long name lists show two names, then "+N more"** ("Needs bourbon, cinnamon schnapps +2 more"), never a plain CSS ellipsis, because the count matters. One rule in `summarizeNames` (`src/logic/recipeDisplay.ts`), used for "Needs …" and "Swap: …" on recipe cards (Recipe Book, Saved lists, Favorites, Make Now; **cards keep one name**, "Needs cinnamon schnapps +2 more", so cards in a list stay a similar height), Home's running-low bottles, Unlock's recipe names, the Bar Cart's closed-family preview and Add items' "You have 3: …". The recipe page still lists every ingredient. It replaces the old "A, B, and 3 more" wording.
+- **Recipe cards show a short source:** "Book, p. 13" instead of "From [book title], p. 13", so a long book title doesn't add a line. Starter recipes keep "Casa starter set". The recipe page still shows the full source.
+- **Both Recipe Book filter rows scroll sideways,** one line each with the same chips and spacing, instead of the source row wrapping. The list starts at the same height whatever a book's title is; a chip cut off at the edge shows there's more.
+- **The Add items search box no longer focuses itself.** On iPhone that opened the keyboard straight away and squashed the sheet. You tap the box to type.
+- **Sheets fit the iPhone screen:** every sheet uses `85dvh` (with an `85vh` fallback) and its body scrolls inside it. Only the two sheets with long lists (Add items, Save to list) get a height floor (`.tall`), so short confirm sheets don't show a big empty gap.
+- **The active tab's amber fill stays:** the brand kit says Amber is for "active tab backgrounds (with Walnut text)". The mockups show Deep Amber bold text instead; the code follows the brand kit, as it has since step 1.1.

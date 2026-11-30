@@ -55,6 +55,8 @@ describe('invalid files are rejected', () => {
     ['a list with a blank name', fileFor({ lists: [{ ...data.lists[0], name: '   ' }] })],
     ['a list name over 40 characters', fileFor({ lists: [{ ...data.lists[0], name: 'x'.repeat(41) }] })],
     ['a list with a bad recipe id', fileFor({ lists: [{ ...data.lists[0], recipeIds: ['negroni', 7] }] })],
+    ['a list description over 120 characters', fileFor({ lists: [{ ...data.lists[0], description: 'x'.repeat(121) }] })],
+    ['a list description that is not text', fileFor({ lists: [{ ...data.lists[0], description: 5 }] })],
     ['a list without createdAt', fileFor({ lists: [{ ...data.lists[0], createdAt: undefined }] })],
     ['settings missing', fileFor({ settings: undefined })],
     ['a plain list', '[]'],
@@ -103,4 +105,11 @@ describe('lists (drink lists, PRD section 16)', () => {
     expect(list.recipeIds).toEqual(['negroni', 'daiquiri'])
     expect(list).not.toHaveProperty('sneaky')
   })
+})
+
+test('a list description comes back trimmed; a blank one is left off', () => {
+  const withText = parseBackup(fileFor({ lists: [{ ...data.lists[0], description: ' Low and slow. ' }] }))!
+  expect(withText.lists[0].description).toBe('Low and slow.')
+  const blank = parseBackup(fileFor({ lists: [{ ...data.lists[0], description: '  ' }] }))!
+  expect(blank.lists[0]).not.toHaveProperty('description')
 })

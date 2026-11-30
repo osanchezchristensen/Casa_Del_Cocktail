@@ -77,7 +77,7 @@ function Home() {
                   : summarizeNames(low.map((b) => b.name ?? ingredientName(b.ingredientId)))}
               </span>
             </Link>
-            <Link to="/recipes/favorites" className={styles.small}>
+            <Link to="/recipes/saved/favorites" className={styles.small}>
               <span className={`${styles.number} ${styles.avocado}`}>{readyFavorites}</span>
               <span className={styles.smallText}>{readyFavorites === 1 ? 'favorite' : 'favorites'} ready to make</span>
               <span className={styles.detail}>{favorites.length === 0 ? 'Save one with the heart' : 'See your list'}</span>

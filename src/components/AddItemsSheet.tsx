@@ -1,6 +1,8 @@
 import { Check, ChevronDown, Plus, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useSheet } from './useSheet.ts'
 import { CATEGORY_LABELS } from '../logic/cart.ts'
+import { summarizeNames } from '../logic/recipeDisplay.ts'
 import { addableIngredients, searchIngredients } from '../logic/search.ts'
 import { useStore } from '../store/useStore.ts'
 import { INGREDIENT_CATEGORIES, type Ingredient } from '../types.ts'
@@ -9,7 +11,7 @@ import styles from './Sheet.module.css'
 // Rendered only while open, so closing it (unmounting) resets the search and picks.
 // <dialog> with showModal() gives the dimmed backdrop, Esc to close and focus kept inside.
 function AddItemsSheet({ onClose }: { onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useSheet()
   const bottles = useStore((s) => s.bottles)
   const addBottles = useStore((s) => s.addBottles)
 
@@ -18,11 +20,6 @@ function AddItemsSheet({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<Ingredient[]>([])
   const [names, setNames] = useState<Record<string, string>>({})
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
 
   const results = searchIngredients(query)
   const isPicked = (id: string) => picked.some((p) => p.id === id)
@@ -34,7 +31,7 @@ function AddItemsSheet({ onClose }: { onClose: () => void }) {
     const mine = bottles.filter((b) => b.ingredientId === id)
     if (mine.length === 0) return null
     const named = mine.flatMap((b) => (b.name ? [b.name] : []))
-    return `You have ${mine.length}${named.length > 0 ? `: ${named.join(', ')}` : ''}`
+    return `You have ${mine.length}${named.length > 0 ? `: ${summarizeNames(named)}` : ''}`
   }
 
   // One row, used by both Search and Browse. Tap to pick or unpick.
@@ -62,7 +59,7 @@ function AddItemsSheet({ onClose }: { onClose: () => void }) {
   const title = step === 'search' ? 'Add items' : picked.length === 1 ? 'Add this bottle?' : `Add these ${picked.length} bottles?`
 
   return (
-    <dialog ref={dialogRef} className={styles.sheet} onClose={onClose} aria-labelledby="add-items-title">
+    <dialog ref={dialogRef} className={`${styles.sheet} ${styles.tall}`} onClose={onClose} aria-labelledby="add-items-title">
       <header className={styles.header}>
         <h2 id="add-items-title">{title}</h2>
         <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
@@ -91,7 +88,6 @@ function AddItemsSheet({ onClose }: { onClose: () => void }) {
                   aria-label="Search ingredients"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  autoFocus
                 />
                 {query.trim() && results.length === 0 && (
                   <p className={styles.hint}>Nothing by that name. Try another spelling.</p>

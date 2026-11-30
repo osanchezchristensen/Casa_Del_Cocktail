@@ -260,7 +260,7 @@ Each **recipe ingredient**:
 | Past bottle | everything a bottle has, plus finishedAt. A bottle moves here when removed, instead of being deleted |
 | Favorite | recipeId, savedAt |
 | Made drink | recipeId, madeAt. One entry per **I made this** tap (v1.4); never changes bottle levels. Saves before v1.4 start with an empty list |
-| Drink list | id (unique), name, recipeIds (in the order you set), createdAt. v1.5 (section 16); saves before v1.5 start with no lists |
+| Drink list | id (unique), name, description (optional, up to 120 characters), recipeIds (in the order you set), createdAt. v1.5 (section 16); saves before v1.5 start with no lists |
 | Settings | allowSwaps (on/off), onboardingDone (true/false, default false; v1.1, see section 13), ageConfirmed (true/false, default false; age gate, see section 13) |
 
 Several bottles can share one ingredientId. Matching never looks at bottles directly: the app first works out the **set of owned ingredient ids** (every ingredient with at least one bottle that isn't Empty) and passes that to the matching logic.
@@ -433,18 +433,20 @@ Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with
 
 ### Navigation
 - **The Favorites tab becomes Recipes** (book icon), in the same spot. Bar Cart, Make Now, Home and Unlock don't change.
-- The Recipes screen has two switch buttons at the top: **All** (the Recipe Book) and **Favorites**. It opens on All.
-- Favorites keeps working as before (the heart, the Ready / Missing split). Favorites is **not** a drink list: the two stay separate.
-- Links that went to Favorites (for example on Home) now open Recipes on Favorites.
+- The Recipes screen has two switch buttons at the top: **All** (the Recipe Book) and **Saved**. It opens on All. ("Saved" replaced "Favorites" on November 30, 2026, so lists are easy to find.)
+- **Saved** is one card of lists: **Favorites** pinned first, then your drink lists, then **New list**.
+- Favorites keeps working as before (the heart, the Ready / Missing split) and opens like a list. It is **not** a drink list in the data: it can't be renamed, reordered or deleted, and the two stay separate.
+- Links that went to Favorites (for example on Home) now open the Favorites page.
 
 ### Screens
 | Screen | What's on it |
 |---|---|
 | **Recipes: All** (the Recipe Book) | Count header ("70 recipes · you can make 14"), search ("Search by name or ingredient"), filter buttons: **Can make now** and source (only when book recipes exist, like Make Now) on one row, base spirits on a second row that scrolls sideways. Every recipe as a card, A to Z, marked **Ready**, **Swap** or **Missing** with icon and word. Each card has a **Save to list** button and the heart. Tapping a card opens the recipe page. When nothing matches: a friendly message and a **Clear search and filters** button. |
-| **Recipes: Favorites** | Today's Favorites screen, unchanged, with a new **My lists** section under it: one row per list with its name and "N drinks · N ready", plus a **New list** row. |
-| **List page** (new) | Back arrow, list name, the Ready to make / Missing something split. **Edit** shows a list name field (that's how you rename), numbered drinks with up and down arrows and a remove button, and **Delete list**; **Done** ends editing. |
+| **Recipes: Saved** | Header line "5 favorites · 2 lists", then one card: **Favorites** (with a heart) pinned first, one row per drink list, each with "N drinks · N ready" and a chevron, then **New list** (asks for the name in the card, then opens the new list). With no lists of your own: "No lists of your own yet. Make one for date night, the patio, whatever you like." |
+| **Favorites page** | Laid out like a list page: "‹ Saved", the title Favorites, "N drinks · N ready to make", then Ready to make / Missing something, newest saved first. No Edit: the heart adds and removes. |
+| **List page** (new) | "‹ Saved", list name, its description (if any), the Ready to make / Missing something split. **Edit** shows a list name field (that's how you rename), an optional description box, numbered drinks with up and down arrows and a remove button, and **Delete list**; **Done** ends editing. |
 | **Delete list** (confirm sheet, new) | "Delete Date night?", "The drinks stay in the app", a rust **Delete list** and an outlined **Keep it**. |
-| **Save to list sheet** (new) | Opened from a **Save to list** button on the recipe page (next to the heart) and on cards. With no lists yet, My lists shows "No lists yet. Make one for date night, the patio, whatever you like." above the New list row. A checkbox row per list (ticked if the drink is already in it) and a **New list** row with a name field. |
+| **Save to list sheet** (new) | Opened from a **Save to list** button on the recipe page (next to the heart) and on cards. A checkbox row per list (ticked if the drink is already in it) and a **New list** row with a name field. |
 
 ### Rules
 - **The Recipe Book shows every loaded recipe:** starter, mocktails and book recipes. Book recipes still live only in `src/data/private/`, and the screen works when there are none.
@@ -452,7 +454,7 @@ Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with
 - **Search** matches the recipe name and its ingredient names, accent-insensitive like ingredient search.
 - **Base spirit** is worked out, not stored: the family top (Gin, Rum, Whiskey, Tequila, Mezcal, ...) of the recipe's required spirit ingredients. A recipe with two spirits shows under both. Recipes with no spirit (mocktails, liqueur drinks) go under **Other**. Only families that have recipes get a button.
 - Filters combine (Can make now + Rum) and aren't saved (no new setting).
-- **Drink lists:** a list has a name (required, up to 40 characters, trimmed) and keeps drinks in your order; new drinks go to the bottom. A drink can be in many lists, but only once per list. Two lists can share a name.
+- **Drink lists:** a list has a name (required, up to 40 characters, trimmed), an optional description (up to 120 characters, trimmed, set in Edit and shown under the title) and keeps drinks in your order; new drinks go to the bottom. A drink can be in many lists, but only once per list. Two lists can share a name.
 - **Reordering uses up and down arrow buttons** in Edit mode, not drag-and-drop: no new package, and it works with a keyboard and on a phone.
 - **Delete list** asks first ("Delete Summer patio? The drinks stay in the app."). Removing a drink from a list doesn't ask; an undo bar shows, like on the Bar Cart.
 - A list that points to a recipe no longer in the app (for example a book file removed from `src/data/private/`) skips it quietly. The id stays saved, so the drink comes back if the recipe does.

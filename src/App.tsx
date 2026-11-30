@@ -9,6 +9,7 @@ import Onboarding from './screens/Onboarding.tsx'
 import PastBottles from './screens/PastBottles.tsx'
 import RecipeBook from './screens/RecipeBook.tsx'
 import RecipeDetail from './screens/RecipeDetail.tsx'
+import Saved from './screens/Saved.tsx'
 import Settings from './screens/Settings.tsx'
 import Unlock from './screens/Unlock.tsx'
 import { gateRedirect } from './logic/onboarding.ts'
@@ -41,10 +42,12 @@ function App() {
           <Route path="/make/:id" element={<RecipeDetail />} />
           <Route path="/unlock" element={<Unlock />} />
           <Route path="/recipes" element={<RecipeBook />} />
-          <Route path="/recipes/favorites" element={<Favorites />} />
+          <Route path="/recipes/saved" element={<Saved />} />
+          <Route path="/recipes/saved/favorites" element={<Favorites />} />
           <Route path="/recipes/lists/:id" element={<ListPage />} />
-          {/* Favorites moved under Recipes in v1.5; keep old links working. */}
-          <Route path="/favorites" element={<Navigate to="/recipes/favorites" replace />} />
+          {/* Favorites moved under Recipes → Saved in v1.5; keep old links working. */}
+          <Route path="/favorites" element={<Navigate to="/recipes/saved/favorites" replace />} />
+          <Route path="/recipes/favorites" element={<Navigate to="/recipes/saved/favorites" replace />} />
           <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>

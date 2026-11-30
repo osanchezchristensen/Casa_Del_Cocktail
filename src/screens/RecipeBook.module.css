@@ -20,20 +20,25 @@
   outline: none;
 }
 
+/* Both filter rows: one line each that scrolls sideways, edge to edge; the page never does. */
 .filters {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
-}
-
-/* Base spirits: one row that scrolls sideways; the page never does. */
-.scroll {
-  flex-wrap: nowrap;
-  margin: 8px -16px 14px;
+  margin: 12px -16px 0;
   padding: 2px 16px 6px;
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+.filters + .divider + .filters {
+  margin: 0 -16px 14px;
+}
+
+/* Separates "what to show" (Can make now, sources) from the base spirits. */
+.divider {
+  margin: 4px 0 8px;
+  border: none;
+  border-top: 1px solid var(--line);
 }
 
 .filter {

@@ -64,7 +64,8 @@ function RecipeBook() {
           </button>
         ))}
       </div>
-      <div className={`${styles.filters} ${styles.scroll}`} role="group" aria-label="Base spirit">
+      <hr className={styles.divider} />
+      <div className={styles.filters} role="group" aria-label="Base spirit">
         {SPIRITS.map((f) => (
           <button key={f.key} type="button" className={styles.filter} aria-pressed={spirit === f.key} onClick={() => setSpirit(f.key)}>
             {f.label}
