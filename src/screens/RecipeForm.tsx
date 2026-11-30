@@ -1,9 +1,9 @@
 import { AlertCircle, ChevronLeft, Plus, Search, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import IngredientPicker from '../components/IngredientPicker.tsx'
 import { ingredientName } from '../logic/cart.ts'
-import { checkRecipeForm, type IngredientRow, type RecipeForm as FormState } from '../logic/recipeForm.ts'
+import { checkRecipeForm, formFromRecipe, type IngredientRow, type RecipeForm as FormState } from '../logic/recipeForm.ts'
 import { useStore } from '../store/useStore.ts'
 import { GLASSES, METHODS, UNITS } from '../types.ts'
 import styles from './RecipeForm.module.css'
@@ -22,16 +22,23 @@ function Problem({ id, text }: { id: string; text?: string }) {
   )
 }
 
-/** Add a recipe of your own (PRD section 18). Messages show only after the first Save, then update as you fix things. */
+/**
+ * Add a recipe of your own, or edit one at /recipes/edit/:id (PRD section 18).
+ * Messages show only after the first Save, then update as you fix things.
+ */
 function RecipeForm() {
+  const { id: editId } = useParams()
+  // Only your own recipes can be edited; the starter set and book files never are.
+  const editing = useStore((s) => (editId ? s.myRecipes.find((r) => r.id === editId) : undefined))
   const books = useStore((s) => s.books)
   const addRecipe = useStore((s) => s.addRecipe)
+  const updateRecipe = useStore((s) => s.updateRecipe)
   const addBook = useStore((s) => s.addBook)
   const navigate = useNavigate()
   const id = useId()
   const alertRef = useRef<HTMLDivElement>(null)
 
-  const [form, setForm] = useState<FormState>(() => ({
+  const [form, setForm] = useState<FormState>(() => editing ? formFromRecipe(editing, books) : ({
     name: '',
     glass: 'rocks',
     method: 'built',
@@ -64,21 +71,39 @@ function RecipeForm() {
       return
     }
     if (result.newBook) addBook(result.newBook.title, result.newBook.author)
-    const recipeId = addRecipe(result.recipe)
+    // Editing keeps the id, so favorites, lists and the made-drinks log still find it.
+    if (editing) updateRecipe(editing.id, result.recipe)
+    const recipeId = editing ? editing.id : addRecipe(result.recipe)
     navigate(`/make/${recipeId}`, { replace: true })
   }
+
+  if (editId && !editing) {
+    return (
+      <>
+        <Link to="/recipes" className={styles.back}>
+          <ChevronLeft size={20} aria-hidden />
+          Recipes
+        </Link>
+        <h1 className={styles.title}>This recipe isn't here anymore.</h1>
+        <p className={styles.intro}>
+          It may have been deleted. Your recipes are in <Link to="/recipes">Recipes</Link>.
+        </p>
+      </>
+    )
+  }
+  const leave = editing ? `/make/${editing.id}` : '/recipes'
 
   const err = (name: string) => `${id}-${name}-problem`
   const newBookOpen = form.sourceType === 'book' && (form.bookId === 'new' || !books.some((b) => b.id === form.bookId))
 
   return (
     <>
-      <Link to="/recipes" className={styles.back}>
+      <Link to={leave} className={styles.back}>
         <ChevronLeft size={20} aria-hidden />
-        Recipes
+        {editing ? 'Back to the recipe' : 'Recipes'}
       </Link>
-      <h1 className={styles.title}>New recipe</h1>
-      <p className={styles.intro}>Your recipe works like any other: it shows on Make Now when you can make it.</p>
+      <h1 className={styles.title}>{editing ? 'Edit recipe' : 'New recipe'}</h1>
+      {!editing && <p className={styles.intro}>Your recipe works like any other: it shows on Make Now when you can make it.</p>}
 
       {attempts > 0 && !result.ok && (
         <div ref={alertRef} tabIndex={-1} role="alert" className={styles.alert}>
@@ -329,11 +354,11 @@ function RecipeForm() {
         </section>
 
         <div className={styles.footer}>
-          <button type="button" className={styles.cancel} onClick={() => navigate('/recipes')}>
+          <button type="button" className={styles.cancel} onClick={() => navigate(leave)}>
             Cancel
           </button>
           <button type="submit" className={styles.save}>
-            Save recipe
+            {editing ? 'Save changes' : 'Save recipe'}
           </button>
         </div>
       </form>

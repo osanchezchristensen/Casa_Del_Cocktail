@@ -17,17 +17,18 @@ export function summarizeNames(names: string[], keep = 2): string {
 const sourceKey = (s: RecipeSource) => (s.type === 'book' ? `book:${s.title}` : s.type)
 
 /**
- * The Make Now source buttons: All, Starter set, then one per book. Empty when there are
- * no book recipes, because "Starter set" would then be the same as "All".
+ * The source buttons on Make Now and the Recipe Book: All, Starter set, My recipes, then one per book.
+ * Empty when there's only one source. A book of yours and a book file with the same title share a button.
  */
 export function sourceFilters(recipes: Recipe[]): { key: string; label: string }[] {
   const books = [...new Set(recipes.flatMap((r) => (r.source.type === 'book' ? [r.source.title] : [])))]
-  if (books.length === 0) return []
-  return [
-    { key: 'all', label: 'All' },
-    { key: 'starter', label: 'Starter set' },
+  const options = [
+    ...(recipes.some((r) => r.source.type === 'starter') ? [{ key: 'starter', label: 'Starter set' }] : []),
+    ...(recipes.some((r) => r.source.type === 'mine') ? [{ key: 'mine', label: 'My recipes' }] : []),
     ...books.map((title) => ({ key: `book:${title}`, label: title })),
   ]
+  // With only one source, "All" would mean the same thing, so there are no buttons.
+  return options.length < 2 ? [] : [{ key: 'all', label: 'All' }, ...options]
 }
 
 /** The Non-alcoholic filter on Make Now (PRD section 14): the tag decides, and a data test keeps it honest. */
@@ -51,7 +52,8 @@ export const swapText = (swaps: Swap[]) =>
 
 const FRACTIONS: Record<number, string> = { 0.25: '¼', 0.5: '½', 0.75: '¾' }
 
-function numberText(n: number): string {
+/** 0.75 → "¾", 1.5 → "1½", 2 → "2", 0.33 → "0.33". The recipe form reads these back (parseAmount). */
+export function amountText(n: number): string {
   const whole = Math.floor(n)
   const fraction = FRACTIONS[n - whole]
   if (n === whole) return String(whole)
@@ -62,7 +64,7 @@ function numberText(n: number): string {
 /** 0.75 oz → "¾ oz", 2 dash → "2 dashes", 1 piece → "1", top → "Top". */
 export function formatAmount(amount: number, unit: Unit): string {
   if (unit === 'top') return 'Top'
-  const n = numberText(amount)
+  const n = amountText(amount)
   if (unit === 'piece') return n
   const plural = amount > 1
   const word = unit === 'dash' ? (plural ? 'dashes' : 'dash') : unit === 'barspoon' && plural ? 'barspoons' : unit

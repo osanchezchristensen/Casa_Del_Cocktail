@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { checkRecipeForm, parseAmount, type IngredientRow, type RecipeForm } from './recipeForm.ts'
+import { checkRecipeForm, formFromRecipe, parseAmount, type IngredientRow, type RecipeForm } from './recipeForm.ts'
 
 const row = (ingredientId: string, amount: string, unit: IngredientRow['unit'] = 'oz', extra: Partial<IngredientRow> = {}): IngredientRow => ({
   key: `${ingredientId}-${amount}`,
@@ -115,5 +115,34 @@ describe('messages', () => {
   test('at least one ingredient must be required', () => {
     const result = checkRecipeForm(form({ ingredients: [row('mint', '1', 'piece', { garnish: true })] }), [])
     expect(result).toEqual({ ok: false, errors: { ingredients: "At least one ingredient can't be optional or a garnish." } })
+  })
+})
+
+describe('editing: a saved recipe back into the form', () => {
+  const books = [{ id: 'b1', title: '[Your Book]', author: '[Author]' }]
+  const saved = (source: Parameters<typeof formFromRecipe>[0]['source']) => {
+    const result = checkRecipeForm(form({ ingredients: [row('london-dry-gin', '1½'), row('lime-juice', '¾'), row('soda-water', '', 'top'), row('mint', '1', 'piece', { garnish: true })] }), books)
+    if (!result.ok) throw new Error('fixture')
+    return { ...result.recipe, id: 'mine-1', source }
+  }
+
+  test('saving the form again gives back the same recipe (amounts round-trip)', () => {
+    const recipe = saved({ type: 'mine' })
+    const { id: _id, ...withoutId } = recipe
+    const again = checkRecipeForm(formFromRecipe(recipe, books), books)
+    expect(again.ok && again.recipe).toEqual(withoutId)
+  })
+
+  test('amounts read the way the page shows them; top has no amount', () => {
+    const f = formFromRecipe(saved({ type: 'mine' }), books)
+    expect(f.ingredients.map((r) => r.amount)).toEqual(['1½', '¾', '', '1'])
+    expect(f.ingredients[3].garnish).toBe(true)
+  })
+
+  test('a book picks your book, or comes in as a new book if you do not have it', () => {
+    const mineBook = formFromRecipe(saved({ type: 'book', title: '[Your Book]', author: '[Author]', page: 42 }), books)
+    expect(mineBook).toMatchObject({ sourceType: 'book', bookId: 'b1', page: '42', newTitle: '' })
+    const other = formFromRecipe(saved({ type: 'book', title: '[Another Book]', author: '[Author]', page: 7 }), books)
+    expect(other).toMatchObject({ sourceType: 'book', bookId: 'new', newTitle: '[Another Book]', newAuthor: '[Author]' })
   })
 })

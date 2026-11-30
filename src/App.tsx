@@ -46,6 +46,7 @@ function App() {
           <Route path="/unlock" element={<Unlock />} />
           <Route path="/recipes" element={<RecipeBook />} />
           <Route path="/recipes/new" element={<RecipeForm />} />
+          <Route path="/recipes/edit/:id" element={<RecipeForm />} />
           <Route path="/recipes/saved" element={<Saved />} />
           <Route path="/recipes/saved/favorites" element={<Favorites />} />
           <Route path="/recipes/lists/:id" element={<ListPage />} />

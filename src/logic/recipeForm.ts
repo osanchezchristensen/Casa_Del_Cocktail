@@ -1,6 +1,7 @@
 // The recipe form's checks (PRD section 18): turns what you typed into a recipe, or friendly messages. No React here.
 import type { Book, Glass, Method, Recipe, RecipeIngredient, RecipeSource, Unit } from '../types.ts'
 import { allNonAlcoholic, cleanMyRecipe } from './recipeCheck.ts'
+import { amountText } from './recipeDisplay.ts'
 
 export type IngredientRow = { key: string; ingredientId: string; amount: string; unit: Unit; optional: boolean; garnish: boolean }
 export type StepRow = { key: string; text: string }
@@ -109,4 +110,32 @@ export function checkRecipeForm(form: RecipeForm, books: Book[]): FormResult {
   // The form must never make a recipe a backup import would reject.
   if (!cleanMyRecipe({ ...recipe, id: 'mine-check' })) return { ok: false, errors: { ingredients: 'Something in this recipe looks off. Check it and try again.' } }
   return newBook ? { ok: true, recipe, newBook } : { ok: true, recipe }
+}
+
+/**
+ * One of your recipes back as form text, for Edit. Amounts read the way the page shows them ("1½").
+ * A book picks your matching book, or comes in as a new book if it isn't in your list (an imported backup).
+ */
+export function formFromRecipe(recipe: Recipe, books: Book[]): RecipeForm {
+  const source = recipe.source
+  const book = source.type === 'book' ? books.find((b) => b.title === source.title && b.author === source.author) : undefined
+  return {
+    name: recipe.name,
+    glass: recipe.glass,
+    method: recipe.method,
+    sourceType: source.type === 'book' ? 'book' : 'mine',
+    bookId: book?.id ?? (source.type === 'book' ? 'new' : (books[0]?.id ?? 'new')),
+    newTitle: source.type === 'book' && !book ? source.title : '',
+    newAuthor: source.type === 'book' && !book ? source.author : '',
+    page: source.type === 'book' ? String(source.page) : '',
+    ingredients: recipe.ingredients.map((ri, i) => ({
+      key: `i${i}`,
+      ingredientId: ri.ingredientId,
+      amount: ri.unit === 'top' ? '' : amountText(ri.amount),
+      unit: ri.unit,
+      optional: !!ri.optional,
+      garnish: !!ri.garnish,
+    })),
+    steps: recipe.steps.map((text, i) => ({ key: `s${i}`, text })),
+  }
 }

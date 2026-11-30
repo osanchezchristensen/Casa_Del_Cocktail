@@ -171,3 +171,10 @@
   display: flex;
   gap: 8px;
 }
+
+/* Delete recipe sits centered under I made this (my-recipe.html). */
+.deleteRecipe {
+  align-self: center;
+  display: flex;
+  margin: 18px auto 0;
+}

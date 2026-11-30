@@ -238,3 +238,9 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **The form can never make a recipe a backup would reject:** it runs the same `cleanMyRecipe` check as import before saving.
 - **Amounts are rounded to two decimals** ("1/3" becomes 0.33), which is plenty for a drink.
 - **The only ingredient row and the only step can't be removed** (their remove buttons are disabled), so the form never ends up empty.
+
+## November 30, 2026: edit, delete and the source filters (step 15.4)
+- **Edit uses the same form** at `/recipes/edit/:id`, filled by `formFromRecipe`. Amounts come back the way the page shows them ("1½"), and a test proves saving again gives the same recipe. A book that isn't in your list (from an imported backup) comes back as a new book.
+- **Edit and Delete show only on recipes whose id starts with `mine-`,** so your book recipes can be edited too, and the starter set and book files never can.
+- **After Delete, Recipes → All opens.** The recipe page shows nothing for that moment instead of flashing "We couldn't find that recipe."
+- **The source filter row shows whenever there's more than one source** (before, only when a book file existed). Order: All, Starter set, My recipes, then books. A book of yours and a book file with the same title share one button.

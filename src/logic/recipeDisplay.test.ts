@@ -32,6 +32,11 @@ test('cards show a short source; the recipe page shows the full one', () => {
 test('source buttons appear only when there is a book, one per book title', () => {
   expect(sourceFilters([starter, starter])).toEqual([])
   expect(sourceFilters([starter, book, book]).map((f) => f.label)).toEqual(['All', 'Starter set', 'Test Book'])
+  const mine = withSource({ type: 'mine' })
+  expect(sourceFilters([starter, mine]).map((f) => f.label)).toEqual(['All', 'Starter set', 'My recipes'])
+  expect(sourceFilters([starter, mine, book]).map((f) => f.key)).toEqual(['all', 'starter', 'mine', 'book:Test Book'])
+  expect(matchesSource(mine, 'mine')).toBe(true)
+  expect(matchesSource(starter, 'mine')).toBe(false)
 })
 
 test('a source filter keeps only that source; All keeps everything', () => {

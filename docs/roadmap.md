@@ -711,10 +711,10 @@ The rules are in PRD section 18. Your recipes are saved in the browser in the sa
 > Add Edit and Delete recipe to your recipe's page (the same form for edit; delete asks first), and the My recipes and book buttons to the Recipe Book's source filters.
 
 **Done when:**
-- [ ] Edit keeps the recipe's id, so favorites, lists and the log still find it
-- [ ] Delete asks first, then the recipe is gone from the app, favorites and lists
-- [ ] The source filters include My recipes and each book
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] Edit keeps the recipe's id, so favorites, lists and the log still find it
+- [x] Delete asks first, then the recipe is gone from the app, favorites and lists
+- [x] The source filters include My recipes and each book
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 15.5 Check and release v1.7
 **Prompt:**

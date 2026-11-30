@@ -17,6 +17,7 @@
 .edit,
 .done {
   composes: squish from global;
+  text-decoration: none; /* also used as a link (Edit on your recipe's page) */
   display: inline-flex;
   align-items: center;
   gap: 6px;
