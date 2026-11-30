@@ -542,9 +542,9 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 > Read PRD section 16 and the brand kit. Draw HTML mockups in `docs/screens/` in the same style as the existing ones: Recipes on All, Recipes on Favorites with My lists, a list page (normal and Edit), and the Save to list sheet. Add them to the screens README. Tell me about anything the PRD doesn't cover.
 
 **Done when:**
-- [ ] Four mockups exist, using brand colors and fonts, with the Recipes tab in the bottom bar
-- [ ] The screens README lists them
-- [ ] I've looked at them and said OK
+- [x] Four mockups exist, using brand colors and fonts, with the Recipes tab in the bottom bar
+- [x] The screens README lists them
+- [x] I've looked at them and said OK
 
 ### 13.2 Recipe Book
 **Prompt:**

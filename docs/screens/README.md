@@ -34,6 +34,22 @@ Shown once, the first time someone opens the app. The tour screens have no botto
 
 **Onboarding rules:** every screen has **Skip** (goes to Home). Screens 2 to 5 have a back arrow. Progress dots show steps 1 to 4. Screen 5 is not counted in the dots. "Add N bottles and start" and "I'll do it later" both finish onboarding and go to Home. An **age question** (no mockup; added after these were made) comes right after Welcome and has no Skip; see PRD section 13.
 
-**Shared across the main screens (not onboarding):** bottom navigation with Bar Cart and Make Now on the left, a round Amber Home button in the center (level with the other tabs), Unlock and Favorites on the right. The active tab is Deep Amber and bold.
+## v1.5: Recipe Book and drink lists
+
+Drawn November 30, 2026 for PRD section 16 (roadmap step 13.1). In these mockups the **Favorites tab is now Recipes** (book icon). Open `recipes-all.html` and click through.
+
+| File | Screen | Things to notice |
+|---|---|---|
+| [recipes-all.html](recipes-all.html) | Recipes: All (the Recipe Book) | All / Favorites switch, search by name or ingredient, teal filter buttons (Can make now and sources on one row, base spirits on a second row that scrolls sideways), A to Z cards marked Ready / Swap / Missing with icon and word, a **Save to list** button and the heart on every card |
+| [recipes-all-empty.html](recipes-all-empty.html) | Recipes: nothing found | Friendly message and a **Clear search and filters** button |
+| [recipes-favorites.html](recipes-favorites.html) | Recipes: Favorites | The v1 Favorites screen unchanged, then **My lists**: name, "N drinks · N ready", and a **New list** row |
+| [list.html](list.html) | A list ("Date night") | Back arrow, **Edit**, Ready to make / Missing something in the list's own order, cards like the Recipe Book |
+| [list-edit.html](list-edit.html) | A list, editing | Name field (renames the list), numbered rows with up and down arrows (greyed out at the ends) and a remove button, **Delete list**, undo bar after removing a drink |
+| [list-delete.html](list-delete.html) | Delete list (confirm sheet) | "The drinks stay in the app", rust **Delete list**, outlined **Keep it** |
+| [save-to-list.html](save-to-list.html) | Save to list sheet | A checkbox per list, **New list** name field with **Add**, **Done** |
+
+**Not drawn:** the **Save to list** button on the recipe page goes next to the heart, in the same style. With no lists yet, My lists shows one line ("No lists yet. Make one for date night, the patio, whatever you like.") above the New list row.
+
+**Shared across the main screens (not onboarding):** bottom navigation with Bar Cart and Make Now on the left, a round Amber Home button in the center (level with the other tabs), Unlock and Favorites (Recipes from v1.5) on the right. The active tab is Deep Amber and bold.
 
 **Sample data:** names, counts and bottles are placeholders that tell one consistent story (Campari is missing, so Unlock suggests it). "[Your Book], p. 42" stands in for the real book. The real app computes all of this from the data.

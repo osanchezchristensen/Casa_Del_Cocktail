@@ -416,7 +416,7 @@ Full design, screens, rules, data model and roadmap steps: [[party-mode|Party Mo
 
 ## 16. v1.5: Recipe Book and drink lists
 
-Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with every recipe in the app, and **drink lists**, your own named lists of recipes, like playlists in a music app ("Summer patio", "Date night"). Everything stays offline. Drink lists are a **new data shape**, so the store and backup versions go up to 5. Screens follow new mockups (roadmap step 13.1).
+Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with every recipe in the app, and **drink lists**, your own named lists of recipes, like playlists in a music app ("Summer patio", "Date night"). Everything stays offline. Drink lists are a **new data shape**, so the store and backup versions go up to 5. Screens follow the mockups in [[screens/README|Screens]] (`recipes-all.html`, `recipes-favorites.html`, `list.html`, `list-edit.html`, `list-delete.html`, `save-to-list.html`; roadmap step 13.1).
 
 ### User stories
 | # | Story | Priority |
@@ -440,10 +440,11 @@ Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with
 ### Screens
 | Screen | What's on it |
 |---|---|
-| **Recipes: All** (the Recipe Book) | Count header ("N recipes"), search ("Search by name or ingredient"), filter buttons: **Can make now**, source (only when book recipes exist, like Make Now) and base spirit. Every recipe as a card, A to Z, marked **Ready**, **Swap** or **Missing** with icon and word. Tapping a card opens the recipe page. Friendly empty state when nothing matches. |
+| **Recipes: All** (the Recipe Book) | Count header ("70 recipes · you can make 14"), search ("Search by name or ingredient"), filter buttons: **Can make now** and source (only when book recipes exist, like Make Now) on one row, base spirits on a second row that scrolls sideways. Every recipe as a card, A to Z, marked **Ready**, **Swap** or **Missing** with icon and word. Each card has a **Save to list** button and the heart. Tapping a card opens the recipe page. When nothing matches: a friendly message and a **Clear search and filters** button. |
 | **Recipes: Favorites** | Today's Favorites screen, unchanged, with a new **My lists** section under it: one row per list with its name and "N drinks · N ready", plus a **New list** row. |
-| **List page** (new) | Back arrow, list name, the Ready to make / Missing something split. **Edit** turns on up and down arrows and a remove button on each drink, plus **Rename** and **Delete list**. |
-| **Save to list sheet** (new) | Opened from a **Save to list** button on the recipe page and on cards. A checkbox row per list (ticked if the drink is already in it) and a **New list** row with a name field. |
+| **List page** (new) | Back arrow, list name, the Ready to make / Missing something split. **Edit** shows a list name field (that's how you rename), numbered drinks with up and down arrows and a remove button, and **Delete list**; **Done** ends editing. |
+| **Delete list** (confirm sheet, new) | "Delete Date night?", "The drinks stay in the app", a rust **Delete list** and an outlined **Keep it**. |
+| **Save to list sheet** (new) | Opened from a **Save to list** button on the recipe page (next to the heart) and on cards. With no lists yet, My lists shows "No lists yet. Make one for date night, the patio, whatever you like." above the New list row. A checkbox row per list (ticked if the drink is already in it) and a **New list** row with a name field. |
 
 ### Rules
 - **The Recipe Book shows every loaded recipe:** starter, mocktails and book recipes. Book recipes still live only in `src/data/private/`, and the screen works when there are none.

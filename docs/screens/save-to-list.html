@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Design mockup for reference only. Not app code. -->
+<title>Casa Del Cocktail: Save to list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Righteous&amp;display=swap">
+<style>
+body{margin:0;background:#E9DDC3;display:flex;justify-content:center;padding:24px 0}
+a{color:#A0570F}a:hover{color:#7A420B}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; overflow: hidden; position: relative; box-sizing: border-box; background: #8C7A66; color: #3B2A1E; font-family: 'DM Sans', system-ui, sans-serif;">
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #F5ECD7; border-radius: 28px 28px 0 0; box-shadow: 0 -8px 24px rgba(59,42,30,0.25); display: flex; flex-direction: column;">
+    <div aria-hidden="true" style="align-self: center; width: 44px; height: 5px; border-radius: 999px; background: #D8C9A8; margin-top: 10px;"></div>
+    <div style="padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <h1 style="margin: 0; font-family: 'Righteous', system-ui, sans-serif; font-weight: 400; font-size: 26px;">Save to list</h1>
+          <span style="font-size: 14px; color: #6E5A47;">Old Fashioned</span>
+        </div>
+        <a href="recipe-detail.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; background: #FBF6EA; color: #3B2A1E; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(59,42,30,0.10);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+      </div>
+      <div style="background: #FBF6EA; border-radius: 20px; padding: 2px 16px; box-shadow: 0 2px 10px rgba(59,42,30,0.08); display: flex; flex-direction: column;">
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #EFE4CC;">
+          <input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #5A6B22; margin: 0;">
+          <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-weight: 700;">Date night</span><span style="font-size: 13px; color: #6E5A47;">4 drinks · has this one</span></span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #EFE4CC;">
+          <input type="checkbox" style="width: 22px; height: 22px; accent-color: #5A6B22; margin: 0;">
+          <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-weight: 700;">Summer patio</span><span style="font-size: 13px; color: #6E5A47;">6 drinks</span></span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 56px;">
+          <input type="checkbox" style="width: 22px; height: 22px; accent-color: #5A6B22; margin: 0;">
+          <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-weight: 700;">Easy weeknight</span><span style="font-size: 13px; color: #6E5A47;">3 drinks</span></span>
+        </label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="new-list" style="font-size: 14px; font-weight: 700;">New list</label>
+        <div style="display: flex; gap: 8px;">
+          <input id="new-list" type="text" maxlength="40" placeholder="Like Date night or Patio drinks" style="flex-grow: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 12px; padding: 0 14px; background: #FBF6EA; box-shadow: inset 0 0 0 1.5px #E5D7B8; font: 400 16px 'DM Sans', sans-serif; color: #3B2A1E;">
+          <button style="flex-shrink: 0; display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 16px; border: 1.5px solid #3B2A1E; border-radius: 999px; background: transparent; color: #3B2A1E; font: 700 15px 'DM Sans', sans-serif;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add</button>
+        </div>
+        <span style="font-size: 13px; color: #6E5A47;">Makes the list with Old Fashioned already in it.</span>
+      </div>
+      <a href="recipe-detail.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #A0570F; color: #FBF6EA; text-decoration: none; font-size: 16px; font-weight: 700;">Done</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

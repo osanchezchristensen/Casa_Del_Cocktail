@@ -164,3 +164,9 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **Base spirit is worked out from the recipe's spirits, not stored,** so the recipe files don't change.
 - **Left out of v1.5 (on the PRD Later list):** a color per list, and your own recipes in lists (needs "Add my own recipe"). "A list becomes a party menu" stays on the Maybe list.
 - **Mockups come first (step 13.1),** like v1 and v1.1.
+
+## November 30, 2026: v1.5 mockups (step 13.1)
+- **Rename happens in Edit mode, with a list name field,** instead of a separate Rename button: one less step.
+- **The Recipe Book header shows "70 recipes · you can make 14",** and the base spirit buttons sit on one row that scrolls sideways, so the recipes start higher up.
+- **Two screens added that the rules called for:** "nothing found" with a Clear search and filters button, and a Delete list confirm sheet.
+- **My lists stays under Favorites,** as planned. If a long Favorites list makes the lists hard to reach, revisit in step 13.6.
