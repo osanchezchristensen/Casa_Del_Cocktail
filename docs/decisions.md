@@ -155,3 +155,12 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **Reduce motion now switches off every transition** with one rule in `src/styles/global.css`, including the older switch knob, chevrons and tab fade.
 - **The page never scrolls sideways** (`overflow-x: clip` on `body`), so the Unlock burst can fly past the screen edge without moving the page.
 - **Two follow-ups from v1.4 go on the PRD Later list:** a Drinks I've made screen for the log, and Fill rise in the recipe's own glass.
+
+## November 30, 2026: v1.5 Recipe Book and drink lists (step 13.0)
+- **The Favorites tab becomes Recipes,** with All (the Recipe Book) and Favorites inside: the bottom bar has no free spot, and both are ways to look at recipes. Favorites is one tap further away.
+- **Favorites stays separate from drink lists:** the heart and saved favorites don't change, so no favorites data needs moving. My lists sits under Favorites.
+- **Drink lists are a new saved field (`lists`):** store and backup version 5, old saves and files start with no lists.
+- **Reordering uses up and down buttons, not drag-and-drop:** no new package, and it works with a keyboard and on a phone.
+- **Base spirit is worked out from the recipe's spirits, not stored,** so the recipe files don't change.
+- **Left out of v1.5 (on the PRD Later list):** a color per list, and your own recipes in lists (needs "Add my own recipe"). "A list becomes a party menu" stays on the Maybe list.
+- **Mockups come first (step 13.1),** like v1 and v1.1.

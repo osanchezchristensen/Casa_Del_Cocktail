@@ -524,9 +524,89 @@ The full plan is in [[party-mode|Party Mode]]. Offline steps come first, so the 
 
 ---
 
+## Phase 13: v1.5 Recipe Book and drink lists (7 sessions)
+
+The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Favorites), and drink lists live under Favorites. Drink lists are a new data shape, so the store and backup go to version 5. No new packages: reordering uses up and down buttons.
+
+### 13.0 Docs
+**Prompt:**
+> Move the Recipe Book and Drink playlists ideas into the PRD, add this phase to the roadmap, and log the decisions. Docs only.
+
+**Done when:**
+- [x] PRD section 16, section 8 (drink list, export file) and the Later / Maybe lists are updated
+- [x] Both ideas are crossed off in `ideas.md`
+- [x] The decisions are in `decisions.md`
+
+### 13.1 Mockups
+**Prompt:**
+> Read PRD section 16 and the brand kit. Draw HTML mockups in `docs/screens/` in the same style as the existing ones: Recipes on All, Recipes on Favorites with My lists, a list page (normal and Edit), and the Save to list sheet. Add them to the screens README. Tell me about anything the PRD doesn't cover.
+
+**Done when:**
+- [ ] Four mockups exist, using brand colors and fonts, with the Recipes tab in the bottom bar
+- [ ] The screens README lists them
+- [ ] I've looked at them and said OK
+
+### 13.2 Recipe Book
+**Prompt:**
+> Turn the Favorites tab into Recipes with All / Favorites switch buttons, matching the 13.1 mockups. Build the All view: search by name or ingredient, Can make now, source and base spirit filters, cards marked Ready / Swap / Missing. Put the search, base spirit and filter logic in `src/logic/` with tests. No data change.
+
+**Done when:**
+- [ ] The Recipes tab opens on All; Favorites works as before; links to Favorites still land there
+- [ ] Every loaded recipe shows, A to Z, with Ready / Swap / Missing as icon and word
+- [ ] Search finds recipes by name or ingredient, accent-insensitive
+- [ ] Filters combine and follow PRD section 16; base spirit has tests
+- [ ] Works with no book recipes
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 13.3 Drink lists in the store
+**Prompt:**
+> Plan the data change first and wait for my OK. Add `lists` to the store with actions to create, rename and delete a list, add and remove a drink, and move a drink up or down. Store and backup version 5 with migrations. No screens yet.
+
+**Done when:**
+- [ ] The `RecipeList` type is in `src/types.ts`
+- [ ] Each store action has a test
+- [ ] Old saves and version 4 backups load with no lists, with tests
+- [ ] Import rejects bad list data, with a test
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 13.4 Save to list sheet
+**Prompt:**
+> Build the Save to list sheet from the mockup, opened from a Save to list button on the recipe page and on cards. Tick a list to add the drink, untick to remove it. New list adds a list and puts the drink in it.
+
+**Done when:**
+- [ ] The sheet shows every list, ticked if the drink is in it
+- [ ] New list makes the list with the drink already in it
+- [ ] Names are required and trimmed, up to 40 characters
+- [ ] Works with the keyboard and a screen reader
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 13.5 My lists and the list page
+**Prompt:**
+> Add the My lists section under Favorites and the list page from the mockups: Ready to make / Missing something, then Edit with up and down arrows, remove with undo, Rename and Delete list with a confirm.
+
+**Done when:**
+- [ ] My lists shows each list with "N drinks · N ready" and a New list row
+- [ ] The list page splits drinks like Favorites, in the list's order
+- [ ] Up and down change the order and it's saved
+- [ ] Remove shows an undo bar; Delete list asks first
+- [ ] Drinks no longer in the app are skipped without an error
+- [ ] `npm test`, `npm run build` and `npm run lint` pass
+
+### 13.6 Check and release v1.5
+**Prompt:**
+> Check the new screens against their mockups and the brand rules, on a phone too. List any differences before fixing them. Update the README and `decisions.md`, set the version to 1.5.0 and tag `v1.5`.
+
+**Done when:**
+- [ ] Screens match their mockups, or the difference is in `decisions.md`
+- [ ] Export, wipe and import keeps lists, with a test
+- [ ] README mentions the Recipe Book and drink lists
+- [ ] Version 1.5.0, tagged `v1.5`
+
+---
+
 ## What's next
 
-After v1.4, pick from the PRD's "Later" list (section 5).
+After v1.5, pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
 
 ## Progress tracker
 
@@ -546,3 +626,4 @@ After v1.4, pick from the PRD's "Later" list (section 5).
 | 10 Smarter Unlock (v1.3) | 10.1-10.2 | ☑ |
 | 11 Motion (v1.4) | M.1-M.6 | ☑ |
 | 12 Party Mode | P.0-P.9 | ☐ |
+| 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☐ |

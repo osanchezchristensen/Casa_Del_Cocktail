@@ -6,7 +6,7 @@ tags: [casa, prd]
 
 [[Home]] · [[project-brief|Brief]] · [[brand-kit|Brand Kit]] · [[roadmap|Roadmap]] · [[screens/README|Screens]] · [[decisions|Decisions]]
 
-**Version:** 0.2 (draft) | **Date:** October 13, 2026 (bottles, Bar Cart layout and navigation updated after the screen mockups; v1.1 onboarding added November 1, 2026)
+**Version:** 0.2 (draft) | **Date:** October 13, 2026 (bottles, Bar Cart layout and navigation updated after the screen mockups; v1.1 onboarding added November 1, 2026; v1.5 Recipe Book and drink lists added November 30, 2026)
 
 ---
 
@@ -72,7 +72,7 @@ Format: *As a [user], I want [action] so that [benefit].* **Must** = needed for 
 | M2 | As the owner, I want garnishes, optional ingredients and basics (ice, water, sugar) to be ignored so that results aren't too strict. | Must |
 | M3 | As the owner, I want to turn on **"Allow swaps"** so that recipes needing a specific type (white rum) also show when I have a related one (dark rum), clearly labeled as a swap. | Must |
 | M4 | As the owner, I want to filter results by source (starter set or my book). | Must |
-| M5 | As the owner, I want to search and filter by base spirit. | Should |
+| M5 | As the owner, I want to search and filter by base spirit. | v1.5, in the Recipe Book (section 16) |
 | M6 | As the owner, I want to filter to non-alcoholic recipes. | v1.2 (section 14) |
 
 ### Unlock
@@ -131,11 +131,14 @@ Format: *As a [user], I want [action] so that [benefit].* **Must** = needed for 
 13. **Party Mode:** plan a drinks party, share a link so guests say what they'll bring, and print the menu. The first feature that needs a server. Planned, not scheduled (section 15, [[party-mode|Party Mode]]).
 14. **Drinks I've made:** a screen that shows the made-drinks log from **I made this** (v1.4), newest first. The data is already saved (section 8); only the screen is missing.
 15. **Fill rise in the recipe's own glass:** after **I made this**, the glass that fills matches the recipe (coupe, highball, rocks, ...) instead of always a simple tumbler.
+16. **A color for each drink list:** pick one of the brand colors per list (left out of v1.5, section 16).
+17. **Your own recipes in drink lists and the Recipe Book:** needs the "Add my own recipe" form (#1) first.
 
 ### Maybe (ideas to weigh, not planned)
 - ~~Smarter Unlock counting~~ → Later list, next after v1.2 (November 16, 2026)
 - **Save this menu as a list:** a button on the Party ended screen that keeps a party's menu as a recipe list (needs Recipe lists and Party Mode).
-- **Recipe lists:** your own named lists of recipes, like playlists; a list could become a party menu in one tap (see [[ideas|Ideas]], "Drink playlists").
+- ~~**Recipe lists:** your own named lists of recipes, like playlists~~ → v1.5 (section 16, "drink lists"), November 30, 2026
+- **A drink list becomes a party menu in one tap** (needs drink lists and Party Mode).
 
 ## 6. Key screens
 
@@ -152,7 +155,7 @@ The layout is **mobile-first**: on your computer it shows as a phone-width colum
 |  [Cart] [Make] ( HOME ) [Unlock] [Faves] |
 +------------------------------------------+
 ```
-- Four tabs: **Bar Cart**, **Make Now**, **Unlock**, **Favorites**, two on each side
+- Four tabs: **Bar Cart**, **Make Now**, **Unlock**, **Favorites**, two on each side. **v1.5:** the Favorites tab becomes **Recipes** (section 16)
 - Center: a **round Home button** (Amber fill, about 52px), **level with the other tabs**, not raised above the bar
 - Settings: a small gear icon in the Home screen header
 - The screen mockups (Design canvas "Casa Del Cocktail Screens") show the intended look of every screen
@@ -257,12 +260,13 @@ Each **recipe ingredient**:
 | Past bottle | everything a bottle has, plus finishedAt. A bottle moves here when removed, instead of being deleted |
 | Favorite | recipeId, savedAt |
 | Made drink | recipeId, madeAt. One entry per **I made this** tap (v1.4); never changes bottle levels. Saves before v1.4 start with an empty list |
+| Drink list | id (unique), name, recipeIds (in the order you set), createdAt. v1.5 (section 16); saves before v1.5 start with no lists |
 | Settings | allowSwaps (on/off), onboardingDone (true/false, default false; v1.1, see section 13), ageConfirmed (true/false, default false; age gate, see section 13) |
 
 Several bottles can share one ingredientId. Matching never looks at bottles directly: the app first works out the **set of owned ingredient ids** (every ingredient with at least one bottle that isn't Empty) and passes that to the matching logic.
 
 ### Export file
-One JSON file containing a version number, export date, bottles, past bottles, favorites, made drinks and settings. Files from before v1.4 (version 3 and older) import with an empty made-drinks list. Import replaces current data after a confirmation ("This will replace your current cart. Continue?").
+One JSON file containing a version number, export date, bottles, past bottles, favorites, made drinks, drink lists and settings. Files from before v1.4 (version 3 and older) import with an empty made-drinks list. Files from before v1.5 (version 4 and older) import with no drink lists. Import replaces current data after a confirmation ("This will replace your current cart. Continue?").
 
 ### Recipe files
 | File | Contents | In git? |
@@ -409,3 +413,47 @@ Full design, screens, rules, data model and roadmap steps: [[party-mode|Party Mo
 | P9 | As a guest, I want to see the menu and which drinks are ready or "coming once X arrives". | Should |
 | P10 | As a host, I want a copyable shopping list for what I'm getting. | Should |
 | P11 | As a user, I want clear messages when I'm offline, a link is wrong, or the party has ended. | Must |
+
+## 16. v1.5: Recipe Book and drink lists
+
+Two ways to see recipes beyond "what can I make tonight": a **Recipe Book** with every recipe in the app, and **drink lists**, your own named lists of recipes, like playlists in a music app ("Summer patio", "Date night"). Everything stays offline. Drink lists are a **new data shape**, so the store and backup versions go up to 5. Screens follow new mockups (roadmap step 13.1).
+
+### User stories
+| # | Story | Priority |
+|---|---|---|
+| B1 | As the owner, I want to browse every recipe in the app, whether or not I can make it. | Must |
+| B2 | As the owner, I want to search the Recipe Book by recipe name or ingredient. | Must |
+| B3 | As the owner, I want to filter the Recipe Book by source, base spirit and "Can make now" (was M5). | Should |
+| B4 | As the owner, I want each Recipe Book card marked Ready, Swap or Missing, so I know where I stand. | Must |
+| L1 | As the owner, I want to save a recipe to one or more named lists. | Must |
+| L2 | As the owner, I want to make a new list while saving a recipe. | Must |
+| L3 | As the owner, I want to open a list and see which drinks are ready to make and which are missing something. | Must |
+| L4 | As the owner, I want to put the drinks in a list in my own order. | Should |
+| L5 | As the owner, I want to rename and delete a list. | Must |
+
+### Navigation
+- **The Favorites tab becomes Recipes** (book icon), in the same spot. Bar Cart, Make Now, Home and Unlock don't change.
+- The Recipes screen has two switch buttons at the top: **All** (the Recipe Book) and **Favorites**. It opens on All.
+- Favorites keeps working as before (the heart, the Ready / Missing split). Favorites is **not** a drink list: the two stay separate.
+- Links that went to Favorites (for example on Home) now open Recipes on Favorites.
+
+### Screens
+| Screen | What's on it |
+|---|---|
+| **Recipes: All** (the Recipe Book) | Count header ("N recipes"), search ("Search by name or ingredient"), filter buttons: **Can make now**, source (only when book recipes exist, like Make Now) and base spirit. Every recipe as a card, A to Z, marked **Ready**, **Swap** or **Missing** with icon and word. Tapping a card opens the recipe page. Friendly empty state when nothing matches. |
+| **Recipes: Favorites** | Today's Favorites screen, unchanged, with a new **My lists** section under it: one row per list with its name and "N drinks · N ready", plus a **New list** row. |
+| **List page** (new) | Back arrow, list name, the Ready to make / Missing something split. **Edit** turns on up and down arrows and a remove button on each drink, plus **Rename** and **Delete list**. |
+| **Save to list sheet** (new) | Opened from a **Save to list** button on the recipe page and on cards. A checkbox row per list (ticked if the drink is already in it) and a **New list** row with a name field. |
+
+### Rules
+- **The Recipe Book shows every loaded recipe:** starter, mocktails and book recipes. Book recipes still live only in `src/data/private/`, and the screen works when there are none.
+- **Ready / Swap / Missing** use the existing `matchRecipe` and the **Allow swaps** setting, exactly like Make Now. No matching rule changes.
+- **Search** matches the recipe name and its ingredient names, accent-insensitive like ingredient search.
+- **Base spirit** is worked out, not stored: the family top (Gin, Rum, Whiskey, Tequila, Mezcal, ...) of the recipe's required spirit ingredients. A recipe with two spirits shows under both. Recipes with no spirit (mocktails, liqueur drinks) go under **Other**. Only families that have recipes get a button.
+- Filters combine (Can make now + Rum) and aren't saved (no new setting).
+- **Drink lists:** a list has a name (required, up to 40 characters, trimmed) and keeps drinks in your order; new drinks go to the bottom. A drink can be in many lists, but only once per list. Two lists can share a name.
+- **Reordering uses up and down arrow buttons** in Edit mode, not drag-and-drop: no new package, and it works with a keyboard and on a phone.
+- **Delete list** asks first ("Delete Summer patio? The drinks stay in the app."). Removing a drink from a list doesn't ask; an undo bar shows, like on the Bar Cart.
+- A list that points to a recipe no longer in the app (for example a book file removed from `src/data/private/`) skips it quietly. The id stays saved, so the drink comes back if the recipe does.
+- **Data change:** a new saved `lists` field (see section 8). Store version 5 and backup version 5, with migrations: old saves and backup files start with no lists. Import checks every list field like the rest of the backup.
+- Lists only hold recipes from the app. Your own recipes and list colors are on the Later list; turning a list into a party menu is on the Maybe list.
