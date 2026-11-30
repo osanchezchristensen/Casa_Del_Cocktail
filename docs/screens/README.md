@@ -52,6 +52,14 @@ Drawn November 30, 2026 for PRD section 16 (roadmap step 13.1). In these mockups
 
 **Not drawn:** the **Save to list** button on the recipe page goes next to the heart, in the same style. With no lists yet, My lists shows one line ("No lists yet. Make one for date night, the patio, whatever you like.") above the New list row.
 
+## v1.6: Small wins
+
+Drawn November 30, 2026 for PRD section 17 (roadmap step 14.1). One preview page instead of a full set, because the changes are small and reuse v1.5 layouts. Dashed teal outlines on it only mark what's new.
+
+| File | What it shows |
+|---|---|
+| [v1-6-preview.html](v1-6-preview.html) | 1. Home with the new full-width "12 drinks made" card (teal number, "Last: Negroni, yesterday"). 2. Drinks I've made: day headings, glass, name, time and a remove button per entry, undo bar. 3. List Edit with the Color row (None plus five labeled swatches). 4. A list page with its blob in the list's color. 5. The Save to list sheet with color dots. 6. The six Fill rise glasses, empty and full with the check |
+
 **Shared across the main screens (not onboarding):** bottom navigation with Bar Cart and Make Now on the left, a round Amber Home button in the center (level with the other tabs), Unlock and Favorites (Recipes from v1.5) on the right. The active tab is Deep Amber and bold.
 
 **Sample data:** names, counts and bottles are placeholders that tell one consistent story (Campari is missing, so Unlock suggests it). "[Your Book], p. 42" stands in for the real book. The real app computes all of this from the data.

@@ -621,8 +621,8 @@ The rules are in PRD section 17: a Drinks I've made screen opened from a Home ca
 > Read PRD section 17. Draw one HTML preview in `docs/screens/` in the same style as the others: the Home card, Drinks I've made (with an undo bar), a list's Edit with the color picker, a list page with a colored blob, the Save to list sheet with dots, and the six glass drawings empty and full. Add it to the screens README.
 
 **Done when:**
-- [ ] The preview exists and the screens README lists it
-- [ ] I've looked at it and said OK
+- [x] The preview exists and the screens README lists it
+- [x] I've looked at it and said OK
 
 ### 14.2 Drinks I've made
 **Prompt:**
