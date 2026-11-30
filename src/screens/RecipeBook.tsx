@@ -1,5 +1,6 @@
-import { Check, Search } from 'lucide-react'
+import { Check, Plus, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router'
 import RecipeRow from '../components/RecipeRow.tsx'
 import RecipesHeader from '../components/RecipesHeader.tsx'
 import { ownedIngredientIds } from '../logic/matching.ts'
@@ -41,6 +42,11 @@ function RecipeBook() {
   return (
     <>
       <RecipesHeader subtitle={`${book.length} recipes · you can make ${makeCount}`} />
+
+      <Link to="/recipes/new" className={styles.addRecipe}>
+        <Plus size={18} strokeWidth={2.4} aria-hidden />
+        Add recipe
+      </Link>
 
       <label className={styles.search}>
         <Search size={18} aria-hidden />

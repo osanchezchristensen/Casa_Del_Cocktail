@@ -10,6 +10,7 @@ import Onboarding from './screens/Onboarding.tsx'
 import PastBottles from './screens/PastBottles.tsx'
 import RecipeBook from './screens/RecipeBook.tsx'
 import RecipeDetail from './screens/RecipeDetail.tsx'
+import RecipeForm from './screens/RecipeForm.tsx'
 import Saved from './screens/Saved.tsx'
 import Settings from './screens/Settings.tsx'
 import Unlock from './screens/Unlock.tsx'
@@ -44,6 +45,7 @@ function App() {
           <Route path="/made" element={<MadeLog />} />
           <Route path="/unlock" element={<Unlock />} />
           <Route path="/recipes" element={<RecipeBook />} />
+          <Route path="/recipes/new" element={<RecipeForm />} />
           <Route path="/recipes/saved" element={<Saved />} />
           <Route path="/recipes/saved/favorites" element={<Favorites />} />
           <Route path="/recipes/lists/:id" element={<ListPage />} />

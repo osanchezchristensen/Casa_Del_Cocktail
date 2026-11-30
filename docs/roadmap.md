@@ -700,11 +700,11 @@ The rules are in PRD section 18. Your recipes are saved in the browser in the sa
 > Build the recipe form and the ingredient picker from the mockups, opened from Add recipe. Put the checks (required fields, amounts, page, automatic non-alcoholic tag) in `src/logic/` with tests.
 
 **Done when:**
-- [ ] A new recipe saves and opens on its recipe page, and shows in Make Now when you can make it
-- [ ] Missing fields show clear messages, with tests for the checks
-- [ ] New book works, and the book is offered next time
-- [ ] Works with the keyboard; every field has a label
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] A new recipe saves and opens on its recipe page, and shows in Make Now when you can make it
+- [x] Missing fields show clear messages, with tests for the checks
+- [ ] New book works, and the book is offered next time (saving checked; the drop-down next time is checked in 15.5)
+- [ ] Works with the keyboard; every field has a label (keyboard checked; screen reader in 15.5)
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 15.4 Edit, delete and the source filters
 **Prompt:**

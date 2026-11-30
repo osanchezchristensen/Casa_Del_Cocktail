@@ -230,3 +230,11 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **Edit and delete:** editing keeps the id, so favorites, lists and the log still find the recipe. Deleting asks first and takes it off favorites and lists; the made-drinks log keeps its entries and hides them.
 - **Store and backup version 6,** with migrations: older saves and files start with no recipes or books of your own.
 - **Full mockups first (step 15.1):** the form is the biggest new screen since v1.
+
+## November 30, 2026: the recipe form (step 15.3)
+- **The ingredient picker includes ice, water, sugar and salt.** Add items leaves them out (you never buy them), but starter recipes use them, so your recipes can too.
+- **Messages show only after the first Save,** then update as you fix things. The message at the top gets focus so screen readers announce it; each field's message is linked to its field.
+- **Save and Cancel stay fixed just above the bottom bar,** so they're never scrolled away on a long recipe.
+- **The form can never make a recipe a backup would reject:** it runs the same `cleanMyRecipe` check as import before saving.
+- **Amounts are rounded to two decimals** ("1/3" becomes 0.33), which is plenty for a drink.
+- **The only ingredient row and the only step can't be removed** (their remove buttons are disabled), so the form never ends up empty.

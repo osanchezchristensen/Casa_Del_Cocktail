@@ -32,3 +32,8 @@ test('an empty search returns nothing, and results stop at 20', () => {
   expect(ids('   ')).toEqual([])
   expect(ids('e').length).toBeLessThanOrEqual(20)
 })
+
+test('the recipe form can find ice, water, sugar and salt; Add items cannot', () => {
+  expect(searchIngredients('salt').map((i) => i.id)).not.toContain('salt')
+  expect(searchIngredients('salt', { includeBasics: true }).map((i) => i.id)).toContain('salt')
+})
