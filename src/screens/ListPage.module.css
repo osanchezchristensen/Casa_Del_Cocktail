@@ -1,0 +1,194 @@
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.edit,
+.done {
+  composes: squish from global;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+}
+
+.edit {
+  border: 1.5px solid var(--walnut);
+  background: transparent;
+  color: var(--walnut);
+}
+
+.done {
+  padding: 0 18px;
+  border: none;
+  background: var(--amber);
+  color: var(--walnut);
+}
+
+.title {
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+
+.notFound {
+  font-size: 24px;
+}
+
+.sub {
+  margin: 2px 0 14px;
+  color: var(--cork);
+  font-size: 14px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--cork);
+  border-radius: var(--radius-input);
+  background: var(--paper);
+  color: var(--walnut);
+  font: 400 16px var(--font-body);
+}
+
+.hint {
+  margin: 16px 0 10px;
+  color: var(--cork);
+  font-size: 14px;
+}
+
+.editList {
+  margin: 0;
+  padding: 2px 8px 2px 16px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.editRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 64px;
+}
+
+.editRow + .editRow {
+  border-top: 1px solid var(--divider);
+}
+
+.number {
+  flex-shrink: 0;
+  width: 22px;
+  color: var(--cork);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.editName {
+  flex: 1;
+  min-width: 0;
+  font: 400 18px var(--font-heading);
+}
+
+.move,
+.remove {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.move {
+  background: var(--glass-bg);
+  color: var(--walnut);
+}
+
+/* At the ends: no fill and a faint arrow, and the button is disabled, not only greyed. */
+.move:disabled {
+  background: transparent;
+  color: var(--dot-off);
+  cursor: default;
+}
+
+.remove {
+  background: transparent;
+  color: var(--rust);
+}
+
+.deleteList {
+  composes: squish from global;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 18px;
+  padding: 0 18px;
+  border: 1.5px solid var(--rust);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--rust);
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+}
+
+.deleteText {
+  margin: 0;
+  color: var(--cork);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.deleteButtons {
+  flex-direction: column;
+}
+
+.deleteConfirm {
+  composes: squish from global;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--rust);
+  color: var(--paper);
+  font: 700 16px var(--font-body);
+  cursor: pointer;
+}
+
+.back:focus-visible,
+.edit:focus-visible,
+.done:focus-visible,
+.input:focus-visible,
+.move:focus-visible,
+.remove:focus-visible,
+.deleteList:focus-visible,
+.deleteConfirm:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}

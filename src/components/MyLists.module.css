@@ -1,0 +1,161 @@
+.heading {
+  margin: 26px 0 12px;
+  color: var(--walnut);
+  font: 700 13px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.empty {
+  margin: 0 0 12px;
+  color: var(--cork);
+  font-size: 14px;
+}
+
+.card {
+  padding: 2px 16px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  border-bottom: 1px solid var(--divider);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  color: var(--walnut);
+  text-decoration: none;
+}
+
+.row svg {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--cork);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  color: var(--cork);
+  font-size: 13px;
+}
+
+.ready {
+  color: var(--avocado);
+  font-weight: 700;
+}
+
+.newList {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--deep-amber);
+  font: 700 16px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--walnut);
+}
+
+.form {
+  padding: 12px 0 8px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formRow {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--cork);
+  border-radius: var(--radius-input);
+  background: var(--cream);
+  color: var(--walnut);
+  font: 400 16px var(--font-body);
+}
+
+.create {
+  composes: squish from global;
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: var(--walnut);
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+}
+
+.create:disabled {
+  background: var(--divider);
+  color: var(--cork);
+  cursor: default;
+}
+
+.cancel {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cork);
+  font: 500 15px var(--font-body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.row:focus-visible,
+.newList:focus-visible,
+.input:focus-visible,
+.create:focus-visible,
+.cancel:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}

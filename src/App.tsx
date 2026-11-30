@@ -3,6 +3,7 @@ import BottomNav from './components/BottomNav.tsx'
 import BarCart from './screens/BarCart.tsx'
 import Favorites from './screens/Favorites.tsx'
 import Home from './screens/Home.tsx'
+import ListPage from './screens/ListPage.tsx'
 import MakeNow from './screens/MakeNow.tsx'
 import Onboarding from './screens/Onboarding.tsx'
 import PastBottles from './screens/PastBottles.tsx'
@@ -41,6 +42,7 @@ function App() {
           <Route path="/unlock" element={<Unlock />} />
           <Route path="/recipes" element={<RecipeBook />} />
           <Route path="/recipes/favorites" element={<Favorites />} />
+          <Route path="/recipes/lists/:id" element={<ListPage />} />
           {/* Favorites moved under Recipes in v1.5; keep old links working. */}
           <Route path="/favorites" element={<Navigate to="/recipes/favorites" replace />} />
           <Route path="/settings" element={<Settings />} />

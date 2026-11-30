@@ -161,7 +161,6 @@
 .sectionTitle:focus-visible,
 .familyTitle:focus-visible,
 .bottleInfo:focus-visible,
-.undo:focus-visible,
 .search:focus-within,
 .filter:focus-visible,
 .button:focus-visible,
@@ -203,41 +202,6 @@ details:not([open]) > summary .chevron {
 .family[open] .lowBadge,
 .section[open] > .sectionTitle .lowBadge {
   display: none;
-}
-
-/* The undo bar sits just above the bottom nav, inside the app column. */
-.toastArea {
-  position: fixed;
-  bottom: calc(var(--nav-height) + 12px);
-  left: 50%;
-  width: 100%;
-  max-width: var(--column-width);
-  padding: 0 16px;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.toast {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 10px 10px 18px;
-  border-radius: var(--radius-pill);
-  background: var(--walnut);
-  color: var(--paper);
-  box-shadow: var(--shadow-card);
-  pointer-events: auto;
-}
-
-.undo {
-  padding: 6px 16px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--mustard);
-  color: var(--walnut);
-  font: 700 15px var(--font-body);
-  cursor: pointer;
 }
 
 .search {
@@ -337,9 +301,6 @@ details:not([open]) > summary .chevron {
   composes: squish from global;
 }
 .secondary {
-  composes: squish from global;
-}
-.undo {
   composes: squish from global;
 }
 

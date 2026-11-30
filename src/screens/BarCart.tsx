@@ -1,11 +1,12 @@
 import { ChevronDown, ChevronRight, Plus, Search } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import AddItemsSheet from '../components/AddItemsSheet.tsx'
 import BottleSheet from '../components/BottleSheet.tsx'
 import HeaderBlob from '../components/HeaderBlob.tsx'
 import BottleFill from '../components/BottleFill.tsx'
 import LevelChip from '../components/LevelChip.tsx'
+import UndoBar, { type UndoItem } from '../components/UndoBar.tsx'
 import {
   CART_FILTERS,
   CATEGORY_LABELS,
@@ -57,16 +58,11 @@ function BarCart() {
   const pastCount = useStore((s) => s.pastBottles.length)
   const [adding, setAdding] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [removed, setRemoved] = useState<Bottle | null>(null)
+  const [undo, setUndo] = useState<UndoItem | null>(null)
+  const clearUndo = useCallback(() => setUndo(null), [])
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<CartFilter>('all')
 
-  // The undo bar hides itself after 6 seconds.
-  useEffect(() => {
-    if (!removed) return
-    const timer = setTimeout(() => setRemoved(null), 6000)
-    return () => clearTimeout(timer)
-  }, [removed])
 
   const editing = bottles.find((b) => b.id === editingId)
 
@@ -109,27 +105,11 @@ function BarCart() {
           onClose={() => setEditingId(null)}
           onRemoved={(b) => {
             setEditingId(null)
-            setRemoved(b)
+            setUndo({ message: `Removed ${label(b)}.`, undo: () => undoRemove(b.id) })
           }}
         />
       )}
-      <div className={styles.toastArea} role="status">
-        {removed && (
-          <div className={styles.toast}>
-            <span>Removed {label(removed)}.</span>
-            <button
-              type="button"
-              className={styles.undo}
-              onClick={() => {
-                undoRemove(removed.id)
-                setRemoved(null)
-              }}
-            >
-              Undo
-            </button>
-          </div>
-        )}
-      </div>
+      <UndoBar item={undo} onClear={clearUndo} />
     </>
   )
 

@@ -585,12 +585,12 @@ The rules are in PRD section 16. The Favorites tab becomes **Recipes** (All / Fa
 > Add the My lists section under Favorites and the list page from the mockups: Ready to make / Missing something, then Edit with up and down arrows, remove with undo, Rename and Delete list with a confirm.
 
 **Done when:**
-- [ ] My lists shows each list with "N drinks · N ready" and a New list row
-- [ ] The list page splits drinks like Favorites, in the list's order
-- [ ] Up and down change the order and it's saved
-- [ ] Remove shows an undo bar; Delete list asks first
-- [ ] Drinks no longer in the app are skipped without an error
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] My lists shows each list with "N drinks · N ready" and a New list row
+- [x] The list page splits drinks like Favorites, in the list's order
+- [x] Up and down change the order and it's saved
+- [x] Remove shows an undo bar; Delete list asks first
+- [x] Drinks no longer in the app are skipped without an error
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 13.6 Check and release v1.5
 **Prompt:**

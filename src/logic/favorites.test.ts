@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import data from '../data/recipes-starter.json'
 import type { Recipe } from '../types.ts'
-import { splitFavorites } from './favorites.ts'
+import { splitFavorites, splitRecipeIds } from './favorites.ts'
 
 const recipes = data as Recipe[]
 const fav = (recipeId: string, savedAt: string) => ({ recipeId, savedAt })
@@ -30,4 +30,11 @@ test('a favorite moves to ready when the cart changes', () => {
 
 test('a favorite with an unknown recipe id is skipped', () => {
   expect(splitFavorites([fav('gone', '2026-10-01T00:00:00Z')], recipes, new Set())).toEqual({ ready: [], missing: [] })
+})
+
+test('a drink list keeps its own order inside Ready and Missing', () => {
+  const owned = new Set(['bourbon', 'angostura-bitters', 'sweet-vermouth', 'london-dry-gin'])
+  const { ready, missing } = splitRecipeIds(['negroni', 'manhattan', 'gone', 'old-fashioned', 'margarita'], recipes, owned)
+  expect(ids(ready)).toEqual(['manhattan', 'old-fashioned'])
+  expect(ids(missing)).toEqual(['negroni', 'margarita'])
 })

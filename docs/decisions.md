@@ -176,3 +176,8 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **A bad list rejects the whole backup file,** the same as a bad bottle: import never half-works.
 - **A drink repeated in a list inside a backup file is kept once,** instead of rejecting the file: it's harmless to fix.
 - **Undo puts a removed drink back in its old spot** by passing its position to `addToList`, so no extra "removed drinks" data is saved.
+
+## November 30, 2026: My lists and the list page (step 13.5)
+- **New list on Favorites asks for the name right in the My lists card,** then opens the new, empty list. The mockups didn't draw this step; it's the smallest way to do it.
+- **The Bar Cart's undo bar is now a shared `UndoBar` component,** used by the Bar Cart and the list page. It looks and works the same.
+- **Renaming saves when you tap Done;** a blank name keeps the old one.

@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router'
+import MyLists from '../components/MyLists.tsx'
 import RecipeRow from '../components/RecipeRow.tsx'
 import RecipesHeader from '../components/RecipesHeader.tsx'
 import { ALL_RECIPES } from '../data/recipes.ts'
@@ -14,15 +15,19 @@ function Favorites() {
   const favorites = useStore((s) => s.favorites)
   const bottles = useStore((s) => s.bottles)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
+  const listCount = useStore((s) => s.lists.length)
+  const owned = useMemo(() => ownedIngredientIds(bottles), [bottles])
   const { ready, missing } = useMemo(
-    () => splitFavorites(favorites, ALL_RECIPES, ownedIngredientIds(bottles), allowSwaps),
-    [favorites, bottles, allowSwaps],
+    () => splitFavorites(favorites, ALL_RECIPES, owned, allowSwaps),
+    [favorites, owned, allowSwaps],
   )
   const total = ready.length + missing.length
 
   return (
     <>
-      <RecipesHeader subtitle={`${total} ${total === 1 ? 'favorite' : 'favorites'}`} />
+      <RecipesHeader
+        subtitle={`${total} ${total === 1 ? 'favorite' : 'favorites'} · ${listCount} ${listCount === 1 ? 'list' : 'lists'}`}
+      />
       {total === 0 && (
         <p className={styles.empty}>
           Tap the heart on any recipe to save it here. Find one in <Link to="/recipes">All recipes</Link>.
@@ -53,6 +58,8 @@ function Favorites() {
           </ul>
         </>
       )}
+
+      <MyLists owned={owned} />
     </>
   )
 }
