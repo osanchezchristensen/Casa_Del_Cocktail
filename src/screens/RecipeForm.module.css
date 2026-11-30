@@ -1,10 +1,16 @@
+/* A button (it may ask before leaving) that looks like the other back links. */
 .back {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   min-height: 44px;
-  font-weight: 500;
-  text-decoration: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--deep-amber);
+  font: 500 16px var(--font-body);
+  text-decoration: none; /* also used as a link on "This recipe isn't here anymore" */
+  cursor: pointer;
 }
 
 .title {

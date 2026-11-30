@@ -1,16 +1,41 @@
 import { AlertCircle, ChevronLeft, Plus, Search, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import IngredientPicker from '../components/IngredientPicker.tsx'
+import sheet from '../components/Sheet.module.css'
+import { useSheet } from '../components/useSheet.ts'
 import { ingredientName } from '../logic/cart.ts'
 import { checkRecipeForm, formFromRecipe, type IngredientRow, type RecipeForm as FormState } from '../logic/recipeForm.ts'
 import { useStore } from '../store/useStore.ts'
 import { GLASSES, METHODS, UNITS } from '../types.ts'
+import list from './ListPage.module.css'
 import styles from './RecipeForm.module.css'
 
 const newRow = (): IngredientRow => ({ key: crypto.randomUUID(), ingredientId: '', amount: '', unit: 'oz', optional: false, garnish: false })
 const newStep = () => ({ key: crypto.randomUUID(), text: '' })
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+/** "Leave without saving?" Keep editing comes first and has focus, so Enter never throws a recipe away. */
+function LeaveSheet({ editing, onLeave, onClose }: { editing: boolean; onLeave: () => void; onClose: () => void }) {
+  const keepRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useSheet(keepRef)
+  return (
+    <dialog ref={dialogRef} className={sheet.sheet} onClose={onClose} aria-labelledby="leave-title">
+      <header className={sheet.header}>
+        <h2 id="leave-title">Leave without saving?</h2>
+      </header>
+      <p className={`${sheet.body} ${list.deleteText}`}>{editing ? "Your changes won't be saved." : "This recipe won't be saved."}</p>
+      <footer className={`${sheet.footer} ${list.deleteButtons}`}>
+        <button ref={keepRef} type="button" className={sheet.secondary} onClick={onClose}>
+          Keep editing
+        </button>
+        <button type="button" className={list.deleteConfirm} onClick={onLeave}>
+          Leave without saving
+        </button>
+      </footer>
+    </dialog>
+  )
+}
 
 function Problem({ id, text }: { id: string; text?: string }) {
   if (!text) return null
@@ -35,10 +60,13 @@ function RecipeForm() {
   const updateRecipe = useStore((s) => s.updateRecipe)
   const addBook = useStore((s) => s.addBook)
   const navigate = useNavigate()
+  // 'default' means this page was opened directly (a link or reload), so there's no earlier app page to go back to.
+  const canGoBack = useLocation().key !== 'default'
   const id = useId()
   const alertRef = useRef<HTMLDivElement>(null)
 
-  const [form, setForm] = useState<FormState>(() => editing ? formFromRecipe(editing, books) : ({
+  // What the form started as, so leaving can tell whether anything was typed.
+  const [startForm] = useState<FormState>(() => editing ? formFromRecipe(editing, books) : ({
     name: '',
     glass: 'rocks',
     method: 'built',
@@ -50,6 +78,8 @@ function RecipeForm() {
     ingredients: [newRow()],
     steps: [newStep()],
   }))
+  const [form, setForm] = useState<FormState>(startForm)
+  const [confirmLeave, setConfirmLeave] = useState(false)
   const [attempts, setAttempts] = useState(0)
   const [picking, setPicking] = useState<string | null>(null)
 
@@ -72,9 +102,14 @@ function RecipeForm() {
     }
     if (result.newBook) addBook(result.newBook.title, result.newBook.author)
     // Editing keeps the id, so favorites, lists and the made-drinks log still find it.
-    if (editing) updateRecipe(editing.id, result.recipe)
-    const recipeId = editing ? editing.id : addRecipe(result.recipe)
-    navigate(`/make/${recipeId}`, { replace: true })
+    if (editing) {
+      updateRecipe(editing.id, result.recipe)
+      // Back to the recipe page you came from, so Back there doesn't land on the same page twice.
+      if (canGoBack) navigate(-1)
+      else navigate(`/make/${editing.id}`, { replace: true })
+      return
+    }
+    navigate(`/make/${addRecipe(result.recipe)}`, { replace: true })
   }
 
   if (editId && !editing) {
@@ -91,17 +126,19 @@ function RecipeForm() {
       </>
     )
   }
-  const leave = editing ? `/make/${editing.id}` : '/recipes'
+  const leaveNow = () => (canGoBack ? navigate(-1) : navigate(editing ? `/make/${editing.id}` : '/recipes'))
+  // Typed something? Ask first, so one tap never throws a recipe away.
+  const tryLeave = () => (JSON.stringify(form) === JSON.stringify(startForm) ? leaveNow() : setConfirmLeave(true))
 
   const err = (name: string) => `${id}-${name}-problem`
   const newBookOpen = form.sourceType === 'book' && (form.bookId === 'new' || !books.some((b) => b.id === form.bookId))
 
   return (
     <>
-      <Link to={leave} className={styles.back}>
+      <button type="button" className={styles.back} onClick={tryLeave}>
         <ChevronLeft size={20} aria-hidden />
         {editing ? 'Back to the recipe' : 'Recipes'}
-      </Link>
+      </button>
       <h1 className={styles.title}>{editing ? 'Edit recipe' : 'New recipe'}</h1>
       {!editing && <p className={styles.intro}>Your recipe works like any other: it shows on Make Now when you can make it.</p>}
 
@@ -288,11 +325,21 @@ function RecipeForm() {
                         ))}
                       </select>
                       <label className={styles.tick}>
-                        <input type="checkbox" checked={r.optional} onChange={(e) => updateRow(r.key, { optional: e.target.checked })} />
+                        <input
+                          type="checkbox"
+                          aria-label={`Optional, ingredient ${i + 1}`}
+                          checked={r.optional}
+                          onChange={(e) => updateRow(r.key, { optional: e.target.checked })}
+                        />
                         Optional
                       </label>
                       <label className={styles.tick}>
-                        <input type="checkbox" checked={r.garnish} onChange={(e) => updateRow(r.key, { garnish: e.target.checked })} />
+                        <input
+                          type="checkbox"
+                          aria-label={`Garnish, ingredient ${i + 1}`}
+                          checked={r.garnish}
+                          onChange={(e) => updateRow(r.key, { garnish: e.target.checked })}
+                        />
                         Garnish
                       </label>
                     </div>
@@ -354,7 +401,7 @@ function RecipeForm() {
         </section>
 
         <div className={styles.footer}>
-          <button type="button" className={styles.cancel} onClick={() => navigate(leave)}>
+          <button type="button" className={styles.cancel} onClick={tryLeave}>
             Cancel
           </button>
           <button type="submit" className={styles.save}>
@@ -363,6 +410,7 @@ function RecipeForm() {
         </div>
       </form>
 
+      {confirmLeave && <LeaveSheet editing={!!editing} onLeave={leaveNow} onClose={() => setConfirmLeave(false)} />}
       {picking && (
         <IngredientPicker
           onPick={(ingredientId) => updateRow(picking, { ingredientId })}

@@ -3,8 +3,12 @@
   align-items: center;
   gap: 2px;
   min-height: 44px;
-  font-weight: 500;
-  text-decoration: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--deep-amber);
+  font: 500 16px var(--font-body);
+  cursor: pointer;
 }
 
 .back:focus-visible {

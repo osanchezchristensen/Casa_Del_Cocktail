@@ -244,3 +244,9 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **Edit and Delete show only on recipes whose id starts with `mine-`,** so your book recipes can be edited too, and the starter set and book files never can.
 - **After Delete, Recipes → All opens.** The recipe page shows nothing for that moment instead of flashing "We couldn't find that recipe."
 - **The source filter row shows whenever there's more than one source** (before, only when a book file existed). Order: All, Starter set, My recipes, then books. A book of yours and a book file with the same title share one button.
+
+## November 30, 2026: v1.7 check (step 15.5)
+- **The Optional and Garnish tick boxes are named by row** ("Optional, ingredient 2") for screen readers; on screen they're unchanged.
+- **The recipe form asks before throwing away typing:** Cancel and "‹ Recipes" open "Leave without saving?" with Keep editing first and focused. With nothing typed, they leave straight away. Limit: the bottom bar and the browser's own Back button still leave without asking (the app's router has no way to stop them).
+- **Every recipe page's back link is now "‹ Back"** and goes where you came from (Recipes, a list, Favorites, Make Now); a recipe opened directly goes back to Make Now. Before, it always said "‹ Make Now". After Save changes, the form returns to the recipe page you came from, so Back there doesn't show the same recipe twice.
+- **Kept differences from the mockups:** Edit mode's back link reads "‹ Back to the recipe" (there's no edit mockup); the ingredient search says "Search, like “lime” or “cachaca”" as a hint that accents don't matter.

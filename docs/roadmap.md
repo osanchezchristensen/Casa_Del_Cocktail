@@ -702,8 +702,8 @@ The rules are in PRD section 18. Your recipes are saved in the browser in the sa
 **Done when:**
 - [x] A new recipe saves and opens on its recipe page, and shows in Make Now when you can make it
 - [x] Missing fields show clear messages, with tests for the checks
-- [ ] New book works, and the book is offered next time (saving checked; the drop-down next time is checked in 15.5)
-- [ ] Works with the keyboard; every field has a label (keyboard checked; screen reader in 15.5)
+- [x] New book works, and the book is offered next time
+- [ ] Works with the keyboard; every field has a label (keyboard checked; all 26 controls are named in the accessibility tree; a real screen reader check is still open)
 - [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 15.4 Edit, delete and the source filters
@@ -721,10 +721,10 @@ The rules are in PRD section 18. Your recipes are saved in the browser in the sa
 > Check the new screens against their mockups and the brand rules, on a phone too. List any differences before fixing them. Update the README and `decisions.md`, set the version to 1.7.0 and tag `v1.7`.
 
 **Done when:**
-- [ ] Screens match their mockups, or the difference is in `decisions.md`
-- [ ] Export, wipe and import keeps your recipes and books, with a test
-- [ ] README mentions your own recipes
-- [ ] Version 1.7.0, tagged `v1.7`
+- [x] Screens match their mockups, or the difference is in `decisions.md`
+- [x] Export, wipe and import keeps your recipes and books, with a test
+- [x] README mentions your own recipes
+- [x] Version 1.7.0, tagged `v1.7`
 
 ---
 
@@ -752,4 +752,4 @@ After v1.7, check the keyboard and screen reader on a phone (open box in 13.4), 
 | 12 Party Mode | P.0-P.9 | ☐ |
 | 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☑ |
 | 14 Small wins (v1.6) | 14.0-14.5 | ☑ |
-| 15 Add my own recipe (v1.7) | 15.0-15.5 | ☐ |
+| 15 Add my own recipe (v1.7) | 15.0-15.5 | ☑ |

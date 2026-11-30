@@ -17,6 +17,7 @@ It runs entirely in your browser. There is no server and no account.
 - **Make Now:** every cocktail you can make right now, with the full recipe one tap away. A Non-alcoholic filter shows just the mocktails.
 - **Unlock:** the top 10 bottles to buy next, ranked by how many new cocktails each one opens up. It tries every bottle you don't have, so one bottle of London dry gin counts for recipes that just say "gin" too, and near-identical bottles don't crowd the list.
 - **Recipes:** the Recipe Book shows every recipe in the app, makeable or not, marked Ready, Swap or Missing. Search by name or ingredient, and filter by Can make now, source or base spirit.
+- **Your own recipes:** add recipes in the app (Recipes → Add recipe): your own drinks or ones from a book you own, with the page. Ingredients come from the app's list, so your recipes show on Make Now, Unlock, Favorites and lists like any other. Edit or delete them any time.
 - **Saved:** your favorites (save with the heart) and your own drink lists, like playlists ("Date night", "Summer patio"), each with an optional description, a color and the drinks in your own order. Every list splits into "Ready to make" and "Missing something."
 - **Settings:** switch on Allow swaps, and export or import a backup of your cart, or replay the tour.
 - **I made this:** tap it on a recipe to log the drink. The recipe's own glass (coupe, highball, martini, ...) fills up and a check pops in. It never changes your bottle levels, because the app can't know how much you poured.
@@ -49,11 +50,13 @@ The full rules are in [`docs/prd.md`](docs/prd.md), section 7. The logic lives i
 
 ## Your data
 
-Your cart, favorites, drink lists, the drinks you've made and your settings are saved in this browser (localStorage) and are never sent anywhere. Clearing the browser's site data clears your cart, so use **Settings → Export my cart** now and then to save a backup file.
+Your cart, favorites, drink lists, your own recipes and books, the drinks you've made and your settings are saved in this browser (localStorage) and are never sent anywhere. Clearing the browser's site data clears your cart, so use **Settings → Export my cart** now and then to save a backup file.
 
 ## Adding recipes from your own books
 
-Recipes from cookbooks are copyrighted, so they stay out of this repository. Put them in `src/data/private/`, which is git-ignored, as files named `recipes-book-<anything>.json`. Each file is a list of recipes in the same format as [`src/data/recipes-starter.json`](src/data/recipes-starter.json), with a book source:
+The easy way is in the app: **Recipes → Add recipe → From a book**. Those recipes stay in your browser and your backup files.
+
+For a whole book at once, recipes from cookbooks are copyrighted, so they stay out of this repository. Put them in `src/data/private/`, which is git-ignored, as files named `recipes-book-<anything>.json`. Each file is a list of recipes in the same format as [`src/data/recipes-starter.json`](src/data/recipes-starter.json), with a book source:
 
 ```json
 "source": { "type": "book", "title": "Book Title", "author": "Author Name", "page": 42 }
@@ -67,8 +70,8 @@ I planned it before writing code: a project brief, a PRD with user stories and e
 
 Things I'm happy with:
 
-- **The matching logic is plain TypeScript with no React in it**, so it's easy to test. Every matching rule has a test (175 tests in all), including data checks that every recipe uses real ingredient ids.
-- **Saved data is versioned.** When v1.1 added the tour, a migration marked it as done for anyone who already had a cart, so existing users never saw it. When the age check followed, everyone was asked once. When v1.4 added the made-drinks log, older saves started with an empty one, and v1.5's drink lists did the same. Older backup files still import.
+- **The matching logic is plain TypeScript with no React in it**, so it's easy to test. Every matching rule has a test (231 tests in all), including data checks that every recipe uses real ingredient ids.
+- **Saved data is versioned.** When v1.1 added the tour, a migration marked it as done for anyone who already had a cart, so existing users never saw it. When the age check followed, everyone was asked once. When v1.4 added the made-drinks log, older saves started with an empty one, and v1.5's drink lists and v1.7's own recipes did the same. Older backup files still import, and an imported recipe gets the same checks as the recipe data.
 - **Ingredients form a family tree** (rum → white rum, aged rum, ...), which makes "general recipe ingredient matches a specific bottle" and "swaps stay inside a family" simple tree lookups.
 - **Search is accent-insensitive**: "cachaca" finds Cachaça and "anejo" finds Añejo tequila.
 - **Copyrighted recipes never touch git.** Book recipes load from a git-ignored folder at build time, and the app works the same without them.

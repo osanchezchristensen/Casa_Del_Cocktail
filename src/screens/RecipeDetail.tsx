@@ -1,6 +1,6 @@
 import { ArrowLeftRight, Check, ChevronLeft, Pencil, Trash2, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import FavoriteButton from '../components/FavoriteButton.tsx'
 import GlassIcon from '../components/GlassIcon.tsx'
 import MadeThis from '../components/MadeThis.tsx'
@@ -74,11 +74,13 @@ function RecipeDetail() {
   // Only recipes you added (ids start with mine-) can be edited or deleted; the starter set and book files can't.
   const mine = !!recipe?.id.startsWith('mine-')
 
+  // Back to wherever you came from (Recipes, a list, Favorites, Make Now...). Opened directly? Make Now.
+  const canGoBack = useLocation().key !== 'default'
   const back = (
-    <Link to="/make" className={styles.back}>
+    <button type="button" className={styles.back} onClick={() => (canGoBack ? navigate(-1) : navigate('/make'))}>
       <ChevronLeft size={20} aria-hidden />
-      Make Now
-    </Link>
+      Back
+    </button>
   )
 
   // Just deleted: show nothing for the moment before Recipes opens, not "We couldn't find that recipe."
