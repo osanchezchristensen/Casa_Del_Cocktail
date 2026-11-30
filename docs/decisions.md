@@ -215,3 +215,8 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 
 ## November 30, 2026: Home order (during step 14.2)
 - **Tonight's pick moved up, right under "You can make N cocktails tonight",** above the running-low, favorites and drinks-made cards. The two "what to drink tonight" pieces now sit together. The Home mockup (`docs/screens/home.html`) shows the pick at the bottom; this is a kept difference.
+
+## November 30, 2026: v1.6 check (step 14.5)
+- **Days from another year show the year** ("Nov 28, 2025") on Drinks I've made, so the same date in two years never merges into one day. Found in the check; fixed with a test.
+- **Kept differences from the preview:** the list page blob previews the color you're picking in Edit, before Done; the color swatches are 32px (the preview has 28px) so they're easier to tap; Tonight's pick sits above the small Home cards (logged in 14.2); the made-drinks card is hidden while the cart is empty, like the other Home counts (step 7.1).
+- **No phone check before the release** this time; the keyboard and screen reader check on a real phone (open since 13.4) still stands.

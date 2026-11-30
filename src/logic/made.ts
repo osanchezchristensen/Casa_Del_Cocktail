@@ -8,12 +8,16 @@ export type MadeDay = { label: string; entries: MadeEntry[] }
 // The local calendar day, so days follow the device's own clock and time zone.
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
-/** "Today", "Yesterday", or a short date like "Nov 28". */
+/** "Today", "Yesterday", a short date like "Nov 28", or "Nov 28, 2025" for another year (so days never merge). */
 export function dayLabel(iso: string, now = new Date()): string {
-  const key = dayKey(new Date(iso))
+  const date = new Date(iso)
+  const key = dayKey(date)
   if (key === dayKey(now)) return 'Today'
   const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
   if (key === dayKey(yesterday)) return 'Yesterday'
+  if (date.getFullYear() !== now.getFullYear()) {
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  }
   return shortDate(iso)
 }
 

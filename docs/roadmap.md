@@ -659,15 +659,15 @@ The rules are in PRD section 17: a Drinks I've made screen opened from a Home ca
 > Check the new screens against the preview and the brand rules, on a phone too. List any differences before fixing them. Update the README and `decisions.md`, set the version to 1.6.0 and tag `v1.6`.
 
 **Done when:**
-- [ ] Screens match the preview, or the difference is in `decisions.md`
-- [ ] README mentions Drinks I've made, list colors and the glasses
-- [ ] Version 1.6.0, tagged `v1.6`
+- [x] Screens match the preview, or the difference is in `decisions.md`
+- [x] README mentions Drinks I've made, list colors and the glasses
+- [x] Version 1.6.0, tagged `v1.6`
 
 ---
 
 ## What's next
 
-After v1.5, check the keyboard and screen reader on a phone (open box in 13.4), then pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
+After v1.6, check the keyboard and screen reader on a phone (open box in 13.4), then pick from the PRD's "Later" list (section 5), or start Party Mode (Phase 12).
 
 ## Progress tracker
 
@@ -688,4 +688,4 @@ After v1.5, check the keyboard and screen reader on a phone (open box in 13.4), 
 | 11 Motion (v1.4) | M.1-M.6 | ☑ |
 | 12 Party Mode | P.0-P.9 | ☐ |
 | 13 Recipe Book & drink lists (v1.5) | 13.0-13.6 | ☑ |
-| 14 Small wins (v1.6) | 14.0-14.5 | ☐ |
+| 14 Small wins (v1.6) | 14.0-14.5 | ☑ |

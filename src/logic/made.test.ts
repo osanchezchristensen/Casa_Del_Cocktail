@@ -21,6 +21,12 @@ test('midnight splits days on the local clock', () => {
   expect(dayLabel(at(29, 23, 59), justAfterMidnight)).toBe('Yesterday')
 })
 
+test('a day in another year shows the year, so the same date never merges', () => {
+  expect(dayLabel(new Date(2025, 10, 28, 19).toISOString(), now)).toBe('Nov 28, 2025')
+  const log = [made('negroni', new Date(2025, 10, 28, 19).toISOString()), made('daiquiri', at(28, 19))]
+  expect(groupMadeByDay(log, recipes, now).map((d) => d.label)).toEqual(['Nov 28', 'Nov 28, 2025'])
+})
+
 test('Yesterday works across a month boundary', () => {
   expect(dayLabel(new Date(2026, 10, 30, 22).toISOString(), new Date(2026, 11, 1, 8))).toBe('Yesterday')
 })

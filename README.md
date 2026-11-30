@@ -17,9 +17,10 @@ It runs entirely in your browser. There is no server and no account.
 - **Make Now:** every cocktail you can make right now, with the full recipe one tap away. A Non-alcoholic filter shows just the mocktails.
 - **Unlock:** the top 10 bottles to buy next, ranked by how many new cocktails each one opens up. It tries every bottle you don't have, so one bottle of London dry gin counts for recipes that just say "gin" too, and near-identical bottles don't crowd the list.
 - **Recipes:** the Recipe Book shows every recipe in the app, makeable or not, marked Ready, Swap or Missing. Search by name or ingredient, and filter by Can make now, source or base spirit.
-- **Saved:** your favorites (save with the heart) and your own drink lists, like playlists ("Date night", "Summer patio"), each with an optional description and the drinks in your own order. Every list splits into "Ready to make" and "Missing something."
+- **Saved:** your favorites (save with the heart) and your own drink lists, like playlists ("Date night", "Summer patio"), each with an optional description, a color and the drinks in your own order. Every list splits into "Ready to make" and "Missing something."
 - **Settings:** switch on Allow swaps, and export or import a backup of your cart, or replay the tour.
-- **I made this:** tap it on a recipe to log the drink. The glass fills up and a check pops in. It never changes your bottle levels, because the app can't know how much you poured.
+- **I made this:** tap it on a recipe to log the drink. The recipe's own glass (coupe, highball, martini, ...) fills up and a check pops in. It never changes your bottle levels, because the app can't know how much you poured.
+- **Drinks I've made:** a Home card opens your log, grouped by day, newest first. Tapped I made this by mistake? Remove the entry, with Undo.
 - **Motion:** buttons squish when you press them, each bottle on the cart shows its level and the liquid slides when it changes, and the top Unlock pick pops in with a little burst. It all follows your device's reduce-motion setting.
 
 It comes with 60 classic cocktails and 10 mocktails, written in our own words.
@@ -66,7 +67,7 @@ I planned it before writing code: a project brief, a PRD with user stories and e
 
 Things I'm happy with:
 
-- **The matching logic is plain TypeScript with no React in it**, so it's easy to test. Every matching rule has a test (164 tests in all), including data checks that every recipe uses real ingredient ids.
+- **The matching logic is plain TypeScript with no React in it**, so it's easy to test. Every matching rule has a test (175 tests in all), including data checks that every recipe uses real ingredient ids.
 - **Saved data is versioned.** When v1.1 added the tour, a migration marked it as done for anyone who already had a cart, so existing users never saw it. When the age check followed, everyone was asked once. When v1.4 added the made-drinks log, older saves started with an empty one, and v1.5's drink lists did the same. Older backup files still import.
 - **Ingredients form a family tree** (rum → white rum, aged rum, ...), which makes "general recipe ingredient matches a specific bottle" and "swaps stay inside a family" simple tree lookups.
 - **Search is accent-insensitive**: "cachaca" finds Cachaça and "anejo" finds Añejo tequila.
