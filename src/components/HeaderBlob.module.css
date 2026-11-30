@@ -65,3 +65,14 @@
   background: var(--rust);
   opacity: 0.16;
 }
+
+/* Drinks I've made: the Favorites shape in teal, matching the Home card's number. */
+.made {
+  top: -70px;
+  left: -60px;
+  width: 230px;
+  height: 190px;
+  border-radius: 52% 48% 40% 60% / 58% 46% 54% 42%;
+  background: var(--teal);
+  opacity: 0.16;
+}

@@ -269,3 +269,22 @@ describe('drink lists (PRD section 16)', () => {
     expect(migrateSaved(v4, 4).lists).toEqual([])
   })
 })
+
+describe('the made-drinks log (PRD section 17)', () => {
+  const entry = (recipeId: string, madeAt: string) => ({ recipeId, madeAt })
+  const log = [entry('negroni', '2026-11-28T20:00:00.000Z'), entry('daiquiri', '2026-11-29T20:00:00.000Z'), entry('negroni', '2026-11-30T20:00:00.000Z')]
+  beforeEach(() => useStore.setState({ madeDrinks: log }))
+
+  test('removing takes off only that entry and leaves bottles alone', () => {
+    const before = store().bottles
+    store().removeMade(log[2])
+    expect(store().madeDrinks).toEqual(log.slice(0, 2))
+    expect(store().bottles).toBe(before)
+  })
+
+  test('undo puts the entry back in its place in time', () => {
+    store().removeMade(log[1])
+    store().restoreMade(log[1])
+    expect(store().madeDrinks).toEqual(log)
+  })
+})

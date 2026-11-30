@@ -629,11 +629,11 @@ The rules are in PRD section 17: a Drinks I've made screen opened from a Home ca
 > Build the Home card and the Drinks I've made screen from the preview: day groups newest first, remove with undo. Put the day grouping in `src/logic/` with tests, and add a store action to remove a log entry (and put it back for Undo), with tests. No data shape change.
 
 **Done when:**
-- [ ] The Home card shows the count and opens the screen; it has an empty state
-- [ ] Entries are grouped under Today, Yesterday and dates, newest first, with tests
-- [ ] Remove shows the undo bar, and Undo puts the entry back in place, with tests
-- [ ] Recipes no longer in the app are skipped without an error
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] The Home card shows the count and opens the screen; it has an empty state
+- [x] Entries are grouped under Today, Yesterday and dates, newest first, with tests
+- [x] Remove shows the undo bar, and Undo puts the entry back in place, with tests
+- [x] Recipes no longer in the app are skipped without an error
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 14.3 List colors
 **Prompt:**

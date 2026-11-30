@@ -29,6 +29,10 @@ type State = {
   toggleFavorite: (recipeId: string) => void
   /** Logs one "I made this" tap. Bottle levels stay as they are. */
   logMade: (recipeId: string) => void
+  /** Takes one entry off the log (the one with this recipe and moment). */
+  removeMade: (entry: MadeDrink) => void
+  /** Undo for removeMade: puts the entry back in time order. */
+  restoreMade: (entry: MadeDrink) => void
   /** Makes a drink list, with the recipe already in it if one is given. Returns its id, or null for a blank name. */
   createList: (name: string, recipeId?: string) => string | null
   /** Changes the name and/or description. A blank name is ignored; a blank description removes it. */
@@ -104,6 +108,14 @@ export const useStore = create<State>()(
         })),
       logMade: (recipeId) =>
         set((s) => ({ madeDrinks: [...s.madeDrinks, { recipeId, madeAt: new Date().toISOString() }] })),
+      removeMade: ({ recipeId, madeAt }) =>
+        set((s) => ({ madeDrinks: s.madeDrinks.filter((m) => !(m.recipeId === recipeId && m.madeAt === madeAt)) })),
+      restoreMade: (entry) =>
+        set((s) => ({
+          madeDrinks: [...s.madeDrinks, { recipeId: entry.recipeId, madeAt: entry.madeAt }].sort((a, b) =>
+            a.madeAt.localeCompare(b.madeAt),
+          ),
+        })),
       createList: (name, recipeId) => {
         const clean = cleanListName(name)
         if (!clean) return null

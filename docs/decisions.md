@@ -212,3 +212,6 @@ Key product and technical decisions, newest at the bottom. Each one says what wa
 - **No version change:** the list color is optional, like the description, so older saves and backup files load as before.
 - **"Other" glasses fill as a rocks glass;** highball and collins share one drawing.
 - **One preview page instead of a full mockup set (step 14.1):** the changes are small and mostly reuse v1.5 layouts.
+
+## November 30, 2026: Home order (during step 14.2)
+- **Tonight's pick moved up, right under "You can make N cocktails tonight",** above the running-low, favorites and drinks-made cards. The two "what to drink tonight" pieces now sit together. The Home mockup (`docs/screens/home.html`) shows the pick at the bottom; this is a kept difference.

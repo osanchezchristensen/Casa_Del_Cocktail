@@ -1,4 +1,4 @@
-import { ArrowRight, Settings } from 'lucide-react'
+import { ArrowRight, ChevronRight, Settings } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import GlassIcon from '../components/GlassIcon.tsx'
@@ -6,6 +6,7 @@ import { ALL_RECIPES } from '../data/recipes.ts'
 import { ingredientName } from '../logic/cart.ts'
 import { splitFavorites } from '../logic/favorites.ts'
 import { pickTonight } from '../logic/home.ts'
+import { dayLabel, groupMadeByDay } from '../logic/made.ts'
 import { makeableRecipes, ownedIngredientIds } from '../logic/matching.ts'
 import { summarizeNames } from '../logic/recipeDisplay.ts'
 import { useStore } from '../store/useStore.ts'
@@ -14,6 +15,7 @@ import styles from './Home.module.css'
 function Home() {
   const bottles = useStore((s) => s.bottles)
   const favorites = useStore((s) => s.favorites)
+  const madeDrinks = useStore((s) => s.madeDrinks)
   const allowSwaps = useStore((s) => s.settings.allowSwaps)
   // Picked once per visit, so the pick doesn't change while the page updates.
   const [seed] = useState(Math.random)
@@ -26,6 +28,11 @@ function Home() {
   )
   const low = bottles.filter((b) => b.level === 'low')
   const pick = pickTonight(makeable, seed)?.recipe
+  // Same grouping as the Drinks I've made screen, so the count always matches it.
+  const madeDays = useMemo(() => groupMadeByDay(madeDrinks, ALL_RECIPES), [madeDrinks])
+  const madeCount = madeDays.reduce((n, d) => n + d.entries.length, 0)
+  const last = madeDays[0]?.entries[0]
+  const lastDay = last && dayLabel(last.madeAt)
 
   return (
     <div className={styles.screen}>
@@ -67,6 +74,19 @@ function Home() {
             </span>
           </Link>
 
+          {pick && (
+            <div className={styles.pick}>
+              <span className={styles.pickBlob}>
+                <GlassIcon glass={pick.glass} size={30} />
+              </span>
+              <div className={styles.pickText}>
+                <span className={styles.pickLabel}>TONIGHT'S PICK</span>
+                <span className={styles.pickName}>{pick.name}</span>
+                <Link to={`/make/${pick.id}`}>See the recipe</Link>
+              </div>
+            </div>
+          )}
+
           <div className={styles.grid}>
             <Link to="/cart" className={styles.small}>
               <span className={`${styles.number} ${styles.rust}`}>{low.length}</span>
@@ -82,21 +102,20 @@ function Home() {
               <span className={styles.smallText}>{readyFavorites === 1 ? 'favorite' : 'favorites'} ready to make</span>
               <span className={styles.detail}>{favorites.length === 0 ? 'Save one with the heart' : 'See your list'}</span>
             </Link>
+            <Link to="/made" className={`${styles.small} ${styles.wide}`}>
+              <span className={`${styles.number} ${styles.teal}`}>{madeCount}</span>
+              <span className={styles.wideText}>
+                <span className={styles.smallText}>{madeCount === 1 ? 'drink' : 'drinks'} made</span>
+                <span className={styles.detail}>
+                  {last
+                    ? `Last: ${last.recipe.name}, ${lastDay === 'Today' || lastDay === 'Yesterday' ? lastDay.toLowerCase() : lastDay}`
+                    : 'Tap I made this on any recipe'}
+                </span>
+              </span>
+              <ChevronRight size={20} className={styles.chevron} aria-hidden />
+            </Link>
           </div>
         </>
-      )}
-
-      {pick && (
-        <div className={styles.pick}>
-          <span className={styles.pickBlob}>
-            <GlassIcon glass={pick.glass} size={30} />
-          </span>
-          <div className={styles.pickText}>
-            <span className={styles.pickLabel}>TONIGHT'S PICK</span>
-            <span className={styles.pickName}>{pick.name}</span>
-            <Link to={`/make/${pick.id}`}>See the recipe</Link>
-          </div>
-        </div>
       )}
 
       <p className={styles.note}>Made for enjoying, not overdoing. Please drink responsibly.</p>

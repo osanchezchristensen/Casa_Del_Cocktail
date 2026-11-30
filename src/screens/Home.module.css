@@ -129,6 +129,31 @@
   color: var(--avocado);
 }
 
+.teal {
+  color: var(--teal);
+}
+
+/* Drinks made: a full-width card under the two small ones. */
+.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.wideText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--cork);
+}
+
 .smallText {
   font-size: 14px;
   line-height: 1.3;

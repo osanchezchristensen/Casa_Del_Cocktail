@@ -1,0 +1,77 @@
+.day {
+  margin: 18px 0 10px;
+  color: var(--cork);
+  font: 700 13px var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.entries {
+  margin: 0;
+  padding: 2px 8px 2px 16px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--divider);
+}
+
+.glass {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  color: var(--walnut);
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--walnut);
+  text-decoration: none;
+}
+
+.name {
+  font: 400 18px var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+.time {
+  color: var(--cork);
+  font-size: 13px;
+}
+
+.remove {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--rust);
+  cursor: pointer;
+}
+
+.link:focus-visible,
+.remove:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
