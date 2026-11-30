@@ -640,10 +640,10 @@ The rules are in PRD section 17: a Drinks I've made screen opened from a Home ca
 > Add the optional list `color` (amber, mustard, avocado, teal, rust) to the type, `updateList` and backup checks, with tests. Then the Color picker in Edit, the colored header blob on the list page, and the dots in the Save to list sheet.
 
 **Done when:**
-- [ ] Color is optional; old saves and files load as before, and a wrong color rejects the file, with tests
-- [ ] The picker is a labeled radio group with None plus five colors, saved with Done
-- [ ] The list page blob and the Save to list dots use the color
-- [ ] `npm test`, `npm run build` and `npm run lint` pass
+- [x] Color is optional; old saves and files load as before, and a wrong color rejects the file, with tests
+- [x] The picker is a labeled radio group with None plus five colors, saved with Done
+- [x] The list page blob and the Save to list dots use the color
+- [x] `npm test`, `npm run build` and `npm run lint` pass
 
 ### 14.4 Fill rise in the recipe's glass
 **Prompt:**

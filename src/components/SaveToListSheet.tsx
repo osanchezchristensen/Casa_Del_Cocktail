@@ -46,6 +46,8 @@ function SaveToListSheet({ recipeId, recipeName, onClose }: { recipeId: string; 
                       checked={has}
                       onChange={() => (has ? removeFromList(l.id, recipeId) : addToList(l.id, recipeId))}
                     />
+                    {/* Decoration only; a list without a color keeps the space so names line up. */}
+                    <span className={`${styles.dot} ${l.color ? styles[l.color] : ''}`} aria-hidden />
                     <span className={styles.text}>
                       <span className={styles.name}>{l.name}</span>
                       <span className={styles.count}>

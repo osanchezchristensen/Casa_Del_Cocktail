@@ -288,3 +288,21 @@ describe('the made-drinks log (PRD section 17)', () => {
     expect(store().madeDrinks).toEqual(log)
   })
 })
+
+describe('list colors (PRD section 17)', () => {
+  beforeEach(() => useStore.setState({ lists: [] }))
+  const list = () => store().lists[0]
+
+  test('a color can be set, changed and cleared; leaving it out keeps it', () => {
+    const id = store().createList('Date night')!
+    expect(list()).not.toHaveProperty('color')
+    store().updateList(id, { color: 'teal' })
+    expect(list().color).toBe('teal')
+    store().updateList(id, { name: 'Date nite' })
+    expect(list().color).toBe('teal')
+    store().updateList(id, { color: 'rust' })
+    expect(list().color).toBe('rust')
+    store().updateList(id, { color: undefined })
+    expect(list()).not.toHaveProperty('color')
+  })
+})

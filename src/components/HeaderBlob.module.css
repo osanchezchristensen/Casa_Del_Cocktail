@@ -76,3 +76,29 @@
   background: var(--teal);
   opacity: 0.16;
 }
+
+/* A drink list's own color (PRD section 17). Lighter colors get more opacity so all five look about as strong. */
+.amber {
+  background: var(--amber);
+  opacity: 0.3;
+}
+
+.mustard {
+  background: var(--mustard);
+  opacity: 0.35;
+}
+
+.avocado {
+  background: var(--avocado);
+  opacity: 0.22;
+}
+
+.teal {
+  background: var(--teal);
+  opacity: 0.2;
+}
+
+.rust {
+  background: var(--rust);
+  opacity: 0.18;
+}

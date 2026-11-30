@@ -2,6 +2,7 @@ import { Check, ChevronDown, ChevronLeft, ChevronUp, Pencil, Trash2, X } from 'l
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import HeaderBlob from '../components/HeaderBlob.tsx'
+import ListColorPicker from '../components/ListColorPicker.tsx'
 import RecipeRow from '../components/RecipeRow.tsx'
 import sheet from '../components/Sheet.module.css'
 import UndoBar, { type UndoItem } from '../components/UndoBar.tsx'
@@ -10,7 +11,7 @@ import { ALL_RECIPES } from '../data/recipes.ts'
 import { splitRecipeIds } from '../logic/favorites.ts'
 import { ownedIngredientIds } from '../logic/matching.ts'
 import { useStore } from '../store/useStore.ts'
-import type { RecipeList } from '../types.ts'
+import type { ListColor, RecipeList } from '../types.ts'
 import favStyles from './Favorites.module.css'
 import styles from './ListPage.module.css'
 
@@ -57,6 +58,7 @@ function ListPage() {
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
+  const [color, setColor] = useState<ListColor | undefined>()
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [undo, setUndo] = useState<UndoItem | null>(null)
   const clearUndo = useCallback(() => setUndo(null), [])
@@ -86,10 +88,11 @@ function ListPage() {
   const startEditing = () => {
     setName(list.name)
     setDescription(list.description ?? '')
+    setColor(list.color)
     setEditing(true)
   }
   const finishEditing = () => {
-    updateList(list.id, { name, description })
+    updateList(list.id, { name, description, color })
     setEditing(false)
   }
   const remove = (recipeId: string, recipeName: string) => {
@@ -100,7 +103,8 @@ function ListPage() {
 
   return (
     <>
-      <HeaderBlob variant="favorites" />
+      {/* While editing, the blob previews the color you picked. */}
+      <HeaderBlob variant="favorites" color={editing ? color : list.color} />
       <div className={styles.topRow}>
         {back}
         {editing ? (
@@ -146,6 +150,7 @@ function ListPage() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
+          <ListColorPicker value={color} onChange={setColor} />
 
           {drinks.length > 0 && (
             <>

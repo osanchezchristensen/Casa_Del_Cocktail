@@ -102,6 +102,10 @@ export type MadeDrink = {
   madeAt: string
 }
 
+/** The colors a drink list can have (PRD section 17): the five Atomic Garden accents. */
+export const LIST_COLORS = ['amber', 'mustard', 'avocado', 'teal', 'rust'] as const
+export type ListColor = (typeof LIST_COLORS)[number]
+
 /** A drink list: your own named list of recipes, like a playlist (PRD section 16). */
 export type RecipeList = {
   id: string
@@ -109,6 +113,8 @@ export type RecipeList = {
   name: string
   /** Optional, up to 120 characters, trimmed. Left off when blank. */
   description?: string
+  /** Optional; decoration only, never the only way to tell lists apart. */
+  color?: ListColor
   /** In the order you set; each recipe at most once. */
   recipeIds: string[]
   /** ISO date string. */

@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { SAMPLE_CART } from '../data/sampleCart.ts'
 import type { BackupData } from '../logic/backup.ts'
-import type { Bottle, Favorite, Level, MadeDrink, PastBottle, RecipeList, Settings } from '../types.ts'
+import type { Bottle, Favorite, Level, ListColor, MadeDrink, PastBottle, RecipeList, Settings } from '../types.ts'
 
 type State = {
   bottles: Bottle[]
@@ -35,8 +35,8 @@ type State = {
   restoreMade: (entry: MadeDrink) => void
   /** Makes a drink list, with the recipe already in it if one is given. Returns its id, or null for a blank name. */
   createList: (name: string, recipeId?: string) => string | null
-  /** Changes the name and/or description. A blank name is ignored; a blank description removes it. */
-  updateList: (id: string, changes: { name?: string; description?: string }) => void
+  /** Changes the name, description and/or color. A blank name is ignored; a blank description or no color removes it. */
+  updateList: (id: string, changes: { name?: string; description?: string; color?: ListColor }) => void
   /** Only the list goes; the recipes and favorites don't change. */
   deleteList: (id: string) => void
   /** Adds the recipe at the bottom, or at position `at` (used by Undo). Never adds it twice. */
@@ -132,6 +132,10 @@ export const useStore = create<State>()(
               const description = cleanListDescription(changes.description ?? '')
               if (description) next.description = description
               else delete next.description
+            }
+            if ('color' in changes) {
+              if (changes.color) next.color = changes.color
+              else delete next.color
             }
             return next
           }),

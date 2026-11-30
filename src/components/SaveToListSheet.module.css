@@ -97,3 +97,30 @@
   color: var(--cork);
   font-size: 13px;
 }
+
+.dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.amber {
+  background: var(--amber);
+}
+
+.mustard {
+  background: var(--mustard);
+}
+
+.avocado {
+  background: var(--avocado);
+}
+
+.teal {
+  background: var(--teal);
+}
+
+.rust {
+  background: var(--rust);
+}

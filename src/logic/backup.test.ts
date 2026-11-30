@@ -57,6 +57,7 @@ describe('invalid files are rejected', () => {
     ['a list with a bad recipe id', fileFor({ lists: [{ ...data.lists[0], recipeIds: ['negroni', 7] }] })],
     ['a list description over 120 characters', fileFor({ lists: [{ ...data.lists[0], description: 'x'.repeat(121) }] })],
     ['a list description that is not text', fileFor({ lists: [{ ...data.lists[0], description: 5 }] })],
+    ['a list with an unknown color', fileFor({ lists: [{ ...data.lists[0], color: 'purple' }] })],
     ['a list without createdAt', fileFor({ lists: [{ ...data.lists[0], createdAt: undefined }] })],
     ['settings missing', fileFor({ settings: undefined })],
     ['a plain list', '[]'],
@@ -112,4 +113,9 @@ test('a list description comes back trimmed; a blank one is left off', () => {
   expect(withText.lists[0].description).toBe('Low and slow.')
   const blank = parseBackup(fileFor({ lists: [{ ...data.lists[0], description: '  ' }] }))!
   expect(blank.lists[0]).not.toHaveProperty('description')
+})
+
+test('a list color comes back; lists without one load as before', () => {
+  expect(parseBackup(fileFor({ lists: [{ ...data.lists[0], color: 'teal' }] }))!.lists[0].color).toBe('teal')
+  expect(parseBackup(fileFor({}))!.lists[0]).not.toHaveProperty('color')
 })

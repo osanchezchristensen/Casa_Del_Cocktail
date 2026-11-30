@@ -1,0 +1,88 @@
+.picker {
+  margin: 14px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 48px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* The real radio button stays in the page for keyboards and screen readers; the swatch shows it. */
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--paper);
+}
+
+.none {
+  border: 2px dashed var(--cork);
+}
+
+.amber {
+  background: var(--amber);
+  color: var(--walnut);
+}
+
+.mustard {
+  background: var(--mustard);
+  color: var(--walnut);
+}
+
+.avocado {
+  background: var(--avocado);
+}
+
+.teal {
+  background: var(--teal);
+}
+
+.rust {
+  background: var(--rust);
+}
+
+.option:has(input:checked) {
+  font-weight: 700;
+}
+
+.option input:checked + .swatch {
+  box-shadow:
+    0 0 0 3px var(--cream),
+    0 0 0 5px var(--walnut);
+}
+
+.option input:focus-visible + .swatch {
+  outline: 3px solid var(--teal);
+  outline-offset: 5px;
+}

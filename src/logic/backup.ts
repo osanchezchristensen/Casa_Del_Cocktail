@@ -1,5 +1,5 @@
 // Export and import of the saved data (PRD section 8, "Export file"). No React here.
-import type { Bottle, Favorite, MadeDrink, PastBottle, RecipeList, Settings } from '../types.ts'
+import { LIST_COLORS, type Bottle, type Favorite, type ListColor, type MadeDrink, type PastBottle, type RecipeList, type Settings } from '../types.ts'
 
 /** Keep in step with the store's persist version in src/store/useStore.ts. */
 export const BACKUP_VERSION = 5
@@ -50,6 +50,7 @@ const isList = (v: unknown): v is Obj =>
   v.name.trim().length > 0 &&
   v.name.length <= 40 &&
   (v.description === undefined || (isStr(v.description) && v.description.length <= 120)) &&
+  (v.color === undefined || (LIST_COLORS as readonly unknown[]).includes(v.color)) &&
   Array.isArray(v.recipeIds) &&
   v.recipeIds.every(isStr) &&
   isStr(v.createdAt)
@@ -91,6 +92,7 @@ export function parseBackup(text: string): BackupData | null {
       id: l.id as string,
       name: (l.name as string).trim(),
       ...((l.description as string | undefined)?.trim() ? { description: (l.description as string).trim() } : {}),
+      ...(l.color ? { color: l.color as ListColor } : {}),
       recipeIds: [...new Set(l.recipeIds as string[])],
       createdAt: l.createdAt as string,
     })),
