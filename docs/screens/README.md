@@ -60,6 +60,19 @@ Drawn November 30, 2026 for PRD section 17 (roadmap step 14.1). One preview page
 |---|---|
 | [v1-6-preview.html](v1-6-preview.html) | 1. Home with the new full-width "12 drinks made" card (teal number, "Last: Negroni, yesterday"). 2. Drinks I've made: day headings, glass, name, time and a remove button per entry, undo bar. 3. List Edit with the Color row (None plus five labeled swatches). 4. A list page with its blob in the list's color. 5. The Save to list sheet with color dots. 6. The six Fill rise glasses, empty and full with the check |
 
+## v1.7: Add my own recipe
+
+Drawn November 30, 2026 for PRD section 18 (roadmap step 15.1). "[Your Book]", "[Another Book]" and "[Author]" stand in for real books; never put a real book recipe in a mockup. Dashed teal outlines on `my-recipe.html` only mark what's new.
+
+| File | Screen | Things to notice |
+|---|---|---|
+| [recipes-all-mine.html](recipes-all-mine.html) | Recipes: All, with your recipes | **Add recipe** button above the search, **My recipes** and book buttons in the source row, your recipes' cards say "My recipe" or "Book, p. 42" |
+| [recipe-form.html](recipe-form.html) | New recipe, Save tapped while empty | A message at the top, then each problem in rust under its field (icon and words). Glass and method are drop-downs (rocks, built by default). Source switch: My recipe / From a book |
+| [recipe-form-filled.html](recipe-form-filled.html) | New recipe, filled, from a new book | Book drop-down with **New book…** opening title and author; page number. Ingredient rows: picker button, amount, unit, Optional and Garnish; "top" needs no amount; "½" is a fine amount. Steps as numbered boxes. **Cancel** and **Save recipe** stay at the bottom |
+| [ingredient-picker.html](ingredient-picker.html) | Choose an ingredient (sheet) | The Add items search; results note the category and "On your cart" |
+| [my-recipe.html](my-recipe.html) | Your recipe's page | The usual recipe page with **Edit** at the top and **Delete recipe** under I made this; source tag "My recipe" |
+| [recipe-delete.html](recipe-delete.html) | Delete recipe (confirm sheet) | "It comes off your favorites and lists. Drinks you logged … stay in your history." **Keep it** first, then a rust **Delete recipe** |
+
 **Shared across the main screens (not onboarding):** bottom navigation with Bar Cart and Make Now on the left, a round Amber Home button in the center (level with the other tabs), Unlock and Favorites (Recipes from v1.5) on the right. The active tab is Deep Amber and bold.
 
 **Sample data:** names, counts and bottles are placeholders that tell one consistent story (Campari is missing, so Unlock suggests it). "[Your Book], p. 42" stands in for the real book. The real app computes all of this from the data.

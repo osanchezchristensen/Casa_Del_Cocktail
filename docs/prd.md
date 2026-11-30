@@ -524,6 +524,7 @@ Write your own recipes in the app: your own drinks ("My recipe"), or recipes fro
 ### Rules
 - **Ingredients come only from the app's ingredient list** (`ingredients.json`), so every matching rule keeps working. Your own ingredients are on the Later list.
 - **Required:** a name (up to 60 characters, trimmed), at least one ingredient with an amount above 0 and a unit, and at least one step. A book recipe needs a page number (1 or more). Glass and method default to the most common (rocks, built).
+- **Amounts:** whole numbers, decimals and simple fractions are all fine ("2", "0.5", "½", "1½", "1 1/2"); they're saved as numbers and shown the usual way ("1½ oz"). With the unit **top**, there's no amount box: it's saved as 1 and shown as "Top", like the starter set.
 - **Non-alcoholic is automatic:** a recipe whose ingredients are all non-alcoholic gets the `non-alcoholic` tag, so the Make Now filter and the existing data rule just work. No other tags in the form.
 - **"Any of this family"** (matching rule 4) isn't in the form; it's on the Later list.
 - **Sources:** `{ type: "mine" }` for My recipe; a book recipe uses the existing `{ type: "book", title, author, page }`, so the source tag, filters and the data check work as they do for private book files. Your books are remembered in a small list for the form's picker.

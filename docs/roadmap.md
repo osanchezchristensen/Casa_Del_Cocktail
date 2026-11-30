@@ -682,8 +682,8 @@ The rules are in PRD section 18. Your recipes are saved in the browser in the sa
 > Read PRD section 18 and the brand kit. Draw mockups in `docs/screens/` in the same style: Recipes All with Add recipe and the new source buttons, the recipe form (empty with messages, filled, a book source with New book), the ingredient picker sheet, your recipe's page with Edit and Delete, and the delete confirm. Add them to the screens README. Tell me about anything the PRD doesn't cover.
 
 **Done when:**
-- [ ] The mockups exist and the screens README lists them
-- [ ] I've looked at them and said OK
+- [x] The mockups exist and the screens README lists them
+- [x] I've looked at them and said OK
 
 ### 15.2 Data: your recipes and books
 **Prompt:**
